@@ -57,9 +57,7 @@ class TechnicalRequirementServiceTest {
   @Fn({"M06.F06.I01"})
   void list_noFilters_returnsAllForTenant() {
     when(repo.filter(null, null, null, null))
-        .thenReturn(
-            List.of(
-                entity("OBJ-1", "IP-1", "GB-1"), entity("OBJ-2", "IP-1", "GB-2")));
+        .thenReturn(List.of(entity("OBJ-1", "IP-1", "GB-1"), entity("OBJ-2", "IP-1", "GB-2")));
     assertEquals(2, service.list(null, null, null, null).size());
   }
 

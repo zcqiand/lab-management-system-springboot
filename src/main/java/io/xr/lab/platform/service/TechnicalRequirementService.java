@@ -13,8 +13,8 @@ import java.util.NoSuchElementException;
 import org.springframework.stereotype.Service;
 
 /**
- * M06.F06 技术要求。PK 是业务三键 + V020 变体族 8 列；无 tenant_id（2026-11-09 人裁
- * tech_req 归全局共享——nextjs R6-3 同语义；2026-11-18 账 11 追补摘除）。
+ * M06.F06 技术要求。PK 是业务三键 + V020 变体族 8 列；无 tenant_id（2026-11-09 人裁 tech_req 归全局共享——nextjs R6-3
+ * 同语义；2026-11-18 账 11 追补摘除）。
  *
  * <p>list 支持 4 过滤（object/parameter/standard/status）；get/delete 按业务三键。
  */
@@ -40,9 +40,7 @@ public class TechnicalRequirementService {
   }
 
   public TechnicalRequirement get(
-      String inspectionObjectCode,
-      String inspectionParameterCode,
-      String judgmentStandardCode) {
+      String inspectionObjectCode, String inspectionParameterCode, String judgmentStandardCode) {
     TechnicalRequirementKey key =
         new TechnicalRequirementKey(
             inspectionObjectCode, inspectionParameterCode, judgmentStandardCode);
@@ -88,9 +86,7 @@ public class TechnicalRequirementService {
   }
 
   public void delete(
-      String inspectionObjectCode,
-      String inspectionParameterCode,
-      String judgmentStandardCode) {
+      String inspectionObjectCode, String inspectionParameterCode, String judgmentStandardCode) {
     TechnicalRequirementKey key =
         new TechnicalRequirementKey(
             inspectionObjectCode, inspectionParameterCode, judgmentStandardCode);

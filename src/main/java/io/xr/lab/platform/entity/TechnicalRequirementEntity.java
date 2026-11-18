@@ -17,8 +17,8 @@ import jakarta.persistence.Table;
 
 /**
  * V005__init_technical_requirements.sql — 技术要求维护（M06.F06）。PK = (inspection_object_code,
- * inspection_parameter_code, judgment_standard_code) per V005。无 tenant_id（2026-11-09 人裁
- * tech_req 归全局共享——nextjs R6-3 同语义；2026-11-18 账 11 追补摘除，DB 无此列）。
+ * inspection_parameter_code, judgment_standard_code) per V005。无 tenant_id（2026-11-09 人裁 tech_req
+ * 归全局共享——nextjs R6-3 同语义；2026-11-18 账 11 追补摘除，DB 无此列）。
  *
  * <p>V020（shared 0010_red_surge，账 11 收链 2026-11-18）：变体列 brand/model/spec/grade/sieve NOT NULL
  * DEFAULT ''（'' 哨兵=不限维度）进 PK → 8 列；brand/model/grade/spec 四字典 FK 撤 （'' 过不了 FK、set null 破 NOT NULL

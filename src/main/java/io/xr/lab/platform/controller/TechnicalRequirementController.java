@@ -11,8 +11,8 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.RestController;
 
 /**
- * M06.F06 技术要求 controller（B2）。5 端点。无 tenant_id（2026-11-09 人裁 tech_req 归全局
- * 共享——nextjs R6-3 同语义：认证但不过滤；2026-11-18 账 11 追补摘除）。
+ * M06.F06 技术要求 controller（B2）。5 端点。无 tenant_id（2026-11-09 人裁 tech_req 归全局 共享——nextjs R6-3
+ * 同语义：认证但不过滤；2026-11-18 账 11 追补摘除）。
  */
 @RestController
 public class TechnicalRequirementController implements TechnicalRequirementsApi {

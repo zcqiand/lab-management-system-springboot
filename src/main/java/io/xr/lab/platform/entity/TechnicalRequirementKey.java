@@ -33,9 +33,7 @@ public class TechnicalRequirementKey implements Serializable {
   public TechnicalRequirementKey() {}
 
   public TechnicalRequirementKey(
-      String inspectionObjectCode,
-      String inspectionParameterCode,
-      String judgmentStandardCode) {
+      String inspectionObjectCode, String inspectionParameterCode, String judgmentStandardCode) {
     this(inspectionObjectCode, inspectionParameterCode, judgmentStandardCode, "", "", "", "", "");
   }
 
