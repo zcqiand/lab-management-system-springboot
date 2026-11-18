@@ -29,8 +29,6 @@ import org.mockito.ArgumentCaptor;
 /** M06.F06 技术要求 5 子项。tenant-scoped；4 过滤参数。镜像 msw technicalRequirementsHandlers 语义。 */
 class TechnicalRequirementServiceTest {
 
-  private static final String TENANT = "TENANT-001";
-
   private TechnicalRequirementRepository repo;
   private TechnicalRequirementService service;
 
@@ -45,12 +43,12 @@ class TechnicalRequirementServiceTest {
   @Test
   @Fn({"M06.F06.I01"})
   void list_passesFiltersThroughAndMaps() {
-    TechnicalRequirementEntity row = entity(TENANT, "OBJ-1", "IP-1", "GB-1");
+    TechnicalRequirementEntity row = entity("OBJ-1", "IP-1", "GB-1");
     row.setVerificationStatus(RequirementVerificationStatus.VERIFIED);
-    when(repo.filter(TENANT, "OBJ-1", "IP-1", null, RequirementVerificationStatus.VERIFIED))
+    when(repo.filter("OBJ-1", "IP-1", null, RequirementVerificationStatus.VERIFIED))
         .thenReturn(List.of(row));
     List<TechnicalRequirement> out =
-        service.list(TENANT, "OBJ-1", "IP-1", null, RequirementVerificationStatus.VERIFIED);
+        service.list("OBJ-1", "IP-1", null, RequirementVerificationStatus.VERIFIED);
     assertEquals(1, out.size());
     assertEquals(RequirementVerificationStatus.VERIFIED, out.get(0).getVerificationStatus());
   }
@@ -58,11 +56,11 @@ class TechnicalRequirementServiceTest {
   @Test
   @Fn({"M06.F06.I01"})
   void list_noFilters_returnsAllForTenant() {
-    when(repo.filter(TENANT, null, null, null, null))
+    when(repo.filter(null, null, null, null))
         .thenReturn(
             List.of(
-                entity(TENANT, "OBJ-1", "IP-1", "GB-1"), entity(TENANT, "OBJ-2", "IP-1", "GB-2")));
-    assertEquals(2, service.list(TENANT, null, null, null, null).size());
+                entity("OBJ-1", "IP-1", "GB-1"), entity("OBJ-2", "IP-1", "GB-2")));
+    assertEquals(2, service.list(null, null, null, null).size());
   }
 
   // M06.F06.I02 get
@@ -70,10 +68,10 @@ class TechnicalRequirementServiceTest {
   @Test
   @Fn({"M06.F06.I02"})
   void get_returnsByCompositeKey() {
-    TechnicalRequirementEntity e = entity(TENANT, "OBJ-1", "IP-1", "GB-1");
-    when(repo.findById(new TechnicalRequirementKey(TENANT, "OBJ-1", "IP-1", "GB-1")))
+    TechnicalRequirementEntity e = entity("OBJ-1", "IP-1", "GB-1");
+    when(repo.findById(new TechnicalRequirementKey("OBJ-1", "IP-1", "GB-1")))
         .thenReturn(Optional.of(e));
-    TechnicalRequirement out = service.get(TENANT, "OBJ-1", "IP-1", "GB-1");
+    TechnicalRequirement out = service.get("OBJ-1", "IP-1", "GB-1");
     assertEquals("GB-1", out.getJudgmentStandardCode());
   }
 
@@ -81,7 +79,7 @@ class TechnicalRequirementServiceTest {
   @Fn({"M06.F06.I02"})
   void get_missing_throws404() {
     when(repo.findById(any())).thenReturn(Optional.empty());
-    assertThrows(NoSuchElementException.class, () -> service.get(TENANT, "X", "Y", "Z"));
+    assertThrows(NoSuchElementException.class, () -> service.get("X", "Y", "Z"));
   }
 
   // M06.F06.I03 create
@@ -92,12 +90,11 @@ class TechnicalRequirementServiceTest {
     CreateTechnicalRequirementRequest req =
         new CreateTechnicalRequirementRequest("OBJ-1", "IP-1", "GB-1");
     when(repo.save(any())).thenAnswer(inv -> inv.getArgument(0));
-    TechnicalRequirement out = service.create(req, TENANT);
+    TechnicalRequirement out = service.create(req);
     ArgumentCaptor<TechnicalRequirementEntity> captor =
         ArgumentCaptor.forClass(TechnicalRequirementEntity.class);
     verify(repo).save(captor.capture());
     TechnicalRequirementEntity saved = captor.getValue();
-    assertEquals(TENANT, saved.getTenantId());
     assertEquals(RequirementValueType.NUMERIC, saved.getValueType()); // default
     assertEquals(RequirementComparison.u, saved.getComparison()); // default '≥'
     assertEquals(RequirementJudgmentMode.MANUAL, saved.getJudgmentMode()); // default
@@ -106,18 +103,67 @@ class TechnicalRequirementServiceTest {
     assertEquals("OBJ-1", out.getInspectionObjectCode());
   }
 
+  // 账 11 收链（V020 PK 扩维镜像）：DB 变体列 brand/model/spec/grade/sieve 已 NOT NULL
+  // DEFAULT ''（shared 0010_red_surge）——三键 POST 若写 NULL 即 23502 → 500。实体字段
+  // 须默认 ''（JPA 全列 INSERT 语义守护），fromCreate 归一 null→''（'' 哨兵=不限维度）。
+
+  @Test
+  @Fn({"M06.F06.I03"})
+  void create_3keyBody_variantsNormalizeToEmptyString() {
+    CreateTechnicalRequirementRequest req =
+        new CreateTechnicalRequirementRequest("OBJ-1", "IP-1", "GB-1");
+    when(repo.save(any())).thenAnswer(inv -> inv.getArgument(0));
+    service.create(req);
+    ArgumentCaptor<TechnicalRequirementEntity> captor =
+        ArgumentCaptor.forClass(TechnicalRequirementEntity.class);
+    verify(repo).save(captor.capture());
+    TechnicalRequirementEntity saved = captor.getValue();
+    assertEquals("", saved.getBrand());
+    assertEquals("", saved.getModel());
+    assertEquals("", saved.getSpec());
+    assertEquals("", saved.getGrade());
+    assertEquals("", saved.getSieve());
+  }
+
+  @Test
+  @Fn({"M06.F06.I03"})
+  void entity_variantFieldsDefaultToEmptyString_jpaFullColumnInsertGuard() {
+    TechnicalRequirementEntity e = new TechnicalRequirementEntity();
+    assertEquals("", e.getBrand());
+    assertEquals("", e.getModel());
+    assertEquals("", e.getSpec());
+    assertEquals("", e.getGrade());
+    assertEquals("", e.getSieve());
+  }
+
+  @Test
+  @Fn({"M06.F06.I03"})
+  void create_withVariants_keepsProvidedValues() {
+    CreateTechnicalRequirementRequest req =
+        new CreateTechnicalRequirementRequest("OBJ-1", "IP-1", "GB-1")
+            .brand("B-1")
+            .sieve("4.75-9.5");
+    when(repo.save(any())).thenAnswer(inv -> inv.getArgument(0));
+    service.create(req);
+    ArgumentCaptor<TechnicalRequirementEntity> captor =
+        ArgumentCaptor.forClass(TechnicalRequirementEntity.class);
+    verify(repo).save(captor.capture());
+    assertEquals("B-1", captor.getValue().getBrand());
+    assertEquals("4.75-9.5", captor.getValue().getSieve());
+    assertEquals("", captor.getValue().getModel());
+  }
+
   // M06.F06.I04 update
 
   @Test
   @Fn({"M06.F06.I04"})
   void update_onlyProvidedFieldsChange() {
-    TechnicalRequirementEntity existing = entity(TENANT, "OBJ-1", "IP-1", "GB-1");
-    when(repo.findById(new TechnicalRequirementKey(TENANT, "OBJ-1", "IP-1", "GB-1")))
+    TechnicalRequirementEntity existing = entity("OBJ-1", "IP-1", "GB-1");
+    when(repo.findById(new TechnicalRequirementKey("OBJ-1", "IP-1", "GB-1")))
         .thenReturn(Optional.of(existing));
     when(repo.save(any())).thenAnswer(inv -> inv.getArgument(0));
     TechnicalRequirement out =
         service.update(
-            TENANT,
             "OBJ-1",
             "IP-1",
             "GB-1",
@@ -135,9 +181,9 @@ class TechnicalRequirementServiceTest {
   @Test
   @Fn({"M06.F06.I05"})
   void delete_existing_removesRow() {
-    TechnicalRequirementKey key = new TechnicalRequirementKey(TENANT, "OBJ-1", "IP-1", "GB-1");
+    TechnicalRequirementKey key = new TechnicalRequirementKey("OBJ-1", "IP-1", "GB-1");
     when(repo.existsById(key)).thenReturn(true);
-    service.delete(TENANT, "OBJ-1", "IP-1", "GB-1");
+    service.delete("OBJ-1", "IP-1", "GB-1");
     verify(repo, times(1)).deleteById(key);
   }
 
@@ -145,14 +191,12 @@ class TechnicalRequirementServiceTest {
   @Fn({"M06.F06.I05"})
   void delete_missing_throws404() {
     when(repo.existsById(any())).thenReturn(false);
-    assertThrows(NoSuchElementException.class, () -> service.delete(TENANT, "X", "Y", "Z"));
+    assertThrows(NoSuchElementException.class, () -> service.delete("X", "Y", "Z"));
     verify(repo, never()).deleteById(any());
   }
 
-  private static TechnicalRequirementEntity entity(
-      String tenant, String obj, String param, String std) {
+  private static TechnicalRequirementEntity entity(String obj, String param, String std) {
     TechnicalRequirementEntity e = new TechnicalRequirementEntity();
-    e.setTenantId(tenant);
     e.setInspectionObjectCode(obj);
     e.setInspectionParameterCode(param);
     e.setJudgmentStandardCode(std);

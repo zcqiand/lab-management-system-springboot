@@ -16,7 +16,6 @@ public final class TechnicalRequirementMapper {
 
   public static TechnicalRequirement toDto(TechnicalRequirementEntity e) {
     return new TechnicalRequirement()
-        .tenantId(e.getTenantId())
         .inspectionObjectCode(e.getInspectionObjectCode())
         .inspectionParameterCode(e.getInspectionParameterCode())
         .judgmentStandardCode(e.getJudgmentStandardCode())
@@ -45,7 +44,7 @@ public final class TechnicalRequirementMapper {
   }
 
   public static TechnicalRequirementEntity fromCreate(
-      CreateTechnicalRequirementRequest req, String tenantId, String now) {
+      CreateTechnicalRequirementRequest req, String now) {
     String obj = req.getInspectionObjectCode();
     String param = req.getInspectionParameterCode();
     String standard = req.getJudgmentStandardCode();
@@ -54,7 +53,6 @@ public final class TechnicalRequirementMapper {
           "inspectionObjectCode/inspectionParameterCode/judgmentStandardCode are required");
     }
     TechnicalRequirementEntity e = new TechnicalRequirementEntity();
-    e.setTenantId(tenantId);
     e.setInspectionObjectCode(obj);
     e.setInspectionParameterCode(param);
     e.setJudgmentStandardCode(standard);
@@ -77,11 +75,13 @@ public final class TechnicalRequirementMapper {
     e.setSourcePage(sourcePage);
     String sourceHash = req.getSourceHash();
     e.setSourceHash(sourceHash);
-    e.setBrand(req.getBrand());
-    e.setModel(req.getModel());
-    e.setGrade(req.getGrade());
-    e.setSpec(req.getSpec());
-    e.setSieve(req.getSieve());
+    // V020（账 11 收链）：变体列 NOT NULL DEFAULT ''——null 归一 ''（'' 哨兵=不限维度），
+    // 显式 setter 会覆盖实体字段默认值，归一必须在 mapper（写 null 即 23502→500）。
+    e.setBrand(req.getBrand() != null ? req.getBrand() : "");
+    e.setModel(req.getModel() != null ? req.getModel() : "");
+    e.setGrade(req.getGrade() != null ? req.getGrade() : "");
+    e.setSpec(req.getSpec() != null ? req.getSpec() : "");
+    e.setSieve(req.getSieve() != null ? req.getSieve() : "");
     e.setRemark(req.getRemark());
     Integer sort = req.getSortOrder();
     e.setSortOrder(sort != null ? sort : 0);

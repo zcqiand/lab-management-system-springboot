@@ -13,9 +13,10 @@ import java.util.NoSuchElementException;
 import org.springframework.stereotype.Service;
 
 /**
- * M06.F06 技术要求。PK 是业务三键 (object, parameter, judgmentStandard)；tenant-scoped（V012）。
+ * M06.F06 技术要求。PK 是业务三键 + V020 变体族 8 列；无 tenant_id（2026-11-09 人裁
+ * tech_req 归全局共享——nextjs R6-3 同语义；2026-11-18 账 11 追补摘除）。
  *
- * <p>list 支持 4 过滤（object/parameter/standard/status），按 tenant 收口；get/delete 按业务三键 + tenant。
+ * <p>list 支持 4 过滤（object/parameter/standard/status）；get/delete 按业务三键。
  */
 @Service
 public class TechnicalRequirementService {
@@ -27,27 +28,24 @@ public class TechnicalRequirementService {
   }
 
   public List<TechnicalRequirement> list(
-      String tenantId,
       String inspectionObjectCode,
       String inspectionParameterCode,
       String judgmentStandardCode,
       RequirementVerificationStatus status) {
     return repo
-        .filter(
-            tenantId, inspectionObjectCode, inspectionParameterCode, judgmentStandardCode, status)
+        .filter(inspectionObjectCode, inspectionParameterCode, judgmentStandardCode, status)
         .stream()
         .map(TechnicalRequirementMapper::toDto)
         .toList();
   }
 
   public TechnicalRequirement get(
-      String tenantId,
       String inspectionObjectCode,
       String inspectionParameterCode,
       String judgmentStandardCode) {
     TechnicalRequirementKey key =
         new TechnicalRequirementKey(
-            tenantId, inspectionObjectCode, inspectionParameterCode, judgmentStandardCode);
+            inspectionObjectCode, inspectionParameterCode, judgmentStandardCode);
     return TechnicalRequirementMapper.toDto(
         repo.findById(key)
             .orElseThrow(
@@ -61,14 +59,13 @@ public class TechnicalRequirementService {
                             + judgmentStandardCode)));
   }
 
-  public TechnicalRequirement create(CreateTechnicalRequirementRequest req, String tenantId) {
+  public TechnicalRequirement create(CreateTechnicalRequirementRequest req) {
     String now = nowIso();
     return TechnicalRequirementMapper.toDto(
-        repo.save(TechnicalRequirementMapper.fromCreate(req, tenantId, now)));
+        repo.save(TechnicalRequirementMapper.fromCreate(req, now)));
   }
 
   public TechnicalRequirement update(
-      String tenantId,
       String inspectionObjectCode,
       String inspectionParameterCode,
       String judgmentStandardCode,
@@ -76,7 +73,7 @@ public class TechnicalRequirementService {
     TechnicalRequirementEntity entity =
         repo.findById(
                 new TechnicalRequirementKey(
-                    tenantId, inspectionObjectCode, inspectionParameterCode, judgmentStandardCode))
+                    inspectionObjectCode, inspectionParameterCode, judgmentStandardCode))
             .orElseThrow(
                 () ->
                     new NoSuchElementException(
@@ -91,13 +88,12 @@ public class TechnicalRequirementService {
   }
 
   public void delete(
-      String tenantId,
       String inspectionObjectCode,
       String inspectionParameterCode,
       String judgmentStandardCode) {
     TechnicalRequirementKey key =
         new TechnicalRequirementKey(
-            tenantId, inspectionObjectCode, inspectionParameterCode, judgmentStandardCode);
+            inspectionObjectCode, inspectionParameterCode, judgmentStandardCode);
     if (!repo.existsById(key)) {
       throw new NoSuchElementException(
           "TechnicalRequirement not found: "

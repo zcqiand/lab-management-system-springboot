@@ -17,8 +17,12 @@ import jakarta.persistence.Table;
 
 /**
  * V005__init_technical_requirements.sql — 技术要求维护（M06.F06）。PK = (inspection_object_code,
- * inspection_parameter_code, judgment_standard_code) per V005；V012 进一步加 tenant_id 隔离，但此处用业务三键 +
- * tenant 查询过滤（list 端点保留多种过滤语义，详见 service）。
+ * inspection_parameter_code, judgment_standard_code) per V005。无 tenant_id（2026-11-09 人裁
+ * tech_req 归全局共享——nextjs R6-3 同语义；2026-11-18 账 11 追补摘除，DB 无此列）。
+ *
+ * <p>V020（shared 0010_red_surge，账 11 收链 2026-11-18）：变体列 brand/model/spec/grade/sieve NOT NULL
+ * DEFAULT ''（'' 哨兵=不限维度）进 PK → 8 列；brand/model/grade/spec 四字典 FK 撤 （'' 过不了 FK、set null 破 NOT NULL
+ * PK）。IdClass = 8 业务键，三键便利构造子默认 变体族 ''（GET/PUT/DELETE 三键=精确命中 '' 行；变体行族级语义无消费方，不顺手做）。
  */
 @Entity
 @Table(name = "inspection_technical_requirements")
@@ -36,9 +40,6 @@ public class TechnicalRequirementEntity {
   @Id
   @Column(name = "judgment_standard_code", length = 64, nullable = false)
   private String judgmentStandardCode;
-
-  @Column(name = "tenant_id", length = 64, nullable = false)
-  private String tenantId = "";
 
   @Column(name = "conditions")
   private String conditions;
@@ -83,20 +84,22 @@ public class TechnicalRequirementEntity {
   @Column(name = "source_hash")
   private String sourceHash;
 
-  @Column(name = "brand")
-  private String brand;
+  // V020（2026-11-15 方案 A 人批，账 11 收链镜像）：变体列 NOT NULL DEFAULT ''——
+  // '' 哨兵=不限维度，进 8 列 PK；JPA 全列 INSERT 语义，字段须默认 ''（写 null 即 23502→500）。
+  @Column(name = "brand", nullable = false)
+  private String brand = "";
 
-  @Column(name = "model")
-  private String model;
+  @Column(name = "model", nullable = false)
+  private String model = "";
 
-  @Column(name = "grade")
-  private String grade;
+  @Column(name = "grade", nullable = false)
+  private String grade = "";
 
-  @Column(name = "spec")
-  private String spec;
+  @Column(name = "spec", nullable = false)
+  private String spec = "";
 
-  @Column(name = "sieve")
-  private String sieve;
+  @Column(name = "sieve", nullable = false)
+  private String sieve = "";
 
   @Column(name = "remark")
   private String remark;
@@ -134,14 +137,6 @@ public class TechnicalRequirementEntity {
 
   public void setJudgmentStandardCode(String v) {
     this.judgmentStandardCode = v;
-  }
-
-  public String getTenantId() {
-    return tenantId;
-  }
-
-  public void setTenantId(String v) {
-    this.tenantId = v;
   }
 
   public String getConditions() {

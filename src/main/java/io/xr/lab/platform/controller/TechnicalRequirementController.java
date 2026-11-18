@@ -1,6 +1,5 @@
 package io.xr.lab.platform.controller;
 
-import io.xr.lab.platform.directory.ConfigUserDirectory;
 import io.xr.lab.platform.service.TechnicalRequirementService;
 import io.xr.lab.shared.api.TechnicalRequirementsApi;
 import io.xr.lab.shared.dto.CreateTechnicalRequirementRequest;
@@ -12,19 +11,16 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.RestController;
 
 /**
- * M06.F06 技术要求 controller（B2）。5 端点。tenant-scoped（V012），tenant 从 {@link
- * InspectionCatalogController#currentTenantIdOrDefault()} 取（同模式）。
+ * M06.F06 技术要求 controller（B2）。5 端点。无 tenant_id（2026-11-09 人裁 tech_req 归全局
+ * 共享——nextjs R6-3 同语义：认证但不过滤；2026-11-18 账 11 追补摘除）。
  */
 @RestController
 public class TechnicalRequirementController implements TechnicalRequirementsApi {
 
   private final TechnicalRequirementService service;
-  private final ConfigUserDirectory directory;
 
-  public TechnicalRequirementController(
-      TechnicalRequirementService service, ConfigUserDirectory directory) {
+  public TechnicalRequirementController(TechnicalRequirementService service) {
     this.service = service;
-    this.directory = directory;
   }
 
   @Override
@@ -35,7 +31,6 @@ public class TechnicalRequirementController implements TechnicalRequirementsApi 
       RequirementVerificationStatus verificationStatus) {
     return ResponseEntity.ok(
         service.list(
-            currentTenantIdOrDefault(),
             inspectionObjectCode,
             inspectionParameterCode,
             judgmentStandardCode,
@@ -46,18 +41,13 @@ public class TechnicalRequirementController implements TechnicalRequirementsApi 
   public ResponseEntity<TechnicalRequirement> technicalRequirementsGetTechnicalRequirement(
       String inspectionObjectCode, String inspectionParameterCode, String judgmentStandardCode) {
     return ResponseEntity.ok(
-        service.get(
-            currentTenantIdOrDefault(),
-            inspectionObjectCode,
-            inspectionParameterCode,
-            judgmentStandardCode));
+        service.get(inspectionObjectCode, inspectionParameterCode, judgmentStandardCode));
   }
 
   @Override
   public ResponseEntity<TechnicalRequirement> technicalRequirementsCreateTechnicalRequirement(
       CreateTechnicalRequirementRequest createTechnicalRequirementRequest) {
-    return ResponseEntity.ok(
-        service.create(createTechnicalRequirementRequest, currentTenantIdOrDefault()));
+    return ResponseEntity.ok(service.create(createTechnicalRequirementRequest));
   }
 
   @Override
@@ -68,7 +58,6 @@ public class TechnicalRequirementController implements TechnicalRequirementsApi 
       UpdateTechnicalRequirementRequest updateTechnicalRequirementRequest) {
     return ResponseEntity.ok(
         service.update(
-            currentTenantIdOrDefault(),
             inspectionObjectCode,
             inspectionParameterCode,
             judgmentStandardCode,
@@ -78,20 +67,7 @@ public class TechnicalRequirementController implements TechnicalRequirementsApi 
   @Override
   public ResponseEntity<Void> technicalRequirementsDeleteTechnicalRequirement(
       String inspectionObjectCode, String inspectionParameterCode, String judgmentStandardCode) {
-    service.delete(
-        currentTenantIdOrDefault(),
-        inspectionObjectCode,
-        inspectionParameterCode,
-        judgmentStandardCode);
+    service.delete(inspectionObjectCode, inspectionParameterCode, judgmentStandardCode);
     return ResponseEntity.noContent().build();
-  }
-
-  private String currentTenantIdOrDefault() {
-    java.util.Map<String, Object> claims = InspectionCatalogController.currentClaims();
-    Object t = claims.get("tenant_id");
-    if (t != null && !t.toString().isEmpty()) {
-      return t.toString();
-    }
-    return directory.defaultTenant().getTenantId();
   }
 }
