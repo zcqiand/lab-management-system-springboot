@@ -57,9 +57,8 @@ public final class CalculationMethodMapper {
 
   public static void applyUpdate(
       CalculationMethodEntity e, UpdateCalculationMethodRequest req, String now) {
-    if (req.getTestingStandardCode() != null) {
-      e.setTestingStandardCode(req.getTestingStandardCode());
-    }
+    // testingStandardCode 是 PK 三键成员（V018），不可被 patch 改写——请求带值也忽略
+    // （镜像 nextjs updateCalcMethodDb 的 PK 列跳过）
     if (req.getReportNameCode() != null) {
       e.setReportNameCode(req.getReportNameCode());
     }

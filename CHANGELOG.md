@@ -5,6 +5,27 @@
 
 ## [Unreleased]
 
+- fix(calc-methods): calculation-methods 域 V018 三键 PK + R6-2 语义对齐（contract-test live
+  四方比对漂移收口续批——gen-shared marker 已刷但 live 暴露 calc 域落后：POST 缺
+  testingStandardCode 落 DB 23502 NOT NULL → 500 实锤；参照实现 = nextjs 5201）。
+  CalculationMethodEntity/CalculationMethodKey 升三键（testing_standard_code @Id 成员 +
+  NOT NULL，镜像 shared schema.ts L675-690 V018）；语义镜像 nextjs
+  db-queries-calc-techreq.ts：GET/PUT 2 段路径作用于 standard 升序首行（R6-1），PUT 的
+  PK 三键不可被 patch 改写（Mapper.applyUpdate 摘 testingStandardCode 合并）；DELETE 删
+  该 obj+param 全部 standard 行（@Modifying JPQL，未命中 404，@Transactional）；list 三参
+  可选等值过滤 + ORDER BY testingStandardCode asc（第三参 testingStandardCode 契约生成面
+  未声明且生成物禁改，Controller 经 RequestContextHolder 读取）；POST 缺 standard →
+  400 VALIDATION_ERROR「testingStandardCode 必填（库列非空且为主键成员）」（新增
+  DomainValidationException + GlobalExceptionHandler 映射，修 live 500）、dup 三键 →
+  400「计算方法已存在（object+parameter+standard）」、成功 201；list/single/PUT/POST
+  响应附派生 id `cr-<obj>-<param>`（生成 DTO 禁改无扩展面，CalculationMethodPayloads
+  在 controller 出口折 DTO 为 JSON 节点树附 id——Jackson mix-in 实证不成立后弃用）。
+  测试：CalculationRuleServiceTest.java 更名 CalculationMethodServiceTest.java（类名对齐）
+  并改写 13 用例（三键 filter/findFirst/deleteByObjectAndParameter + 400 语义 + 派生 id +
+  handler 映射）；red-first 走满（红灯证据两次入库 → phase --to green → 复绿）。
+  gate L0-L5 exit 0。live 验证：POST/GET/PUT/DELETE 全环 + 三参过滤实探过（5205
+  .env.local 重启）。挂账：404/400 envelope 带 details:{} 生成面差异（CT drop 名单已含，
+  不拦比对）。
 - chore(gen-shared): gen-shared marker 刷新批（shared 413cb67，141 commit 契约累积漂移
   收口，消费侧 mirror 同步按家族治理免批）。生成面 regen（shared dto/api + 新增
   report-name-interfaces 面 + `RetestMode`；ExtFieldDef 三件随契约退役）。

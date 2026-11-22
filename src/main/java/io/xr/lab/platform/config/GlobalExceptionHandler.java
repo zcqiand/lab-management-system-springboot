@@ -1,6 +1,7 @@
 package io.xr.lab.platform.config;
 
 import io.xr.lab.platform.auth.sso.SaasAuthException;
+import io.xr.lab.platform.service.DomainValidationException;
 import io.xr.lab.platform.service.MenusUnavailableException;
 import io.xr.lab.platform.service.SaasIdpUnavailableException;
 import io.xr.lab.shared.dto.ErrorResponse;
@@ -28,6 +29,15 @@ public class GlobalExceptionHandler {
   @ExceptionHandler(IllegalArgumentException.class)
   public ResponseEntity<ErrorResponse> badRequest(IllegalArgumentException e) {
     return respond(HttpStatus.BAD_REQUEST, "BAD_REQUEST", e.getMessage());
+  }
+
+  /**
+   * 业务校验失败 → 400 VALIDATION_ERROR（对齐 nextjs route 层 fail-fast：缺 testingStandardCode / dup 三键等指名
+   * 400，绝不落 DB 23502 → 500）。
+   */
+  @ExceptionHandler(DomainValidationException.class)
+  public ResponseEntity<ErrorResponse> validationError(DomainValidationException e) {
+    return respond(HttpStatus.BAD_REQUEST, "VALIDATION_ERROR", e.getMessage());
   }
 
   @ExceptionHandler({SecurityException.class, AuthenticationException.class})

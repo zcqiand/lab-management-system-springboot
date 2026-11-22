@@ -10,8 +10,9 @@ import jakarta.persistence.IdClass;
 import jakarta.persistence.Table;
 
 /**
- * V009__init_report_names.sql — 计算方法（M06.F05）。平台级字典（无 tenant_id）。PK = (inspection_object_code,
- * inspection_parameter_code)。
+ * V009__init_report_names.sql — 计算方法（M06.F05）。平台级字典（无 tenant_id）。PK = 三键 (inspection_object_code,
+ * inspection_parameter_code, testing_standard_code)（V018：standard 升 PK 成员身份 + NOT NULL + FK →
+ * inspection_standards）。
  */
 @Entity
 @Table(name = "inspection_calculation_methods")
@@ -26,7 +27,8 @@ public class CalculationMethodEntity {
   @Column(name = "inspection_parameter_code", length = 64, nullable = false)
   private String inspectionParameterCode;
 
-  @Column(name = "testing_standard_code", length = 64)
+  @Id
+  @Column(name = "testing_standard_code", length = 64, nullable = false)
   private String testingStandardCode;
 
   @Column(name = "report_name_code", length = 64)
