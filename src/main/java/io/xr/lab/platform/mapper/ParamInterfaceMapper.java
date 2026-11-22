@@ -21,30 +21,25 @@ public final class ParamInterfaceMapper {
   private ParamInterfaceMapper() {}
 
   public static ParamInterface toDto(ParamInterfaceEntity e) {
+    // version 为服务端管理字段（契约注记「缺省 1」）：Entity 端无对应列，出参恒为缺省 1
     return new ParamInterface()
         .code(e.getCode())
         .name(e.getName())
-        .componentPath(e.getComponentPath())
         .description(e.getDescription())
-        .isOfficial(e.getIsOfficial())
-        .sortOrder(e.getSortOrder())
+        .version(1)
         .config(deserialize(e.getConfig()))
         .createdAt(e.getCreatedAt())
         .updatedAt(e.getUpdatedAt());
   }
 
   public static ParamInterfaceEntity fromCreate(CreateParamInterfaceRequest req, String now) {
-    if (req.getCode() == null || req.getComponentPath() == null) {
-      throw new IllegalArgumentException("code and componentPath are required");
+    if (req.getCode() == null) {
+      throw new IllegalArgumentException("code is required");
     }
     ParamInterfaceEntity e = new ParamInterfaceEntity();
     e.setCode(req.getCode());
     e.setName(req.getName());
-    e.setComponentPath(req.getComponentPath());
     e.setDescription(req.getDescription());
-    e.setIsOfficial(req.getIsOfficial());
-    Integer sort = req.getSortOrder();
-    e.setSortOrder(sort != null ? sort : 0);
     e.setConfig(serialize(req.getConfig()));
     e.setCreatedAt(now);
     e.setUpdatedAt(now);
@@ -53,20 +48,12 @@ public final class ParamInterfaceMapper {
 
   public static void applyUpdate(
       ParamInterfaceEntity e, UpdateParamInterfaceRequest req, String now) {
+    // version 为服务端管理字段，update 入参不落库
     if (req.getName() != null) {
       e.setName(req.getName());
     }
-    if (req.getComponentPath() != null) {
-      e.setComponentPath(req.getComponentPath());
-    }
     if (req.getDescription() != null) {
       e.setDescription(req.getDescription());
-    }
-    if (req.getIsOfficial() != null) {
-      e.setIsOfficial(req.getIsOfficial());
-    }
-    if (req.getSortOrder() != null) {
-      e.setSortOrder(req.getSortOrder());
     }
     if (req.getConfig() != null) {
       e.setConfig(serialize(req.getConfig()));

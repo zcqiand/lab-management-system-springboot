@@ -25,23 +25,16 @@ import org.springframework.web.bind.annotation.RestController;
 /**
  * M04.F06/07/08/09 码表 controller（B2）。实现生成的 {@link InspectionCatalogApi}（16 端点）。
  *
- * <p>tenant_id 从 JWT claim 取（{@link #currentTenantIdOrDefault}），未带 token / 无 claim 时 dev fallback
- * TENANT-001。 业务 全部在 {@link CatalogService}。
- *
  * <p>4 个 list GET 端点返 OpenAPI `Page<T>` 包裹（items / page / pageSize / total）， 与 shared TypeSpec
  * `Page<T>` 一致。
  */
 @RestController
 public class InspectionCatalogController implements InspectionCatalogApi {
 
-  private static final String DEFAULT_TENANT = "TENANT-001";
-
   private final CatalogService service;
-  private final ConfigUserDirectory directory;
 
-  public InspectionCatalogController(CatalogService service, ConfigUserDirectory directory) {
+  public InspectionCatalogController(CatalogService service) {
     this.service = service;
-    this.directory = directory;
   }
 
   // === Brand (M04.F09) ===
@@ -49,8 +42,7 @@ public class InspectionCatalogController implements InspectionCatalogApi {
   @Override
   public ResponseEntity<CatalogListBrands200Response> catalogListBrands(
       Integer page, Integer pageSize, String inspectionObjectCode, String keyword) {
-    List<InspectionBrand> list =
-        service.listBrands(currentTenantIdOrDefault(), inspectionObjectCode, keyword);
+    List<InspectionBrand> list = service.listBrands(inspectionObjectCode, keyword);
     int effectivePage = page == null ? 1 : page;
     int effectivePageSize = pageSize == null ? list.size() : pageSize;
     return ResponseEntity.ok(
@@ -64,20 +56,18 @@ public class InspectionCatalogController implements InspectionCatalogApi {
   @Override
   public ResponseEntity<InspectionBrand> catalogCreateBrand(
       CreateCatalogEntryRequest createCatalogEntryRequest) {
-    return ResponseEntity.ok(
-        service.createBrand(currentTenantIdOrDefault(), createCatalogEntryRequest));
+    return ResponseEntity.ok(service.createBrand(createCatalogEntryRequest));
   }
 
   @Override
   public ResponseEntity<InspectionBrand> catalogUpdateBrand(
       String code, UpdateCatalogEntryRequest updateCatalogEntryRequest) {
-    return ResponseEntity.ok(
-        service.updateBrand(currentTenantIdOrDefault(), code, updateCatalogEntryRequest));
+    return ResponseEntity.ok(service.updateBrand(code, updateCatalogEntryRequest));
   }
 
   @Override
   public ResponseEntity<Void> catalogDeleteBrand(String code) {
-    service.deleteBrand(currentTenantIdOrDefault(), code);
+    service.deleteBrand(code);
     return ResponseEntity.noContent().build();
   }
 
@@ -86,8 +76,7 @@ public class InspectionCatalogController implements InspectionCatalogApi {
   @Override
   public ResponseEntity<CatalogListGrades200Response> catalogListGrades(
       Integer page, Integer pageSize, String inspectionObjectCode, String keyword) {
-    List<InspectionGrade> list =
-        service.listGrades(currentTenantIdOrDefault(), inspectionObjectCode, keyword);
+    List<InspectionGrade> list = service.listGrades(inspectionObjectCode, keyword);
     int effectivePage = page == null ? 1 : page;
     int effectivePageSize = pageSize == null ? list.size() : pageSize;
     return ResponseEntity.ok(
@@ -101,20 +90,18 @@ public class InspectionCatalogController implements InspectionCatalogApi {
   @Override
   public ResponseEntity<InspectionGrade> catalogCreateGrade(
       CreateCatalogEntryRequest createCatalogEntryRequest) {
-    return ResponseEntity.ok(
-        service.createGrade(currentTenantIdOrDefault(), createCatalogEntryRequest));
+    return ResponseEntity.ok(service.createGrade(createCatalogEntryRequest));
   }
 
   @Override
   public ResponseEntity<InspectionGrade> catalogUpdateGrade(
       String code, UpdateCatalogEntryRequest updateCatalogEntryRequest) {
-    return ResponseEntity.ok(
-        service.updateGrade(currentTenantIdOrDefault(), code, updateCatalogEntryRequest));
+    return ResponseEntity.ok(service.updateGrade(code, updateCatalogEntryRequest));
   }
 
   @Override
   public ResponseEntity<Void> catalogDeleteGrade(String code) {
-    service.deleteGrade(currentTenantIdOrDefault(), code);
+    service.deleteGrade(code);
     return ResponseEntity.noContent().build();
   }
 
@@ -123,8 +110,7 @@ public class InspectionCatalogController implements InspectionCatalogApi {
   @Override
   public ResponseEntity<CatalogListModels200Response> catalogListModels(
       Integer page, Integer pageSize, String inspectionObjectCode, String keyword) {
-    List<InspectionModel> list =
-        service.listModels(currentTenantIdOrDefault(), inspectionObjectCode, keyword);
+    List<InspectionModel> list = service.listModels(inspectionObjectCode, keyword);
     int effectivePage = page == null ? 1 : page;
     int effectivePageSize = pageSize == null ? list.size() : pageSize;
     return ResponseEntity.ok(
@@ -138,20 +124,18 @@ public class InspectionCatalogController implements InspectionCatalogApi {
   @Override
   public ResponseEntity<InspectionModel> catalogCreateModel(
       CreateCatalogEntryRequest createCatalogEntryRequest) {
-    return ResponseEntity.ok(
-        service.createModel(currentTenantIdOrDefault(), createCatalogEntryRequest));
+    return ResponseEntity.ok(service.createModel(createCatalogEntryRequest));
   }
 
   @Override
   public ResponseEntity<InspectionModel> catalogUpdateModel(
       String code, UpdateCatalogEntryRequest updateCatalogEntryRequest) {
-    return ResponseEntity.ok(
-        service.updateModel(currentTenantIdOrDefault(), code, updateCatalogEntryRequest));
+    return ResponseEntity.ok(service.updateModel(code, updateCatalogEntryRequest));
   }
 
   @Override
   public ResponseEntity<Void> catalogDeleteModel(String code) {
-    service.deleteModel(currentTenantIdOrDefault(), code);
+    service.deleteModel(code);
     return ResponseEntity.noContent().build();
   }
 
@@ -160,8 +144,7 @@ public class InspectionCatalogController implements InspectionCatalogApi {
   @Override
   public ResponseEntity<CatalogListSpecs200Response> catalogListSpecs(
       Integer page, Integer pageSize, String inspectionObjectCode, String keyword) {
-    List<InspectionSpec> list =
-        service.listSpecs(currentTenantIdOrDefault(), inspectionObjectCode, keyword);
+    List<InspectionSpec> list = service.listSpecs(inspectionObjectCode, keyword);
     int effectivePage = page == null ? 1 : page;
     int effectivePageSize = pageSize == null ? list.size() : pageSize;
     return ResponseEntity.ok(
@@ -175,33 +158,22 @@ public class InspectionCatalogController implements InspectionCatalogApi {
   @Override
   public ResponseEntity<InspectionSpec> catalogCreateSpec(
       CreateCatalogEntryRequest createCatalogEntryRequest) {
-    return ResponseEntity.ok(
-        service.createSpec(currentTenantIdOrDefault(), createCatalogEntryRequest));
+    return ResponseEntity.ok(service.createSpec(createCatalogEntryRequest));
   }
 
   @Override
   public ResponseEntity<InspectionSpec> catalogUpdateSpec(
       String code, UpdateCatalogEntryRequest updateCatalogEntryRequest) {
-    return ResponseEntity.ok(
-        service.updateSpec(currentTenantIdOrDefault(), code, updateCatalogEntryRequest));
+    return ResponseEntity.ok(service.updateSpec(code, updateCatalogEntryRequest));
   }
 
   @Override
   public ResponseEntity<Void> catalogDeleteSpec(String code) {
-    service.deleteSpec(currentTenantIdOrDefault(), code);
+    service.deleteSpec(code);
     return ResponseEntity.noContent().build();
   }
 
   // === JWT claims helper (镜像 AuthController#currentClaims) ===
-
-  private String currentTenantIdOrDefault() {
-    Map<String, Object> claims = currentClaims();
-    Object t = claims.get("tenant_id");
-    if (t != null && !t.toString().isEmpty()) {
-      return t.toString();
-    }
-    return directory.defaultTenant().getTenantId();
-  }
 
   static Map<String, Object> currentClaims() {
     Authentication auth = SecurityContextHolder.getContext().getAuthentication();

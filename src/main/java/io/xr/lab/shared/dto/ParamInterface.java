@@ -22,15 +22,10 @@ public class ParamInterface {
   @JsonInclude(JsonInclude.Include.NON_NULL)
   private @Nullable String name;
 
-  private String componentPath;
-
   @JsonInclude(JsonInclude.Include.NON_NULL)
   private @Nullable String description;
 
-  @JsonInclude(JsonInclude.Include.NON_NULL)
-  private @Nullable Boolean isOfficial;
-
-  private Integer sortOrder;
+  private Integer version;
 
   @JsonInclude(JsonInclude.Include.NON_NULL)
   private Map<String, Object> config = new HashMap<>();
@@ -44,11 +39,9 @@ public class ParamInterface {
   }
 
   /** Constructor with only required parameters */
-  public ParamInterface(
-      String code, String componentPath, Integer sortOrder, String createdAt, String updatedAt) {
+  public ParamInterface(String code, Integer version, String createdAt, String updatedAt) {
     this.code = code;
-    this.componentPath = componentPath;
-    this.sortOrder = sortOrder;
+    this.version = version;
     this.createdAt = createdAt;
     this.updatedAt = updatedAt;
   }
@@ -96,28 +89,6 @@ public class ParamInterface {
     this.name = name;
   }
 
-  public ParamInterface componentPath(String componentPath) {
-    this.componentPath = componentPath;
-    return this;
-  }
-
-  /**
-   * Get componentPath
-   *
-   * @return componentPath
-   */
-  @NotNull
-  @Schema(name = "componentPath", requiredMode = Schema.RequiredMode.REQUIRED)
-  @JsonProperty("componentPath")
-  public String getComponentPath() {
-    return componentPath;
-  }
-
-  @JsonProperty("componentPath")
-  public void setComponentPath(String componentPath) {
-    this.componentPath = componentPath;
-  }
-
   public ParamInterface description(@Nullable String description) {
     this.description = description;
     return this;
@@ -139,47 +110,29 @@ public class ParamInterface {
     this.description = description;
   }
 
-  public ParamInterface isOfficial(@Nullable Boolean isOfficial) {
-    this.isOfficial = isOfficial;
+  public ParamInterface version(Integer version) {
+    this.version = version;
     return this;
   }
 
   /**
-   * Get isOfficial
+   * 表单结构版本，结构迭代升级用，服务端管理，缺省 1。
    *
-   * @return isOfficial
-   */
-  @Schema(name = "isOfficial", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
-  @JsonProperty("isOfficial")
-  public @Nullable Boolean getIsOfficial() {
-    return isOfficial;
-  }
-
-  @JsonProperty("isOfficial")
-  public void setIsOfficial(@Nullable Boolean isOfficial) {
-    this.isOfficial = isOfficial;
-  }
-
-  public ParamInterface sortOrder(Integer sortOrder) {
-    this.sortOrder = sortOrder;
-    return this;
-  }
-
-  /**
-   * Get sortOrder
-   *
-   * @return sortOrder
+   * @return version
    */
   @NotNull
-  @Schema(name = "sortOrder", requiredMode = Schema.RequiredMode.REQUIRED)
-  @JsonProperty("sortOrder")
-  public Integer getSortOrder() {
-    return sortOrder;
+  @Schema(
+      name = "version",
+      description = "表单结构版本，结构迭代升级用，服务端管理，缺省 1。",
+      requiredMode = Schema.RequiredMode.REQUIRED)
+  @JsonProperty("version")
+  public Integer getVersion() {
+    return version;
   }
 
-  @JsonProperty("sortOrder")
-  public void setSortOrder(Integer sortOrder) {
-    this.sortOrder = sortOrder;
+  @JsonProperty("version")
+  public void setVersion(Integer version) {
+    this.version = version;
   }
 
   public ParamInterface config(Map<String, Object> config) {
@@ -196,11 +149,14 @@ public class ParamInterface {
   }
 
   /**
-   * Get config
+   * 表单结构定义（Schema）：{ title?, fields[], computed?, params? }。
    *
    * @return config
    */
-  @Schema(name = "config", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @Schema(
+      name = "config",
+      description = "表单结构定义（Schema）：{ title?, fields[], computed?, params? }。",
+      requiredMode = Schema.RequiredMode.NOT_REQUIRED)
   @JsonProperty("config")
   public Map<String, Object> getConfig() {
     return config;
@@ -266,10 +222,8 @@ public class ParamInterface {
     ParamInterface paramInterface = (ParamInterface) o;
     return Objects.equals(this.code, paramInterface.code)
         && Objects.equals(this.name, paramInterface.name)
-        && Objects.equals(this.componentPath, paramInterface.componentPath)
         && Objects.equals(this.description, paramInterface.description)
-        && Objects.equals(this.isOfficial, paramInterface.isOfficial)
-        && Objects.equals(this.sortOrder, paramInterface.sortOrder)
+        && Objects.equals(this.version, paramInterface.version)
         && Objects.equals(this.config, paramInterface.config)
         && Objects.equals(this.createdAt, paramInterface.createdAt)
         && Objects.equals(this.updatedAt, paramInterface.updatedAt);
@@ -277,16 +231,7 @@ public class ParamInterface {
 
   @Override
   public int hashCode() {
-    return Objects.hash(
-        code,
-        name,
-        componentPath,
-        description,
-        isOfficial,
-        sortOrder,
-        config,
-        createdAt,
-        updatedAt);
+    return Objects.hash(code, name, description, version, config, createdAt, updatedAt);
   }
 
   @Override
@@ -295,10 +240,8 @@ public class ParamInterface {
     sb.append("class ParamInterface {\n");
     sb.append("    code: ").append(toIndentedString(code)).append("\n");
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
-    sb.append("    componentPath: ").append(toIndentedString(componentPath)).append("\n");
     sb.append("    description: ").append(toIndentedString(description)).append("\n");
-    sb.append("    isOfficial: ").append(toIndentedString(isOfficial)).append("\n");
-    sb.append("    sortOrder: ").append(toIndentedString(sortOrder)).append("\n");
+    sb.append("    version: ").append(toIndentedString(version)).append("\n");
     sb.append("    config: ").append(toIndentedString(config)).append("\n");
     sb.append("    createdAt: ").append(toIndentedString(createdAt)).append("\n");
     sb.append("    updatedAt: ").append(toIndentedString(updatedAt)).append("\n");

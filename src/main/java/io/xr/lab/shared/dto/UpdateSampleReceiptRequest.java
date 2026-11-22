@@ -4,6 +4,7 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.annotation.Generated;
+import jakarta.validation.Valid;
 import jakarta.validation.constraints.*;
 import java.util.*;
 import java.util.ArrayList;
@@ -94,6 +95,9 @@ public class UpdateSampleReceiptRequest {
 
   @JsonInclude(JsonInclude.Include.NON_NULL)
   private @Nullable String originalRecordNo;
+
+  @JsonInclude(JsonInclude.Include.NON_NULL)
+  private @Nullable RetestMode retestMode;
 
   @JsonInclude(JsonInclude.Include.NON_NULL)
   private @Nullable String remark;
@@ -655,6 +659,28 @@ public class UpdateSampleReceiptRequest {
     this.originalRecordNo = originalRecordNo;
   }
 
+  public UpdateSampleReceiptRequest retestMode(@Nullable RetestMode retestMode) {
+    this.retestMode = retestMode;
+    return this;
+  }
+
+  /**
+   * Get retestMode
+   *
+   * @return retestMode
+   */
+  @Valid
+  @Schema(name = "retestMode", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @JsonProperty("retestMode")
+  public @Nullable RetestMode getRetestMode() {
+    return retestMode;
+  }
+
+  @JsonProperty("retestMode")
+  public void setRetestMode(@Nullable RetestMode retestMode) {
+    this.retestMode = retestMode;
+  }
+
   public UpdateSampleReceiptRequest remark(@Nullable String remark) {
     this.remark = remark;
     return this;
@@ -800,6 +826,7 @@ public class UpdateSampleReceiptRequest {
         && Objects.equals(this.testStartDate, updateSampleReceiptRequest.testStartDate)
         && Objects.equals(this.testEndDate, updateSampleReceiptRequest.testEndDate)
         && Objects.equals(this.originalRecordNo, updateSampleReceiptRequest.originalRecordNo)
+        && Objects.equals(this.retestMode, updateSampleReceiptRequest.retestMode)
         && Objects.equals(this.remark, updateSampleReceiptRequest.remark)
         && Objects.equals(this.judgmentBasis, updateSampleReceiptRequest.judgmentBasis)
         && Objects.equals(this.testingBasis, updateSampleReceiptRequest.testingBasis)
@@ -835,6 +862,7 @@ public class UpdateSampleReceiptRequest {
         testStartDate,
         testEndDate,
         originalRecordNo,
+        retestMode,
         remark,
         judgmentBasis,
         testingBasis,
@@ -875,6 +903,7 @@ public class UpdateSampleReceiptRequest {
     sb.append("    testStartDate: ").append(toIndentedString(testStartDate)).append("\n");
     sb.append("    testEndDate: ").append(toIndentedString(testEndDate)).append("\n");
     sb.append("    originalRecordNo: ").append(toIndentedString(originalRecordNo)).append("\n");
+    sb.append("    retestMode: ").append(toIndentedString(retestMode)).append("\n");
     sb.append("    remark: ").append(toIndentedString(remark)).append("\n");
     sb.append("    judgmentBasis: ").append(toIndentedString(judgmentBasis)).append("\n");
     sb.append("    testingBasis: ").append(toIndentedString(testingBasis)).append("\n");

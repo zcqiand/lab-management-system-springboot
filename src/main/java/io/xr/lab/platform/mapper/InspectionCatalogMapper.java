@@ -24,7 +24,6 @@ public final class InspectionCatalogMapper {
   public static InspectionBrand toDto(InspectionBrandEntity e) {
     return new InspectionBrand()
         .code(e.getCode())
-        .tenantId(e.getTenantId())
         .inspectionObjectCode(e.getInspectionObjectCode())
         .name(e.getName())
         .remark(e.getRemark())
@@ -33,15 +32,13 @@ public final class InspectionCatalogMapper {
         .updatedAt(e.getUpdatedAt());
   }
 
-  public static InspectionBrandEntity fromCreate(
-      CreateCatalogEntryRequest req, String tenantId, String now) {
+  public static InspectionBrandEntity fromCreate(CreateCatalogEntryRequest req, String now) {
     String code = req.getCode();
     String name = req.getName();
     if (code == null || name == null) {
       throw new IllegalArgumentException("code and name are required");
     }
     InspectionBrandEntity e = new InspectionBrandEntity();
-    e.setTenantId(tenantId);
     e.setCode(code);
     e.setInspectionObjectCode(req.getInspectionObjectCode());
     e.setName(name);
@@ -75,7 +72,6 @@ public final class InspectionCatalogMapper {
   public static InspectionModel toDto(InspectionModelEntity e) {
     return new InspectionModel()
         .code(e.getCode())
-        .tenantId(e.getTenantId())
         .inspectionObjectCode(e.getInspectionObjectCode())
         .name(e.getName())
         .remark(e.getRemark())
@@ -84,15 +80,13 @@ public final class InspectionCatalogMapper {
         .updatedAt(e.getUpdatedAt());
   }
 
-  public static InspectionModelEntity fromCreateModel(
-      CreateCatalogEntryRequest req, String tenantId, String now) {
+  public static InspectionModelEntity fromCreateModel(CreateCatalogEntryRequest req, String now) {
     String code = req.getCode();
     String name = req.getName();
     if (code == null || name == null) {
       throw new IllegalArgumentException("code and name are required");
     }
     InspectionModelEntity e = new InspectionModelEntity();
-    e.setTenantId(tenantId);
     e.setCode(code);
     e.setInspectionObjectCode(req.getInspectionObjectCode());
     e.setName(name);
@@ -126,7 +120,6 @@ public final class InspectionCatalogMapper {
   public static InspectionSpec toDto(InspectionSpecEntity e) {
     return new InspectionSpec()
         .code(e.getCode())
-        .tenantId(e.getTenantId())
         .inspectionObjectCode(e.getInspectionObjectCode())
         .name(e.getName())
         .remark(e.getRemark())
@@ -135,15 +128,13 @@ public final class InspectionCatalogMapper {
         .updatedAt(e.getUpdatedAt());
   }
 
-  public static InspectionSpecEntity fromCreateSpec(
-      CreateCatalogEntryRequest req, String tenantId, String now) {
+  public static InspectionSpecEntity fromCreateSpec(CreateCatalogEntryRequest req, String now) {
     String code = req.getCode();
     String name = req.getName();
     if (code == null || name == null) {
       throw new IllegalArgumentException("code and name are required");
     }
     InspectionSpecEntity e = new InspectionSpecEntity();
-    e.setTenantId(tenantId);
     e.setCode(code);
     e.setInspectionObjectCode(req.getInspectionObjectCode());
     e.setName(name);
@@ -177,7 +168,6 @@ public final class InspectionCatalogMapper {
   public static InspectionGrade toDto(InspectionGradeEntity e) {
     return new InspectionGrade()
         .code(e.getCode())
-        .tenantId(e.getTenantId())
         .inspectionObjectCode(e.getInspectionObjectCode())
         .name(e.getName())
         .remark(e.getRemark())
@@ -186,15 +176,13 @@ public final class InspectionCatalogMapper {
         .updatedAt(e.getUpdatedAt());
   }
 
-  public static InspectionGradeEntity fromCreateGrade(
-      CreateCatalogEntryRequest req, String tenantId, String now) {
+  public static InspectionGradeEntity fromCreateGrade(CreateCatalogEntryRequest req, String now) {
     String code = req.getCode();
     String name = req.getName();
     if (code == null || name == null) {
       throw new IllegalArgumentException("code and name are required");
     }
     InspectionGradeEntity e = new InspectionGradeEntity();
-    e.setTenantId(tenantId);
     e.setCode(code);
     e.setInspectionObjectCode(req.getInspectionObjectCode());
     e.setName(name);

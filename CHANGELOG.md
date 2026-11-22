@@ -5,6 +5,28 @@
 
 ## [Unreleased]
 
+- chore(gen-shared): gen-shared marker 刷新批（shared 413cb67，141 commit 契约累积漂移
+  收口，消费侧 mirror 同步按家族治理免批）。生成面 regen（shared dto/api + 新增
+  report-name-interfaces 面 + `RetestMode`；ExtFieldDef 三件随契约退役）。
+  实体层漂移修复：新增 `TimestamptzStringConverter`（AttributeConverter&lt;String, Instant&gt;，
+  ISO-8601 ↔ Instant，null/空串直通）+ 24 实体 created_at/updated_at 挂 @Convert
+  （原 String 默认推 varchar vs 库 timestamptz → RepositoryPgTest schema-validation 红，
+  42704/42804 同族）；SampleReceiptEntity.issued_at 本就 OffsetDateTime 原生映射不动。
+  实体 stale 列摘除（对账工具 `_work/diff_entity_schema.py` 驱动，STALE 归零）：
+  ParamInterfaceEntity component_path/is_official/sort_order、CalculationMethod
+  specimen_count、InspectionObject inspection_specialty_code、InspectionReportName
+  ext_fields、Sample curing_condition/age、TestRecord requirement_code、
+  ParamInterfaceLink config；码表实体摘 tenant_id @Id/@IdClass（CatalogEntryKey 删）。
+  TechnicalRequirementEntity min/max_value Integer→BigDecimal（库 numeric(12,4)，
+  换算收 mapper，DTO 面零改动）。六裁定连锁：4 码表 Repository/Service/Controller 全链
+  摘 tenantId；对象专项改 junction EXISTS 派生（InspectionDictionaryService 经
+  InspectionSpecialtyObjectRepository，写入走 InspectionJunctionService——nextjs 同形）。
+  phase lock：红灯证据经 stash 主代码复现真红（L4 schema-validation）→ 恢复复绿 →
+  凭证据出区，未用 --force。gate L0-L5 exit 0（231/231）。同步清单：vue/react/aspnetcore
+  同批同节奏提交（marker 全家族统一 413cb67）。
+  挂账（禁顺手做）：4 处实体 MISSING（库有列实体未映射不拦验证：ParamInterface.version、
+  ParamInterfaceLink.inspection_standard_code、SampleReceipt.ext/retest_mode、
+  TestRecord.ext）；DTO TenantId/InspectionSpecialtyCode 契约面摘除（shared 人批另批）。
 - refactor(tech-req): 技术要求全链摘除租户面（2026-11-18 账 11 收链追补，照 nextjs 624c26d
   「平台级编目，无租户列=认证但全局 R6-3」同形——2026-11-09 人裁 tech_req 归全局共享，
   DB 无 tenant_id 列，go live POST 500 42703 实证）。Key 8 列摘 tenantId（3 键便利构造子

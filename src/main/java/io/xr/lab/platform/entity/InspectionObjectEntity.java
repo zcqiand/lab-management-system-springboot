@@ -3,6 +3,7 @@ package io.xr.lab.platform.entity;
 // @impl M06.F02.I01 — book anchor (xr-know-007)
 
 import jakarta.persistence.Column;
+import jakarta.persistence.Convert;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
@@ -18,9 +19,6 @@ public class InspectionObjectEntity {
   @Id
   @Column(name = "code", length = 64, nullable = false)
   private String code;
-
-  @Column(name = "inspection_specialty_code", length = 64, nullable = false)
-  private String inspectionSpecialtyCode;
 
   @Column(name = "source_project_no", nullable = false)
   private String sourceProjectNo;
@@ -44,9 +42,11 @@ public class InspectionObjectEntity {
   private Integer sortOrder = 0;
 
   @Column(name = "created_at", nullable = false)
+  @Convert(converter = TimestamptzStringConverter.class)
   private String createdAt = "";
 
   @Column(name = "updated_at", nullable = false)
+  @Convert(converter = TimestamptzStringConverter.class)
   private String updatedAt = "";
 
   public String getCode() {
@@ -55,14 +55,6 @@ public class InspectionObjectEntity {
 
   public void setCode(String code) {
     this.code = code;
-  }
-
-  public String getInspectionSpecialtyCode() {
-    return inspectionSpecialtyCode;
-  }
-
-  public void setInspectionSpecialtyCode(String v) {
-    this.inspectionSpecialtyCode = v;
   }
 
   public String getSourceProjectNo() {

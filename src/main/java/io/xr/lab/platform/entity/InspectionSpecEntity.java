@@ -1,20 +1,15 @@
 package io.xr.lab.platform.entity;
 
 import jakarta.persistence.Column;
+import jakarta.persistence.Convert;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
-import jakarta.persistence.IdClass;
 import jakarta.persistence.Table;
 
 /** V004 — 规格码表（M04.F07），结构同 Brand。 */
 @Entity
 @Table(name = "inspection_specs")
-@IdClass(CatalogEntryKey.class)
 public class InspectionSpecEntity {
-
-  @Id
-  @Column(name = "tenant_id", length = 64, nullable = false)
-  private String tenantId = "";
 
   @Id
   @Column(name = "code", length = 64, nullable = false)
@@ -33,9 +28,11 @@ public class InspectionSpecEntity {
   private Integer sortOrder = 0;
 
   @Column(name = "created_at", nullable = false)
+  @Convert(converter = TimestamptzStringConverter.class)
   private String createdAt = "";
 
   @Column(name = "updated_at", nullable = false)
+  @Convert(converter = TimestamptzStringConverter.class)
   private String updatedAt = "";
 
   public String getCode() {
@@ -44,14 +41,6 @@ public class InspectionSpecEntity {
 
   public void setCode(String code) {
     this.code = code;
-  }
-
-  public String getTenantId() {
-    return tenantId;
-  }
-
-  public void setTenantId(String tenantId) {
-    this.tenantId = tenantId;
   }
 
   public String getInspectionObjectCode() {

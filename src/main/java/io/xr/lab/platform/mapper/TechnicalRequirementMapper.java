@@ -21,8 +21,8 @@ public final class TechnicalRequirementMapper {
         .judgmentStandardCode(e.getJudgmentStandardCode())
         .conditions(e.getConditions())
         .valueType(e.getValueType())
-        .minValue(e.getMinValue())
-        .maxValue(e.getMaxValue())
+        .minValue(toDtoInt(e.getMinValue()))
+        .maxValue(toDtoInt(e.getMaxValue()))
         .targetValue(e.getTargetValue())
         .expression(e.getExpression())
         .unit(e.getUnit())
@@ -59,8 +59,8 @@ public final class TechnicalRequirementMapper {
     e.setConditions(req.getConditions());
     RequirementValueType valueType = req.getValueType();
     e.setValueType(valueType != null ? valueType : RequirementValueType.NUMERIC);
-    e.setMinValue(req.getMinValue());
-    e.setMaxValue(req.getMaxValue());
+    e.setMinValue(toEntityDecimal(req.getMinValue()));
+    e.setMaxValue(toEntityDecimal(req.getMaxValue()));
     e.setTargetValue(req.getTargetValue());
     e.setExpression(req.getExpression());
     e.setUnit(req.getUnit());
@@ -90,12 +90,21 @@ public final class TechnicalRequirementMapper {
     return e;
   }
 
+  /** DB 列 numeric(12,4)（schema.ts），DTO 面 Integer——换算收在 mapper */
+  private static java.math.BigDecimal toEntityDecimal(Integer v) {
+    return v == null ? null : java.math.BigDecimal.valueOf(v);
+  }
+
+  private static Integer toDtoInt(java.math.BigDecimal v) {
+    return v == null ? null : v.intValue();
+  }
+
   public static void applyUpdate(
       TechnicalRequirementEntity e, UpdateTechnicalRequirementRequest req, String now) {
     if (req.getConditions() != null) e.setConditions(req.getConditions());
     if (req.getValueType() != null) e.setValueType(req.getValueType());
-    if (req.getMinValue() != null) e.setMinValue(req.getMinValue());
-    if (req.getMaxValue() != null) e.setMaxValue(req.getMaxValue());
+    if (req.getMinValue() != null) e.setMinValue(toEntityDecimal(req.getMinValue()));
+    if (req.getMaxValue() != null) e.setMaxValue(toEntityDecimal(req.getMaxValue()));
     if (req.getTargetValue() != null) e.setTargetValue(req.getTargetValue());
     if (req.getExpression() != null) e.setExpression(req.getExpression());
     if (req.getUnit() != null) e.setUnit(req.getUnit());

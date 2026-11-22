@@ -26,9 +26,6 @@ public class UpdateCalculationMethodRequest {
   private @Nullable CalculationAlgorithmType algorithmType;
 
   @JsonInclude(JsonInclude.Include.NON_NULL)
-  private @Nullable Integer specimenCount;
-
-  @JsonInclude(JsonInclude.Include.NON_NULL)
   private @Nullable String formula;
 
   @JsonInclude(JsonInclude.Include.NON_NULL)
@@ -106,27 +103,6 @@ public class UpdateCalculationMethodRequest {
   @JsonProperty("algorithmType")
   public void setAlgorithmType(@Nullable CalculationAlgorithmType algorithmType) {
     this.algorithmType = algorithmType;
-  }
-
-  public UpdateCalculationMethodRequest specimenCount(@Nullable Integer specimenCount) {
-    this.specimenCount = specimenCount;
-    return this;
-  }
-
-  /**
-   * Get specimenCount
-   *
-   * @return specimenCount
-   */
-  @Schema(name = "specimenCount", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
-  @JsonProperty("specimenCount")
-  public @Nullable Integer getSpecimenCount() {
-    return specimenCount;
-  }
-
-  @JsonProperty("specimenCount")
-  public void setSpecimenCount(@Nullable Integer specimenCount) {
-    this.specimenCount = specimenCount;
   }
 
   public UpdateCalculationMethodRequest formula(@Nullable String formula) {
@@ -248,7 +224,6 @@ public class UpdateCalculationMethodRequest {
             this.testingStandardCode, updateCalculationMethodRequest.testingStandardCode)
         && Objects.equals(this.reportNameCode, updateCalculationMethodRequest.reportNameCode)
         && Objects.equals(this.algorithmType, updateCalculationMethodRequest.algorithmType)
-        && Objects.equals(this.specimenCount, updateCalculationMethodRequest.specimenCount)
         && Objects.equals(this.formula, updateCalculationMethodRequest.formula)
         && Objects.equals(this.conditions, updateCalculationMethodRequest.conditions)
         && Objects.equals(this.roundingRule, updateCalculationMethodRequest.roundingRule)
@@ -262,7 +237,6 @@ public class UpdateCalculationMethodRequest {
         testingStandardCode,
         reportNameCode,
         algorithmType,
-        specimenCount,
         formula,
         conditions,
         roundingRule,
@@ -279,7 +253,6 @@ public class UpdateCalculationMethodRequest {
         .append("\n");
     sb.append("    reportNameCode: ").append(toIndentedString(reportNameCode)).append("\n");
     sb.append("    algorithmType: ").append(toIndentedString(algorithmType)).append("\n");
-    sb.append("    specimenCount: ").append(toIndentedString(specimenCount)).append("\n");
     sb.append("    formula: ").append(toIndentedString(formula)).append("\n");
     sb.append("    conditions: ").append(toIndentedString(conditions)).append("\n");
     sb.append("    roundingRule: ").append(toIndentedString(roundingRule)).append("\n");

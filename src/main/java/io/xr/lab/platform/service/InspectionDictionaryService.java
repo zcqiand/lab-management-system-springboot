@@ -7,6 +7,7 @@ import io.xr.lab.platform.entity.InspectionStandardEntity;
 import io.xr.lab.platform.mapper.InspectionDictionaryMapper;
 import io.xr.lab.platform.repository.InspectionObjectRepository;
 import io.xr.lab.platform.repository.InspectionParameterRepository;
+import io.xr.lab.platform.repository.InspectionSpecialtyObjectRepository;
 import io.xr.lab.platform.repository.InspectionSpecialtyRepository;
 import io.xr.lab.platform.repository.InspectionStandardRepository;
 import io.xr.lab.shared.dto.CreateInspectionObjectRequest;
@@ -38,16 +39,19 @@ public class InspectionDictionaryService {
   private final InspectionObjectRepository objectRepo;
   private final InspectionParameterRepository parameterRepo;
   private final InspectionStandardRepository standardRepo;
+  private final InspectionSpecialtyObjectRepository specialtyObjectRepo;
 
   public InspectionDictionaryService(
       InspectionSpecialtyRepository specialtyRepo,
       InspectionObjectRepository objectRepo,
       InspectionParameterRepository parameterRepo,
-      InspectionStandardRepository standardRepo) {
+      InspectionStandardRepository standardRepo,
+      InspectionSpecialtyObjectRepository specialtyObjectRepo) {
     this.specialtyRepo = specialtyRepo;
     this.objectRepo = objectRepo;
     this.parameterRepo = parameterRepo;
     this.standardRepo = standardRepo;
+    this.specialtyObjectRepo = specialtyObjectRepo;
   }
 
   // === M06.F01 Specialty ===
@@ -84,14 +88,15 @@ public class InspectionDictionaryService {
 
   public List<InspectionObject> listObjects(String inspectionSpecialtyCode, String keyword) {
     return objectRepo.filter(n(inspectionSpecialtyCode), n(keyword)).stream()
-        .map(InspectionDictionaryMapper::toDto)
+        .map(e -> InspectionDictionaryMapper.toDto(e, specialtyOf(e.getCode())))
         .toList();
   }
 
   public InspectionObject createObject(CreateInspectionObjectRequest req) {
     String now = nowIso();
-    return InspectionDictionaryMapper.toDto(
-        objectRepo.save(InspectionDictionaryMapper.fromCreateObject(req, now)));
+    InspectionObjectEntity saved =
+        objectRepo.save(InspectionDictionaryMapper.fromCreateObject(req, now));
+    return InspectionDictionaryMapper.toDto(saved, specialtyOf(saved.getCode()));
   }
 
   public InspectionObject updateObject(String code, UpdateInspectionObjectRequest req) {
@@ -100,7 +105,8 @@ public class InspectionDictionaryService {
             .findById(code)
             .orElseThrow(() -> new NoSuchElementException("Object not found: " + code));
     InspectionDictionaryMapper.applyUpdateObject(entity, req, nowIso());
-    return InspectionDictionaryMapper.toDto(objectRepo.save(entity));
+    InspectionObjectEntity saved = objectRepo.save(entity);
+    return InspectionDictionaryMapper.toDto(saved, specialtyOf(saved.getCode()));
   }
 
   public void deleteObject(String code) {
@@ -169,6 +175,14 @@ public class InspectionDictionaryService {
       throw new NoSuchElementException("Standard not found: " + code);
     }
     standardRepo.deleteById(code);
+  }
+
+  /** junction 表派生对象的专项码（无关联时 null）；junction 写入走 InspectionJunctionService.linkSpecialtyObject */
+  private String specialtyOf(String objectCode) {
+    return specialtyObjectRepo.findByInspectionObjectCode(objectCode).stream()
+        .findFirst()
+        .map(io.xr.lab.platform.entity.InspectionSpecialtyObjectEntity::getInspectionSpecialtyCode)
+        .orElse(null);
   }
 
   private static String nowIso() {

@@ -90,7 +90,6 @@ class CalculationMethodServiceTest {
     verify(repo).save(captor.capture());
     CalculationMethodEntity saved = captor.getValue();
     assertEquals(CalculationAlgorithmType.MANUAL, saved.getAlgorithmType());
-    assertEquals(1, saved.getSpecimenCount());
     assertEquals(0, saved.getSortOrder());
     assertEquals(saved.getCreatedAt(), saved.getUpdatedAt());
     assertEquals("OBJ-1", out.getInspectionObjectCode());
@@ -110,10 +109,8 @@ class CalculationMethodServiceTest {
             "OBJ-1",
             "IP-1",
             new UpdateCalculationMethodRequest()
-                .algorithmType(CalculationAlgorithmType.SIMPLE_AVG)
-                .specimenCount(5));
+                .algorithmType(CalculationAlgorithmType.SIMPLE_AVG));
     assertEquals(CalculationAlgorithmType.SIMPLE_AVG, out.getAlgorithmType());
-    assertEquals(5, out.getSpecimenCount());
     assertEquals(0, out.getSortOrder()); // sortOrder 未传 = 维持 0
     assertTrue(out.getUpdatedAt().length() > 0);
   }
@@ -141,7 +138,6 @@ class CalculationMethodServiceTest {
     e.setInspectionObjectCode(obj);
     e.setInspectionParameterCode(param);
     e.setAlgorithmType(CalculationAlgorithmType.SIMPLE_AVG);
-    e.setSpecimenCount(3);
     e.setSortOrder(0);
     e.setCreatedAt("2026-08-18T10:00:00Z");
     e.setUpdatedAt("2026-08-18T10:00:00Z");

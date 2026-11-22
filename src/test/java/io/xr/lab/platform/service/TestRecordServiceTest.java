@@ -163,7 +163,6 @@ class TestRecordServiceTest {
     e.setSampleId("S-1");
     e.setParameterCode("P-1");
     e.setStandardCode(null);
-    e.setRequirementCode(null);
     e.setRequirement("req");
     e.setResult("res");
     e.setCreatedAt("2026-08-18T10:00:00Z");

@@ -4,11 +4,8 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.annotation.Generated;
-import jakarta.validation.Valid;
 import jakarta.validation.constraints.*;
 import java.util.*;
-import java.util.ArrayList;
-import java.util.List;
 import java.util.Objects;
 import org.springframework.lang.Nullable;
 
@@ -30,9 +27,6 @@ public class InspectionReportName {
 
   @JsonInclude(JsonInclude.Include.NON_NULL)
   private @Nullable String summaryName;
-
-  @JsonInclude(JsonInclude.Include.NON_NULL)
-  private List<@Valid ExtFieldDef> extFields = new ArrayList<>();
 
   @JsonInclude(JsonInclude.Include.NON_NULL)
   private @Nullable String description;
@@ -164,36 +158,6 @@ public class InspectionReportName {
     this.summaryName = summaryName;
   }
 
-  public InspectionReportName extFields(List<@Valid ExtFieldDef> extFields) {
-    this.extFields = extFields;
-    return this;
-  }
-
-  public InspectionReportName addExtFieldsItem(ExtFieldDef extFieldsItem) {
-    if (this.extFields == null) {
-      this.extFields = new ArrayList<>();
-    }
-    this.extFields.add(extFieldsItem);
-    return this;
-  }
-
-  /**
-   * Get extFields
-   *
-   * @return extFields
-   */
-  @Valid
-  @Schema(name = "extFields", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
-  @JsonProperty("extFields")
-  public List<@Valid ExtFieldDef> getExtFields() {
-    return extFields;
-  }
-
-  @JsonProperty("extFields")
-  public void setExtFields(List<@Valid ExtFieldDef> extFields) {
-    this.extFields = extFields;
-  }
-
   public InspectionReportName description(@Nullable String description) {
     this.description = description;
     return this;
@@ -295,7 +259,6 @@ public class InspectionReportName {
         && Objects.equals(this.fullName, inspectionReportName.fullName)
         && Objects.equals(this.templatePath, inspectionReportName.templatePath)
         && Objects.equals(this.summaryName, inspectionReportName.summaryName)
-        && Objects.equals(this.extFields, inspectionReportName.extFields)
         && Objects.equals(this.description, inspectionReportName.description)
         && Objects.equals(this.sortOrder, inspectionReportName.sortOrder)
         && Objects.equals(this.createdAt, inspectionReportName.createdAt)
@@ -310,7 +273,6 @@ public class InspectionReportName {
         fullName,
         templatePath,
         summaryName,
-        extFields,
         description,
         sortOrder,
         createdAt,
@@ -326,7 +288,6 @@ public class InspectionReportName {
     sb.append("    fullName: ").append(toIndentedString(fullName)).append("\n");
     sb.append("    templatePath: ").append(toIndentedString(templatePath)).append("\n");
     sb.append("    summaryName: ").append(toIndentedString(summaryName)).append("\n");
-    sb.append("    extFields: ").append(toIndentedString(extFields)).append("\n");
     sb.append("    description: ").append(toIndentedString(description)).append("\n");
     sb.append("    sortOrder: ").append(toIndentedString(sortOrder)).append("\n");
     sb.append("    createdAt: ").append(toIndentedString(createdAt)).append("\n");

@@ -17,6 +17,7 @@ import io.xr.lab.platform.entity.InspectionSpecialtyEntity;
 import io.xr.lab.platform.entity.InspectionStandardEntity;
 import io.xr.lab.platform.repository.InspectionObjectRepository;
 import io.xr.lab.platform.repository.InspectionParameterRepository;
+import io.xr.lab.platform.repository.InspectionSpecialtyObjectRepository;
 import io.xr.lab.platform.repository.InspectionSpecialtyRepository;
 import io.xr.lab.platform.repository.InspectionStandardRepository;
 import io.xr.lab.shared.dto.CreateInspectionObjectRequest;
@@ -50,6 +51,7 @@ class InspectionDictionaryServiceTest {
   private InspectionObjectRepository objectRepo;
   private InspectionParameterRepository parameterRepo;
   private InspectionStandardRepository standardRepo;
+  private InspectionSpecialtyObjectRepository specialtyObjectRepo;
   private InspectionDictionaryService service;
 
   @BeforeEach
@@ -58,8 +60,10 @@ class InspectionDictionaryServiceTest {
     objectRepo = org.mockito.Mockito.mock(InspectionObjectRepository.class);
     parameterRepo = org.mockito.Mockito.mock(InspectionParameterRepository.class);
     standardRepo = org.mockito.Mockito.mock(InspectionStandardRepository.class);
+    specialtyObjectRepo = org.mockito.Mockito.mock(InspectionSpecialtyObjectRepository.class);
     service =
-        new InspectionDictionaryService(specialtyRepo, objectRepo, parameterRepo, standardRepo);
+        new InspectionDictionaryService(
+            specialtyRepo, objectRepo, parameterRepo, standardRepo, specialtyObjectRepo);
   }
 
   // ============== M06.F01 Specialty ==============
@@ -365,6 +369,9 @@ class InspectionDictionaryServiceTest {
     InspectionObjectEntity existing = object("OBJ-1");
     when(objectRepo.findById("OBJ-1")).thenReturn(Optional.of(existing));
     when(objectRepo.save(any())).thenAnswer(inv -> inv.getArgument(0));
+    // 专项码改 junction 派生（2026-11-09 六裁定）：对象列已摘
+    when(specialtyObjectRepo.findByInspectionObjectCode("OBJ-1"))
+        .thenReturn(List.of(junction("OBJ-1", "S-1")));
     InspectionObject out =
         service.updateObject(
             "OBJ-1", new UpdateInspectionObjectRequest().name("抗压检测v2").enabled(Boolean.FALSE));
@@ -399,10 +406,18 @@ class InspectionDictionaryServiceTest {
     assertThrows(NoSuchElementException.class, () -> service.deleteObject("X"));
   }
 
+  private static io.xr.lab.platform.entity.InspectionSpecialtyObjectEntity junction(
+      String objectCode, String specialtyCode) {
+    io.xr.lab.platform.entity.InspectionSpecialtyObjectEntity e =
+        new io.xr.lab.platform.entity.InspectionSpecialtyObjectEntity();
+    e.setInspectionObjectCode(objectCode);
+    e.setInspectionSpecialtyCode(specialtyCode);
+    return e;
+  }
+
   private static InspectionObjectEntity object(String code) {
     InspectionObjectEntity e = new InspectionObjectEntity();
     e.setCode(code);
-    e.setInspectionSpecialtyCode("S-1");
     e.setSourceProjectNo("PRJ-001");
     e.setSourceProjectName("工程-001");
     e.setName("对象-" + code);

@@ -92,10 +92,11 @@ public final class InspectionDictionaryMapper {
 
   // === Object (M06.F02) ===
 
-  public static InspectionObject toDto(InspectionObjectEntity e) {
+  /** inspectionSpecialtyCode 由 service 从 junction 表派生（2026-11-09 六裁定：对象列已摘） */
+  public static InspectionObject toDto(InspectionObjectEntity e, String inspectionSpecialtyCode) {
     return new InspectionObject()
         .code(e.getCode())
-        .inspectionSpecialtyCode(e.getInspectionSpecialtyCode())
+        .inspectionSpecialtyCode(inspectionSpecialtyCode)
         .sourceProjectNo(e.getSourceProjectNo())
         .sourceProjectName(e.getSourceProjectName())
         .name(e.getName())
@@ -119,7 +120,6 @@ public final class InspectionDictionaryMapper {
     }
     InspectionObjectEntity e = new InspectionObjectEntity();
     e.setCode(req.getCode());
-    e.setInspectionSpecialtyCode(req.getInspectionSpecialtyCode());
     e.setSourceProjectNo(req.getSourceProjectNo());
     e.setSourceProjectName(req.getSourceProjectName());
     e.setName(req.getName());
@@ -138,9 +138,6 @@ public final class InspectionDictionaryMapper {
 
   public static void applyUpdateObject(
       InspectionObjectEntity e, UpdateInspectionObjectRequest req, String now) {
-    if (req.getInspectionSpecialtyCode() != null) {
-      e.setInspectionSpecialtyCode(req.getInspectionSpecialtyCode());
-    }
     if (req.getSourceProjectNo() != null) {
       e.setSourceProjectNo(req.getSourceProjectNo());
     }

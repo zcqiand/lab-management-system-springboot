@@ -159,9 +159,11 @@ public class SampleReceiptEntity {
   private String tenantId = "";
 
   @Column(name = "created_at", nullable = false)
+  @Convert(converter = TimestamptzStringConverter.class)
   private String createdAt = "";
 
   @Column(name = "updated_at", nullable = false)
+  @Convert(converter = TimestamptzStringConverter.class)
   private String updatedAt = "";
 
   public String getId() {

@@ -5,6 +5,7 @@ package io.xr.lab.platform.entity;
 // @impl M03.F03.I01 — book anchor (xr-know-007)
 
 import jakarta.persistence.Column;
+import jakarta.persistence.Convert;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
@@ -66,12 +67,6 @@ public class SampleEntity {
   @Column(name = "sampling_date")
   private String samplingDate;
 
-  @Column(name = "curing_condition")
-  private String curingCondition;
-
-  @Column(name = "age")
-  private String age;
-
   @JdbcTypeCode(SqlTypes.JSON)
   @Column(name = "ext", columnDefinition = "jsonb", nullable = false)
   private Map<String, String> ext = new java.util.HashMap<>();
@@ -83,9 +78,11 @@ public class SampleEntity {
   private String tenantId = "";
 
   @Column(name = "created_at", nullable = false)
+  @Convert(converter = TimestamptzStringConverter.class)
   private String createdAt = "";
 
   @Column(name = "updated_at", nullable = false)
+  @Convert(converter = TimestamptzStringConverter.class)
   private String updatedAt = "";
 
   public String getId() {
@@ -214,22 +211,6 @@ public class SampleEntity {
 
   public void setSamplingDate(String v) {
     this.samplingDate = v;
-  }
-
-  public String getCuringCondition() {
-    return curingCondition;
-  }
-
-  public void setCuringCondition(String v) {
-    this.curingCondition = v;
-  }
-
-  public String getAge() {
-    return age;
-  }
-
-  public void setAge(String v) {
-    this.age = v;
   }
 
   public Map<String, String> getExt() {

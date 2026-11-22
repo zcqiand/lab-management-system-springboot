@@ -11,7 +11,10 @@ public interface InspectionObjectRepository extends JpaRepository<InspectionObje
 
   @Query(
       "SELECT o FROM InspectionObjectEntity o"
-          + " WHERE (:specialtyCode = '' OR o.inspectionSpecialtyCode = :specialtyCode)"
+          + " WHERE (:specialtyCode = '' OR EXISTS ("
+          + "   SELECT 1 FROM InspectionSpecialtyObjectEntity so"
+          + "   WHERE so.inspectionObjectCode = o.code"
+          + "   AND so.inspectionSpecialtyCode = :specialtyCode))"
           + " AND (:keyword = ''"
           + "   OR LOWER(o.code) LIKE LOWER(CONCAT('%', :keyword, '%'))"
           + "   OR LOWER(o.name) LIKE LOWER(CONCAT('%', :keyword, '%')))"

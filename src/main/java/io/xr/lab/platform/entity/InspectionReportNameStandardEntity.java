@@ -3,6 +3,7 @@ package io.xr.lab.platform.entity;
 import io.xr.lab.platform.entity.enums.ReportNameStandardKey;
 import io.xr.lab.shared.dto.InspectionStandardRole;
 import jakarta.persistence.Column;
+import jakarta.persistence.Convert;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
@@ -33,9 +34,11 @@ public class InspectionReportNameStandardEntity {
   private String remark;
 
   @Column(name = "created_at", nullable = false)
+  @Convert(converter = TimestamptzStringConverter.class)
   private String createdAt = "";
 
   @Column(name = "updated_at", nullable = false)
+  @Convert(converter = TimestamptzStringConverter.class)
   private String updatedAt = "";
 
   public String getReportNameCode() {

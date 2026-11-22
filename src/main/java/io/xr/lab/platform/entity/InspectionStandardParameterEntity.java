@@ -2,6 +2,7 @@ package io.xr.lab.platform.entity;
 
 import io.xr.lab.platform.entity.enums.StandardParameterKey;
 import jakarta.persistence.Column;
+import jakarta.persistence.Convert;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.IdClass;
@@ -25,9 +26,11 @@ public class InspectionStandardParameterEntity {
   private String inspectionParameterCode;
 
   @Column(name = "created_at", nullable = false)
+  @Convert(converter = TimestamptzStringConverter.class)
   private String createdAt = "";
 
   @Column(name = "updated_at", nullable = false)
+  @Convert(converter = TimestamptzStringConverter.class)
   private String updatedAt = "";
 
   public String getInspectionStandardCode() {

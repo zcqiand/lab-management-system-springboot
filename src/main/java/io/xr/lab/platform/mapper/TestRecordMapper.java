@@ -17,7 +17,6 @@ public final class TestRecordMapper {
         .sampleId(e.getSampleId())
         .parameterCode(e.getParameterCode())
         .standardCode(e.getStandardCode())
-        .requirementCode(e.getRequirementCode())
         .requirement(e.getRequirement())
         .result(e.getResult())
         .verdict(e.getVerdict())
@@ -40,7 +39,6 @@ public final class TestRecordMapper {
     e.setSampleId(req.getSampleId());
     e.setParameterCode(req.getParameterCode());
     e.setStandardCode(req.getStandardCode());
-    e.setRequirementCode(req.getRequirementCode());
     e.setRequirement(req.getRequirement());
     e.setResult(req.getResult());
     e.setVerdict(req.getVerdict());
@@ -55,9 +53,6 @@ public final class TestRecordMapper {
     }
     if (req.getStandardCode() != null) {
       e.setStandardCode(req.getStandardCode());
-    }
-    if (req.getRequirementCode() != null) {
-      e.setRequirementCode(req.getRequirementCode());
     }
     if (req.getRequirement() != null) {
       e.setRequirement(req.getRequirement());

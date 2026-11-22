@@ -30,9 +30,6 @@ public class CreateCalculationMethodRequest {
   private @Nullable CalculationAlgorithmType algorithmType;
 
   @JsonInclude(JsonInclude.Include.NON_NULL)
-  private @Nullable Integer specimenCount;
-
-  @JsonInclude(JsonInclude.Include.NON_NULL)
   private @Nullable String formula;
 
   @JsonInclude(JsonInclude.Include.NON_NULL)
@@ -167,27 +164,6 @@ public class CreateCalculationMethodRequest {
     this.algorithmType = algorithmType;
   }
 
-  public CreateCalculationMethodRequest specimenCount(@Nullable Integer specimenCount) {
-    this.specimenCount = specimenCount;
-    return this;
-  }
-
-  /**
-   * Get specimenCount
-   *
-   * @return specimenCount
-   */
-  @Schema(name = "specimenCount", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
-  @JsonProperty("specimenCount")
-  public @Nullable Integer getSpecimenCount() {
-    return specimenCount;
-  }
-
-  @JsonProperty("specimenCount")
-  public void setSpecimenCount(@Nullable Integer specimenCount) {
-    this.specimenCount = specimenCount;
-  }
-
   public CreateCalculationMethodRequest formula(@Nullable String formula) {
     this.formula = formula;
     return this;
@@ -311,7 +287,6 @@ public class CreateCalculationMethodRequest {
             this.testingStandardCode, createCalculationMethodRequest.testingStandardCode)
         && Objects.equals(this.reportNameCode, createCalculationMethodRequest.reportNameCode)
         && Objects.equals(this.algorithmType, createCalculationMethodRequest.algorithmType)
-        && Objects.equals(this.specimenCount, createCalculationMethodRequest.specimenCount)
         && Objects.equals(this.formula, createCalculationMethodRequest.formula)
         && Objects.equals(this.conditions, createCalculationMethodRequest.conditions)
         && Objects.equals(this.roundingRule, createCalculationMethodRequest.roundingRule)
@@ -327,7 +302,6 @@ public class CreateCalculationMethodRequest {
         testingStandardCode,
         reportNameCode,
         algorithmType,
-        specimenCount,
         formula,
         conditions,
         roundingRule,
@@ -350,7 +324,6 @@ public class CreateCalculationMethodRequest {
         .append("\n");
     sb.append("    reportNameCode: ").append(toIndentedString(reportNameCode)).append("\n");
     sb.append("    algorithmType: ").append(toIndentedString(algorithmType)).append("\n");
-    sb.append("    specimenCount: ").append(toIndentedString(specimenCount)).append("\n");
     sb.append("    formula: ").append(toIndentedString(formula)).append("\n");
     sb.append("    conditions: ").append(toIndentedString(conditions)).append("\n");
     sb.append("    roundingRule: ").append(toIndentedString(roundingRule)).append("\n");

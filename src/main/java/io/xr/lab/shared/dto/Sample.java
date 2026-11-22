@@ -64,12 +64,6 @@ public class Sample {
   @JsonInclude(JsonInclude.Include.NON_NULL)
   private @Nullable String samplingDate;
 
-  @JsonInclude(JsonInclude.Include.NON_NULL)
-  private @Nullable String curingCondition;
-
-  @JsonInclude(JsonInclude.Include.NON_NULL)
-  private @Nullable String age;
-
   private Map<String, String> ext = new HashMap<>();
 
   @JsonInclude(JsonInclude.Include.NON_NULL)
@@ -462,48 +456,6 @@ public class Sample {
     this.samplingDate = samplingDate;
   }
 
-  public Sample curingCondition(@Nullable String curingCondition) {
-    this.curingCondition = curingCondition;
-    return this;
-  }
-
-  /**
-   * Get curingCondition
-   *
-   * @return curingCondition
-   */
-  @Schema(name = "curingCondition", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
-  @JsonProperty("curingCondition")
-  public @Nullable String getCuringCondition() {
-    return curingCondition;
-  }
-
-  @JsonProperty("curingCondition")
-  public void setCuringCondition(@Nullable String curingCondition) {
-    this.curingCondition = curingCondition;
-  }
-
-  public Sample age(@Nullable String age) {
-    this.age = age;
-    return this;
-  }
-
-  /**
-   * Get age
-   *
-   * @return age
-   */
-  @Schema(name = "age", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
-  @JsonProperty("age")
-  public @Nullable String getAge() {
-    return age;
-  }
-
-  @JsonProperty("age")
-  public void setAge(@Nullable String age) {
-    this.age = age;
-  }
-
   public Sample ext(Map<String, String> ext) {
     this.ext = ext;
     return this;
@@ -625,8 +577,6 @@ public class Sample {
         && Objects.equals(this.supplyUnit, sample.supplyUnit)
         && Objects.equals(this.arrivalDate, sample.arrivalDate)
         && Objects.equals(this.samplingDate, sample.samplingDate)
-        && Objects.equals(this.curingCondition, sample.curingCondition)
-        && Objects.equals(this.age, sample.age)
         && Objects.equals(this.ext, sample.ext)
         && Objects.equals(this.remark, sample.remark)
         && Objects.equals(this.createdAt, sample.createdAt)
@@ -653,8 +603,6 @@ public class Sample {
         supplyUnit,
         arrivalDate,
         samplingDate,
-        curingCondition,
-        age,
         ext,
         remark,
         createdAt,
@@ -682,8 +630,6 @@ public class Sample {
     sb.append("    supplyUnit: ").append(toIndentedString(supplyUnit)).append("\n");
     sb.append("    arrivalDate: ").append(toIndentedString(arrivalDate)).append("\n");
     sb.append("    samplingDate: ").append(toIndentedString(samplingDate)).append("\n");
-    sb.append("    curingCondition: ").append(toIndentedString(curingCondition)).append("\n");
-    sb.append("    age: ").append(toIndentedString(age)).append("\n");
     sb.append("    ext: ").append(toIndentedString(ext)).append("\n");
     sb.append("    remark: ").append(toIndentedString(remark)).append("\n");
     sb.append("    createdAt: ").append(toIndentedString(createdAt)).append("\n");

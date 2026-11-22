@@ -1,7 +1,6 @@
 package io.xr.lab.platform.service;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
@@ -14,9 +13,6 @@ import io.xr.harness.junit.Fn;
 import io.xr.lab.platform.entity.InspectionReportNameEntity;
 import io.xr.lab.platform.repository.InspectionReportNameRepository;
 import io.xr.lab.shared.dto.CreateInspectionReportNameRequest;
-import io.xr.lab.shared.dto.ExtFieldDef;
-import io.xr.lab.shared.dto.ExtFieldDefSource;
-import io.xr.lab.shared.dto.ExtFieldDefType;
 import io.xr.lab.shared.dto.InspectionReportName;
 import io.xr.lab.shared.dto.UpdateInspectionReportNameRequest;
 import java.util.List;
@@ -72,27 +68,18 @@ class InspectionReportNameServiceTest {
   // I03 create
   @Test
   @Fn({"M06.F07.I03"})
-  void create_serializesExtFieldsAndStampsTimestamps() {
+  void create_appliesFieldsAndStampsTimestamps() {
     when(repo.save(any())).thenAnswer(inv -> inv.getArgument(0));
-    ExtFieldDef f1 =
-        new ExtFieldDef()
-            .key("compressive")
-            .label("抗压")
-            .type(ExtFieldDefType.NUMBER)
-            .required(true)
-            .source(ExtFieldDefSource.SAMPLE);
-    var req = new CreateInspectionReportNameRequest("RN-1", "水泥抗压报告").extFields(List.of(f1));
+    var req = new CreateInspectionReportNameRequest("RN-1", "水泥抗压报告").fullName("水泥胶砂抗压报告");
     InspectionReportName out = service.create(req);
     ArgumentCaptor<InspectionReportNameEntity> captor =
         ArgumentCaptor.forClass(InspectionReportNameEntity.class);
     verify(repo).save(captor.capture());
     InspectionReportNameEntity saved = captor.getValue();
-    assertNotNull(saved.getExtFields());
-    assertTrue(saved.getExtFields().contains("抗压"));
+    assertEquals("水泥胶砂抗压报告", saved.getFullName());
     assertEquals(0, saved.getSortOrder());
     assertEquals(saved.getCreatedAt(), saved.getUpdatedAt());
-    assertEquals(1, out.getExtFields().size());
-    assertEquals("抗压", out.getExtFields().get(0).getLabel());
+    assertEquals("水泥胶砂抗压报告", out.getFullName());
   }
 
   // I04 update

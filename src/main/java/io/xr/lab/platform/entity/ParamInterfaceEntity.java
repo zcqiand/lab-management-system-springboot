@@ -3,6 +3,7 @@ package io.xr.lab.platform.entity;
 // @impl M06.F08.I01 — book anchor (xr-know-007)
 
 import jakarta.persistence.Column;
+import jakarta.persistence.Convert;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
@@ -24,26 +25,19 @@ public class ParamInterfaceEntity {
   @Column(name = "name")
   private String name;
 
-  @Column(name = "component_path", nullable = false)
-  private String componentPath;
-
   @Column(name = "description")
   private String description;
-
-  @Column(name = "is_official")
-  private Boolean isOfficial;
-
-  @Column(name = "sort_order", nullable = false)
-  private Integer sortOrder = 0;
 
   @JdbcTypeCode(SqlTypes.JSON)
   @Column(name = "config", columnDefinition = "jsonb")
   private String config;
 
   @Column(name = "created_at", nullable = false)
+  @Convert(converter = TimestamptzStringConverter.class)
   private String createdAt = "";
 
   @Column(name = "updated_at", nullable = false)
+  @Convert(converter = TimestamptzStringConverter.class)
   private String updatedAt = "";
 
   public String getCode() {
@@ -62,36 +56,12 @@ public class ParamInterfaceEntity {
     this.name = v;
   }
 
-  public String getComponentPath() {
-    return componentPath;
-  }
-
-  public void setComponentPath(String v) {
-    this.componentPath = v;
-  }
-
   public String getDescription() {
     return description;
   }
 
   public void setDescription(String v) {
     this.description = v;
-  }
-
-  public Boolean getIsOfficial() {
-    return isOfficial;
-  }
-
-  public void setIsOfficial(Boolean v) {
-    this.isOfficial = v;
-  }
-
-  public Integer getSortOrder() {
-    return sortOrder;
-  }
-
-  public void setSortOrder(Integer v) {
-    this.sortOrder = v;
   }
 
   public String getConfig() {

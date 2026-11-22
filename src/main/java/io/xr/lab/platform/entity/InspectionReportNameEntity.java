@@ -1,11 +1,10 @@
 package io.xr.lab.platform.entity;
 
 import jakarta.persistence.Column;
+import jakarta.persistence.Convert;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
-import org.hibernate.annotations.JdbcTypeCode;
-import org.hibernate.type.SqlTypes;
 
 /**
  * V009__init_report_names.sql — 报告名称（M06.F07）。PK = code。平台级字典（无 tenant_id，per V012 备注）。 ext_fields
@@ -31,10 +30,6 @@ public class InspectionReportNameEntity {
   @Column(name = "summary_name")
   private String summaryName;
 
-  @JdbcTypeCode(SqlTypes.JSON)
-  @Column(name = "ext_fields", columnDefinition = "jsonb")
-  private String extFields;
-
   @Column(name = "description")
   private String description;
 
@@ -42,9 +37,11 @@ public class InspectionReportNameEntity {
   private Integer sortOrder = 0;
 
   @Column(name = "created_at", nullable = false)
+  @Convert(converter = TimestamptzStringConverter.class)
   private String createdAt = "";
 
   @Column(name = "updated_at", nullable = false)
+  @Convert(converter = TimestamptzStringConverter.class)
   private String updatedAt = "";
 
   public String getCode() {
@@ -85,14 +82,6 @@ public class InspectionReportNameEntity {
 
   public void setSummaryName(String v) {
     this.summaryName = v;
-  }
-
-  public String getExtFields() {
-    return extFields;
-  }
-
-  public void setExtFields(String v) {
-    this.extFields = v;
   }
 
   public String getDescription() {

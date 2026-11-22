@@ -30,8 +30,6 @@ public final class SampleMapper {
         .supplyUnit(e.getSupplyUnit())
         .arrivalDate(e.getArrivalDate())
         .samplingDate(e.getSamplingDate())
-        .curingCondition(e.getCuringCondition())
-        .age(e.getAge())
         .ext(e.getExt())
         .remark(e.getRemark())
         .tenantId(e.getTenantId())
@@ -59,8 +57,6 @@ public final class SampleMapper {
     e.setSupplyUnit(req.getSupplyUnit());
     e.setArrivalDate(req.getArrivalDate());
     e.setSamplingDate(req.getSamplingDate());
-    e.setCuringCondition(req.getCuringCondition());
-    e.setAge(req.getAge());
     Map<String, String> ext = req.getExt();
     e.setExt(ext != null ? ext : new HashMap<>());
     e.setRemark(req.getRemark());
@@ -83,8 +79,6 @@ public final class SampleMapper {
     if (req.getSupplyUnit() != null) e.setSupplyUnit(req.getSupplyUnit());
     if (req.getArrivalDate() != null) e.setArrivalDate(req.getArrivalDate());
     if (req.getSamplingDate() != null) e.setSamplingDate(req.getSamplingDate());
-    if (req.getCuringCondition() != null) e.setCuringCondition(req.getCuringCondition());
-    if (req.getAge() != null) e.setAge(req.getAge());
     if (req.getExt() != null) e.setExt(new HashMap<>(req.getExt()));
     if (req.getRemark() != null) e.setRemark(req.getRemark());
     e.setUpdatedAt(now);

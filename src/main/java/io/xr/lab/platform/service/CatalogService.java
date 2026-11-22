@@ -20,10 +20,9 @@ import java.util.NoSuchElementException;
 import org.springframework.stereotype.Service;
 
 /**
- * M04.F06/07/08/09 码表服务。4 表结构一致（list 按 tenant_id + 检测专项 + 关键字过滤），合并在一个 service。
+ * M04.F06/07/08/09 码表服务。4 表结构一致（list 按检测专项 + 关键字过滤），合并在一个 service。
  *
- * <p>tenant_id 从 controller 注入（B1 AuthController#currentClaims 模式），dev fallback 到 {@link
- * io.xr.lab.platform.directory.ConfigUserDirectory} 默认租户 TENANT-001。
+ * <p>2026-11-09 shared 六裁定：码表全局共享、无 tenant_id 列，list/create/update/delete 均不带 tenant。
  */
 @Service
 public class CatalogService {
@@ -46,128 +45,124 @@ public class CatalogService {
 
   // === M04.F06 型号码表 ===
 
-  public List<InspectionModel> listModels(
-      String tenantId, String inspectionObjectCode, String keyword) {
-    return modelRepo.filter(tenantId, n(inspectionObjectCode), n(keyword)).stream()
+  public List<InspectionModel> listModels(String inspectionObjectCode, String keyword) {
+    return modelRepo.filter(n(inspectionObjectCode), n(keyword)).stream()
         .map(InspectionCatalogMapper::toDto)
         .toList();
   }
 
-  public InspectionModel createModel(String tenantId, CreateCatalogEntryRequest req) {
+  public InspectionModel createModel(CreateCatalogEntryRequest req) {
     String now = nowIso();
-    InspectionModelEntity entity = InspectionCatalogMapper.fromCreateModel(req, tenantId, now);
+    InspectionModelEntity entity = InspectionCatalogMapper.fromCreateModel(req, now);
     return InspectionCatalogMapper.toDto(modelRepo.save(entity));
   }
 
-  public InspectionModel updateModel(String tenantId, String code, UpdateCatalogEntryRequest req) {
+  public InspectionModel updateModel(String code, UpdateCatalogEntryRequest req) {
     InspectionModelEntity entity =
         modelRepo
-            .findByTenantIdAndCode(tenantId, code)
+            .findById(code)
             .orElseThrow(() -> new NoSuchElementException("Model not found: " + code));
     InspectionCatalogMapper.applyUpdateModel(entity, req, nowIso());
     return InspectionCatalogMapper.toDto(modelRepo.save(entity));
   }
 
-  public void deleteModel(String tenantId, String code) {
+  public void deleteModel(String code) {
     InspectionModelEntity entity =
         modelRepo
-            .findByTenantIdAndCode(tenantId, code)
+            .findById(code)
             .orElseThrow(() -> new NoSuchElementException("Model not found: " + code));
     modelRepo.delete(entity);
   }
 
   // === M04.F07 规格码表 ===
 
-  public List<InspectionSpec> listSpecs(
-      String tenantId, String inspectionObjectCode, String keyword) {
-    return specRepo.filter(tenantId, n(inspectionObjectCode), n(keyword)).stream()
+  public List<InspectionSpec> listSpecs(String inspectionObjectCode, String keyword) {
+    return specRepo.filter(n(inspectionObjectCode), n(keyword)).stream()
         .map(InspectionCatalogMapper::toDto)
         .toList();
   }
 
-  public InspectionSpec createSpec(String tenantId, CreateCatalogEntryRequest req) {
+  public InspectionSpec createSpec(CreateCatalogEntryRequest req) {
     String now = nowIso();
-    InspectionSpecEntity entity = InspectionCatalogMapper.fromCreateSpec(req, tenantId, now);
+    InspectionSpecEntity entity = InspectionCatalogMapper.fromCreateSpec(req, now);
     return InspectionCatalogMapper.toDto(specRepo.save(entity));
   }
 
-  public InspectionSpec updateSpec(String tenantId, String code, UpdateCatalogEntryRequest req) {
+  public InspectionSpec updateSpec(String code, UpdateCatalogEntryRequest req) {
     InspectionSpecEntity entity =
         specRepo
-            .findByTenantIdAndCode(tenantId, code)
+            .findById(code)
             .orElseThrow(() -> new NoSuchElementException("Spec not found: " + code));
     InspectionCatalogMapper.applyUpdateSpec(entity, req, nowIso());
     return InspectionCatalogMapper.toDto(specRepo.save(entity));
   }
 
-  public void deleteSpec(String tenantId, String code) {
+  public void deleteSpec(String code) {
     InspectionSpecEntity entity =
         specRepo
-            .findByTenantIdAndCode(tenantId, code)
+            .findById(code)
             .orElseThrow(() -> new NoSuchElementException("Spec not found: " + code));
     specRepo.delete(entity);
   }
 
   // === M04.F08 等级码表 ===
 
-  public List<InspectionGrade> listGrades(
-      String tenantId, String inspectionObjectCode, String keyword) {
-    return gradeRepo.filter(tenantId, n(inspectionObjectCode), n(keyword)).stream()
+  public List<InspectionGrade> listGrades(String inspectionObjectCode, String keyword) {
+    return gradeRepo.filter(n(inspectionObjectCode), n(keyword)).stream()
         .map(InspectionCatalogMapper::toDto)
         .toList();
   }
 
-  public InspectionGrade createGrade(String tenantId, CreateCatalogEntryRequest req) {
+  public InspectionGrade createGrade(CreateCatalogEntryRequest req) {
     String now = nowIso();
-    InspectionGradeEntity entity = InspectionCatalogMapper.fromCreateGrade(req, tenantId, now);
+    InspectionGradeEntity entity = InspectionCatalogMapper.fromCreateGrade(req, now);
     return InspectionCatalogMapper.toDto(gradeRepo.save(entity));
   }
 
-  public InspectionGrade updateGrade(String tenantId, String code, UpdateCatalogEntryRequest req) {
+  public InspectionGrade updateGrade(String code, UpdateCatalogEntryRequest req) {
     InspectionGradeEntity entity =
         gradeRepo
-            .findByTenantIdAndCode(tenantId, code)
+            .findById(code)
             .orElseThrow(() -> new NoSuchElementException("Grade not found: " + code));
     InspectionCatalogMapper.applyUpdateGrade(entity, req, nowIso());
     return InspectionCatalogMapper.toDto(gradeRepo.save(entity));
   }
 
-  public void deleteGrade(String tenantId, String code) {
+  public void deleteGrade(String code) {
     InspectionGradeEntity entity =
         gradeRepo
-            .findByTenantIdAndCode(tenantId, code)
+            .findById(code)
             .orElseThrow(() -> new NoSuchElementException("Grade not found: " + code));
     gradeRepo.delete(entity);
   }
 
   // === M04.F09 牌号码表 ===
 
-  public List<InspectionBrand> listBrands(
-      String tenantId, String inspectionObjectCode, String keyword) {
-    return brandRepo.filter(tenantId, n(inspectionObjectCode), n(keyword)).stream()
+  public List<InspectionBrand> listBrands(String inspectionObjectCode, String keyword) {
+    return brandRepo.filter(n(inspectionObjectCode), n(keyword)).stream()
         .map(InspectionCatalogMapper::toDto)
         .toList();
   }
 
-  public InspectionBrand createBrand(String tenantId, CreateCatalogEntryRequest req) {
+  public InspectionBrand createBrand(CreateCatalogEntryRequest req) {
     String now = nowIso();
-    InspectionBrandEntity entity = InspectionCatalogMapper.fromCreate(req, tenantId, now);
+    InspectionBrandEntity entity = InspectionCatalogMapper.fromCreate(req, now);
     return InspectionCatalogMapper.toDto(brandRepo.save(entity));
   }
 
-  public InspectionBrand updateBrand(String tenantId, String code, UpdateCatalogEntryRequest req) {
+  public InspectionBrand updateBrand(String code, UpdateCatalogEntryRequest req) {
     InspectionBrandEntity entity =
         brandRepo
-            .findByTenantIdAndCode(tenantId, code)
+            .findById(code)
             .orElseThrow(() -> new NoSuchElementException("Brand not found: " + code));
     InspectionCatalogMapper.applyUpdate(entity, req, nowIso());
     return InspectionCatalogMapper.toDto(brandRepo.save(entity));
   }
 
-  public void deleteBrand(String tenantId, String code) {
+  public void deleteBrand(String code) {
     InspectionBrandEntity entity =
         brandRepo
-            .findByTenantIdAndCode(tenantId, code)
+            .findById(code)
             .orElseThrow(() -> new NoSuchElementException("Brand not found: " + code));
     brandRepo.delete(entity);
   }

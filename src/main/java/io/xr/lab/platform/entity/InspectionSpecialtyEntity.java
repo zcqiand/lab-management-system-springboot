@@ -3,6 +3,7 @@ package io.xr.lab.platform.entity;
 // @impl M06.F01.I01 — book anchor (xr-know-007)
 
 import jakarta.persistence.Column;
+import jakarta.persistence.Convert;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
@@ -34,9 +35,11 @@ public class InspectionSpecialtyEntity {
   private Integer sortOrder = 0;
 
   @Column(name = "created_at", nullable = false)
+  @Convert(converter = TimestamptzStringConverter.class)
   private String createdAt = "";
 
   @Column(name = "updated_at", nullable = false)
+  @Convert(converter = TimestamptzStringConverter.class)
   private String updatedAt = "";
 
   public String getCode() {

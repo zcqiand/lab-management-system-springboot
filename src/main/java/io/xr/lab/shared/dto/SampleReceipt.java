@@ -94,6 +94,9 @@ public class SampleReceipt {
   private @Nullable String originalRecordNo;
 
   @JsonInclude(JsonInclude.Include.NON_NULL)
+  private @Nullable RetestMode retestMode;
+
+  @JsonInclude(JsonInclude.Include.NON_NULL)
   private @Nullable String remark;
 
   @JsonInclude(JsonInclude.Include.NON_NULL)
@@ -771,6 +774,28 @@ public class SampleReceipt {
     this.originalRecordNo = originalRecordNo;
   }
 
+  public SampleReceipt retestMode(@Nullable RetestMode retestMode) {
+    this.retestMode = retestMode;
+    return this;
+  }
+
+  /**
+   * Get retestMode
+   *
+   * @return retestMode
+   */
+  @Valid
+  @Schema(name = "retestMode", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @JsonProperty("retestMode")
+  public @Nullable RetestMode getRetestMode() {
+    return retestMode;
+  }
+
+  @JsonProperty("retestMode")
+  public void setRetestMode(@Nullable RetestMode retestMode) {
+    this.retestMode = retestMode;
+  }
+
   public SampleReceipt remark(@Nullable String remark) {
     this.remark = remark;
     return this;
@@ -1204,6 +1229,7 @@ public class SampleReceipt {
         && Objects.equals(this.testStartDate, sampleReceipt.testStartDate)
         && Objects.equals(this.testEndDate, sampleReceipt.testEndDate)
         && Objects.equals(this.originalRecordNo, sampleReceipt.originalRecordNo)
+        && Objects.equals(this.retestMode, sampleReceipt.retestMode)
         && Objects.equals(this.remark, sampleReceipt.remark)
         && Objects.equals(this.judgmentBasis, sampleReceipt.judgmentBasis)
         && Objects.equals(this.testingBasis, sampleReceipt.testingBasis)
@@ -1254,6 +1280,7 @@ public class SampleReceipt {
         testStartDate,
         testEndDate,
         originalRecordNo,
+        retestMode,
         remark,
         judgmentBasis,
         testingBasis,
@@ -1309,6 +1336,7 @@ public class SampleReceipt {
     sb.append("    testStartDate: ").append(toIndentedString(testStartDate)).append("\n");
     sb.append("    testEndDate: ").append(toIndentedString(testEndDate)).append("\n");
     sb.append("    originalRecordNo: ").append(toIndentedString(originalRecordNo)).append("\n");
+    sb.append("    retestMode: ").append(toIndentedString(retestMode)).append("\n");
     sb.append("    remark: ").append(toIndentedString(remark)).append("\n");
     sb.append("    judgmentBasis: ").append(toIndentedString(judgmentBasis)).append("\n");
     sb.append("    testingBasis: ").append(toIndentedString(testingBasis)).append("\n");

@@ -21,16 +21,10 @@ public class UpdateParamInterfaceRequest {
   private @Nullable String name;
 
   @JsonInclude(JsonInclude.Include.NON_NULL)
-  private @Nullable String componentPath;
-
-  @JsonInclude(JsonInclude.Include.NON_NULL)
   private @Nullable String description;
 
   @JsonInclude(JsonInclude.Include.NON_NULL)
-  private @Nullable Boolean isOfficial;
-
-  @JsonInclude(JsonInclude.Include.NON_NULL)
-  private @Nullable Integer sortOrder;
+  private @Nullable Integer version;
 
   @JsonInclude(JsonInclude.Include.NON_NULL)
   private Map<String, Object> config = new HashMap<>();
@@ -56,27 +50,6 @@ public class UpdateParamInterfaceRequest {
     this.name = name;
   }
 
-  public UpdateParamInterfaceRequest componentPath(@Nullable String componentPath) {
-    this.componentPath = componentPath;
-    return this;
-  }
-
-  /**
-   * Get componentPath
-   *
-   * @return componentPath
-   */
-  @Schema(name = "componentPath", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
-  @JsonProperty("componentPath")
-  public @Nullable String getComponentPath() {
-    return componentPath;
-  }
-
-  @JsonProperty("componentPath")
-  public void setComponentPath(@Nullable String componentPath) {
-    this.componentPath = componentPath;
-  }
-
   public UpdateParamInterfaceRequest description(@Nullable String description) {
     this.description = description;
     return this;
@@ -98,46 +71,25 @@ public class UpdateParamInterfaceRequest {
     this.description = description;
   }
 
-  public UpdateParamInterfaceRequest isOfficial(@Nullable Boolean isOfficial) {
-    this.isOfficial = isOfficial;
+  public UpdateParamInterfaceRequest version(@Nullable Integer version) {
+    this.version = version;
     return this;
   }
 
   /**
-   * Get isOfficial
+   * Get version
    *
-   * @return isOfficial
+   * @return version
    */
-  @Schema(name = "isOfficial", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
-  @JsonProperty("isOfficial")
-  public @Nullable Boolean getIsOfficial() {
-    return isOfficial;
+  @Schema(name = "version", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @JsonProperty("version")
+  public @Nullable Integer getVersion() {
+    return version;
   }
 
-  @JsonProperty("isOfficial")
-  public void setIsOfficial(@Nullable Boolean isOfficial) {
-    this.isOfficial = isOfficial;
-  }
-
-  public UpdateParamInterfaceRequest sortOrder(@Nullable Integer sortOrder) {
-    this.sortOrder = sortOrder;
-    return this;
-  }
-
-  /**
-   * Get sortOrder
-   *
-   * @return sortOrder
-   */
-  @Schema(name = "sortOrder", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
-  @JsonProperty("sortOrder")
-  public @Nullable Integer getSortOrder() {
-    return sortOrder;
-  }
-
-  @JsonProperty("sortOrder")
-  public void setSortOrder(@Nullable Integer sortOrder) {
-    this.sortOrder = sortOrder;
+  @JsonProperty("version")
+  public void setVersion(@Nullable Integer version) {
+    this.version = version;
   }
 
   public UpdateParamInterfaceRequest config(Map<String, Object> config) {
@@ -179,16 +131,14 @@ public class UpdateParamInterfaceRequest {
     }
     UpdateParamInterfaceRequest updateParamInterfaceRequest = (UpdateParamInterfaceRequest) o;
     return Objects.equals(this.name, updateParamInterfaceRequest.name)
-        && Objects.equals(this.componentPath, updateParamInterfaceRequest.componentPath)
         && Objects.equals(this.description, updateParamInterfaceRequest.description)
-        && Objects.equals(this.isOfficial, updateParamInterfaceRequest.isOfficial)
-        && Objects.equals(this.sortOrder, updateParamInterfaceRequest.sortOrder)
+        && Objects.equals(this.version, updateParamInterfaceRequest.version)
         && Objects.equals(this.config, updateParamInterfaceRequest.config);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(name, componentPath, description, isOfficial, sortOrder, config);
+    return Objects.hash(name, description, version, config);
   }
 
   @Override
@@ -196,10 +146,8 @@ public class UpdateParamInterfaceRequest {
     StringBuilder sb = new StringBuilder();
     sb.append("class UpdateParamInterfaceRequest {\n");
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
-    sb.append("    componentPath: ").append(toIndentedString(componentPath)).append("\n");
     sb.append("    description: ").append(toIndentedString(description)).append("\n");
-    sb.append("    isOfficial: ").append(toIndentedString(isOfficial)).append("\n");
-    sb.append("    sortOrder: ").append(toIndentedString(sortOrder)).append("\n");
+    sb.append("    version: ").append(toIndentedString(version)).append("\n");
     sb.append("    config: ").append(toIndentedString(config)).append("\n");
     sb.append("}");
     return sb.toString();

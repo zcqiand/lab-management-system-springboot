@@ -1,6 +1,7 @@
 package io.xr.lab.platform.entity;
 
 import jakarta.persistence.Column;
+import jakarta.persistence.Convert;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
@@ -31,9 +32,6 @@ public class TestRecordEntity {
   @Column(name = "standard_code", length = 128)
   private String standardCode;
 
-  @Column(name = "requirement_code", length = 128)
-  private String requirementCode;
-
   @Column(name = "requirement", nullable = false)
   private String requirement;
 
@@ -44,9 +42,11 @@ public class TestRecordEntity {
   private String verdict;
 
   @Column(name = "created_at", nullable = false)
+  @Convert(converter = TimestamptzStringConverter.class)
   private String createdAt = "";
 
   @Column(name = "updated_at", nullable = false)
+  @Convert(converter = TimestamptzStringConverter.class)
   private String updatedAt = "";
 
   public String getId() {
@@ -87,14 +87,6 @@ public class TestRecordEntity {
 
   public void setStandardCode(String v) {
     this.standardCode = v;
-  }
-
-  public String getRequirementCode() {
-    return requirementCode;
-  }
-
-  public void setRequirementCode(String v) {
-    this.requirementCode = v;
   }
 
   public String getRequirement() {

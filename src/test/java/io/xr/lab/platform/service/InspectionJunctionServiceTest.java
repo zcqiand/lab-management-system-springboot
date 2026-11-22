@@ -361,9 +361,9 @@ class InspectionJunctionServiceTest {
 
   @Test
   @Fn({"M06.F08.I06"})
-  void linkParamInterface_savesWithSerializedConfig() {
+  void linkParamInterface_saves() {
     when(paramInterfaceLinkRepo.save(any())).thenAnswer(inv -> inv.getArgument(0));
-    var body = new ParamInterfaceLink("P-1", "PI-1").putConfigItem("min", 0);
+    var body = new ParamInterfaceLink("P-1", "PI-1");
     service.linkParamInterface(body);
     verify(paramInterfaceLinkRepo, times(1)).save(any());
   }

@@ -28,8 +28,6 @@ public class CalculationMethod {
 
   private CalculationAlgorithmType algorithmType;
 
-  private Integer specimenCount;
-
   @JsonInclude(JsonInclude.Include.NON_NULL)
   private @Nullable String formula;
 
@@ -57,14 +55,12 @@ public class CalculationMethod {
       String inspectionObjectCode,
       String inspectionParameterCode,
       CalculationAlgorithmType algorithmType,
-      Integer specimenCount,
       Integer sortOrder,
       String createdAt,
       String updatedAt) {
     this.inspectionObjectCode = inspectionObjectCode;
     this.inspectionParameterCode = inspectionParameterCode;
     this.algorithmType = algorithmType;
-    this.specimenCount = specimenCount;
     this.sortOrder = sortOrder;
     this.createdAt = createdAt;
     this.updatedAt = updatedAt;
@@ -177,28 +173,6 @@ public class CalculationMethod {
   @JsonProperty("algorithmType")
   public void setAlgorithmType(CalculationAlgorithmType algorithmType) {
     this.algorithmType = algorithmType;
-  }
-
-  public CalculationMethod specimenCount(Integer specimenCount) {
-    this.specimenCount = specimenCount;
-    return this;
-  }
-
-  /**
-   * Get specimenCount
-   *
-   * @return specimenCount
-   */
-  @NotNull
-  @Schema(name = "specimenCount", requiredMode = Schema.RequiredMode.REQUIRED)
-  @JsonProperty("specimenCount")
-  public Integer getSpecimenCount() {
-    return specimenCount;
-  }
-
-  @JsonProperty("specimenCount")
-  public void setSpecimenCount(Integer specimenCount) {
-    this.specimenCount = specimenCount;
   }
 
   public CalculationMethod formula(@Nullable String formula) {
@@ -365,7 +339,6 @@ public class CalculationMethod {
         && Objects.equals(this.testingStandardCode, calculationMethod.testingStandardCode)
         && Objects.equals(this.reportNameCode, calculationMethod.reportNameCode)
         && Objects.equals(this.algorithmType, calculationMethod.algorithmType)
-        && Objects.equals(this.specimenCount, calculationMethod.specimenCount)
         && Objects.equals(this.formula, calculationMethod.formula)
         && Objects.equals(this.conditions, calculationMethod.conditions)
         && Objects.equals(this.roundingRule, calculationMethod.roundingRule)
@@ -383,7 +356,6 @@ public class CalculationMethod {
         testingStandardCode,
         reportNameCode,
         algorithmType,
-        specimenCount,
         formula,
         conditions,
         roundingRule,
@@ -408,7 +380,6 @@ public class CalculationMethod {
         .append("\n");
     sb.append("    reportNameCode: ").append(toIndentedString(reportNameCode)).append("\n");
     sb.append("    algorithmType: ").append(toIndentedString(algorithmType)).append("\n");
-    sb.append("    specimenCount: ").append(toIndentedString(specimenCount)).append("\n");
     sb.append("    formula: ").append(toIndentedString(formula)).append("\n");
     sb.append("    conditions: ").append(toIndentedString(conditions)).append("\n");
     sb.append("    roundingRule: ").append(toIndentedString(roundingRule)).append("\n");

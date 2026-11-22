@@ -51,7 +51,6 @@ class ParamInterfaceServiceTest {
     when(repo.findById("PI-1")).thenReturn(Optional.of(entity("PI-1")));
     ParamInterface out = service.get("PI-1");
     assertEquals("PI-1", out.getCode());
-    assertEquals("@/components/forms/Compressive", out.getComponentPath());
   }
 
   @Test
@@ -67,7 +66,7 @@ class ParamInterfaceServiceTest {
   void create_serializesConfigAndStampsTimestamps() {
     when(repo.save(any())).thenAnswer(inv -> inv.getArgument(0));
     var req =
-        new CreateParamInterfaceRequest("PI-1", "@/components/forms/Compressive")
+        new CreateParamInterfaceRequest("PI-1")
             .name("抗压界面")
             .putConfigItem("min", 0)
             .putConfigItem("max", 100);
@@ -79,7 +78,6 @@ class ParamInterfaceServiceTest {
     assertNotNull(saved.getConfig());
     assertTrue(saved.getConfig().contains("\"min\""));
     assertTrue(saved.getConfig().contains("100"));
-    assertEquals(0, saved.getSortOrder());
     assertEquals(saved.getCreatedAt(), saved.getUpdatedAt());
     Map<String, Object> cfg = out.getConfig();
     assertEquals(2, cfg.size());
@@ -98,8 +96,6 @@ class ParamInterfaceServiceTest {
             "PI-1", new UpdateParamInterfaceRequest().name("抗压界面v2").putConfigItem("unit", "MPa"));
     assertEquals("抗压界面v2", out.getName());
     assertEquals("MPa", out.getConfig().get("unit"));
-    // 未传 componentPath 保留
-    assertEquals("@/components/forms/Compressive", out.getComponentPath());
   }
 
   @Test
@@ -131,8 +127,6 @@ class ParamInterfaceServiceTest {
     ParamInterfaceEntity e = new ParamInterfaceEntity();
     e.setCode(code);
     e.setName("name-" + code);
-    e.setComponentPath("@/components/forms/Compressive");
-    e.setSortOrder(0);
     e.setCreatedAt("2026-08-18T10:00:00Z");
     e.setUpdatedAt("2026-08-18T10:00:00Z");
     return e;

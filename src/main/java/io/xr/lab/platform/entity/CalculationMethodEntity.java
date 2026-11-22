@@ -41,9 +41,6 @@ public class CalculationMethodEntity {
   @Column(name = "algorithm_type", nullable = false)
   private CalculationAlgorithmType algorithmType;
 
-  @Column(name = "specimen_count", nullable = false)
-  private Integer specimenCount = 1;
-
   @Column(name = "formula")
   private String formula;
 
@@ -60,9 +57,11 @@ public class CalculationMethodEntity {
   private Integer sortOrder = 0;
 
   @Column(name = "created_at", nullable = false)
+  @Convert(converter = TimestamptzStringConverter.class)
   private String createdAt = "";
 
   @Column(name = "updated_at", nullable = false)
+  @Convert(converter = TimestamptzStringConverter.class)
   private String updatedAt = "";
 
   public String getInspectionObjectCode() {
@@ -103,14 +102,6 @@ public class CalculationMethodEntity {
 
   public void setAlgorithmType(CalculationAlgorithmType v) {
     this.algorithmType = v;
-  }
-
-  public Integer getSpecimenCount() {
-    return specimenCount;
-  }
-
-  public void setSpecimenCount(Integer v) {
-    this.specimenCount = v;
   }
 
   public String getFormula() {

@@ -14,6 +14,6 @@ public interface ParamInterfaceRepository extends JpaRepository<ParamInterfaceEn
           + " WHERE (:keyword = ''"
           + "   OR LOWER(p.code) LIKE LOWER(CONCAT('%', :keyword, '%'))"
           + "   OR LOWER(p.name) LIKE LOWER(CONCAT('%', :keyword, '%')))"
-          + " ORDER BY p.sortOrder, p.code")
+          + " ORDER BY p.code")
   List<ParamInterfaceEntity> filter(@Param("keyword") String keyword);
 }

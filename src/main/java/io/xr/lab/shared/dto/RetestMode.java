@@ -6,18 +6,20 @@ import jakarta.annotation.Generated;
 import jakarta.validation.constraints.*;
 import java.util.*;
 
-/** Gets or Sets ExtFieldDefSource */
+/** Gets or Sets RetestMode */
 @Generated(
     value = "org.openapitools.codegen.languages.SpringCodegen",
     comments = "Generator version: 7.24.0")
-public enum ExtFieldDefSource {
-  SAMPLE("sample"),
+public enum RetestMode {
+  NONE("none"),
 
-  RECEIPT("receipt");
+  DOUBLE("double"),
+
+  ORIGINAL("original");
 
   private final String value;
 
-  ExtFieldDefSource(String value) {
+  RetestMode(String value) {
     this.value = value;
   }
 
@@ -32,8 +34,8 @@ public enum ExtFieldDefSource {
   }
 
   @JsonCreator
-  public static ExtFieldDefSource fromValue(String value) {
-    for (ExtFieldDefSource b : ExtFieldDefSource.values()) {
+  public static RetestMode fromValue(String value) {
+    for (RetestMode b : RetestMode.values()) {
       if (b.value.equals(value)) {
         return b;
       }

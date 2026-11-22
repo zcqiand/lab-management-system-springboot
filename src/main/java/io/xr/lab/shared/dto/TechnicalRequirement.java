@@ -16,8 +16,6 @@ import org.springframework.lang.Nullable;
     comments = "Generator version: 7.24.0")
 public class TechnicalRequirement {
 
-  private String tenantId;
-
   private String inspectionObjectCode;
 
   private String inspectionParameterCode;
@@ -89,7 +87,6 @@ public class TechnicalRequirement {
 
   /** Constructor with only required parameters */
   public TechnicalRequirement(
-      String tenantId,
       String inspectionObjectCode,
       String inspectionParameterCode,
       String judgmentStandardCode,
@@ -100,7 +97,6 @@ public class TechnicalRequirement {
       Integer sortOrder,
       String createdAt,
       String updatedAt) {
-    this.tenantId = tenantId;
     this.inspectionObjectCode = inspectionObjectCode;
     this.inspectionParameterCode = inspectionParameterCode;
     this.judgmentStandardCode = judgmentStandardCode;
@@ -111,28 +107,6 @@ public class TechnicalRequirement {
     this.sortOrder = sortOrder;
     this.createdAt = createdAt;
     this.updatedAt = updatedAt;
-  }
-
-  public TechnicalRequirement tenantId(String tenantId) {
-    this.tenantId = tenantId;
-    return this;
-  }
-
-  /**
-   * Get tenantId
-   *
-   * @return tenantId
-   */
-  @NotNull
-  @Schema(name = "tenantId", requiredMode = Schema.RequiredMode.REQUIRED)
-  @JsonProperty("tenantId")
-  public String getTenantId() {
-    return tenantId;
-  }
-
-  @JsonProperty("tenantId")
-  public void setTenantId(String tenantId) {
-    this.tenantId = tenantId;
   }
 
   public TechnicalRequirement inspectionObjectCode(String inspectionObjectCode) {
@@ -683,8 +657,7 @@ public class TechnicalRequirement {
       return false;
     }
     TechnicalRequirement technicalRequirement = (TechnicalRequirement) o;
-    return Objects.equals(this.tenantId, technicalRequirement.tenantId)
-        && Objects.equals(this.inspectionObjectCode, technicalRequirement.inspectionObjectCode)
+    return Objects.equals(this.inspectionObjectCode, technicalRequirement.inspectionObjectCode)
         && Objects.equals(
             this.inspectionParameterCode, technicalRequirement.inspectionParameterCode)
         && Objects.equals(this.judgmentStandardCode, technicalRequirement.judgmentStandardCode)
@@ -715,7 +688,6 @@ public class TechnicalRequirement {
   @Override
   public int hashCode() {
     return Objects.hash(
-        tenantId,
         inspectionObjectCode,
         inspectionParameterCode,
         judgmentStandardCode,
@@ -747,7 +719,6 @@ public class TechnicalRequirement {
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class TechnicalRequirement {\n");
-    sb.append("    tenantId: ").append(toIndentedString(tenantId)).append("\n");
     sb.append("    inspectionObjectCode: ")
         .append(toIndentedString(inspectionObjectCode))
         .append("\n");

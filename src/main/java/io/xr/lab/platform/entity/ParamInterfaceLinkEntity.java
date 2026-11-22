@@ -2,12 +2,11 @@ package io.xr.lab.platform.entity;
 
 import io.xr.lab.platform.entity.enums.ParamInterfaceLinkKey;
 import jakarta.persistence.Column;
+import jakarta.persistence.Convert;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.IdClass;
 import jakarta.persistence.Table;
-import org.hibernate.annotations.JdbcTypeCode;
-import org.hibernate.type.SqlTypes;
 
 /** V010 — 参数↔界面 junction（M06.F08）。PK = (parameter_code, interface_code)。config 走 jsonb。 */
 @Entity
@@ -26,14 +25,12 @@ public class ParamInterfaceLinkEntity {
   @Column(name = "report_name_code", length = 64)
   private String reportNameCode;
 
-  @JdbcTypeCode(SqlTypes.JSON)
-  @Column(name = "config", columnDefinition = "jsonb")
-  private String config;
-
   @Column(name = "created_at", nullable = false)
+  @Convert(converter = TimestamptzStringConverter.class)
   private String createdAt = "";
 
   @Column(name = "updated_at", nullable = false)
+  @Convert(converter = TimestamptzStringConverter.class)
   private String updatedAt = "";
 
   public String getInspectionParameterCode() {
@@ -58,14 +55,6 @@ public class ParamInterfaceLinkEntity {
 
   public void setReportNameCode(String v) {
     this.reportNameCode = v;
-  }
-
-  public String getConfig() {
-    return config;
-  }
-
-  public void setConfig(String v) {
-    this.config = v;
   }
 
   public String getCreatedAt() {

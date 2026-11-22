@@ -6,6 +6,8 @@ import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.annotation.Generated;
 import jakarta.validation.constraints.*;
 import java.util.*;
+import java.util.HashMap;
+import java.util.Map;
 import java.util.Objects;
 import org.springframework.lang.Nullable;
 
@@ -25,7 +27,7 @@ public class UpdateTestRecordRequest {
   private @Nullable String standardCode;
 
   @JsonInclude(JsonInclude.Include.NON_NULL)
-  private @Nullable String requirementCode;
+  private Map<String, Object> ext = new HashMap<>();
 
   @JsonInclude(JsonInclude.Include.NON_NULL)
   private @Nullable String requirement;
@@ -99,25 +101,33 @@ public class UpdateTestRecordRequest {
     this.standardCode = standardCode;
   }
 
-  public UpdateTestRecordRequest requirementCode(@Nullable String requirementCode) {
-    this.requirementCode = requirementCode;
+  public UpdateTestRecordRequest ext(Map<String, Object> ext) {
+    this.ext = ext;
+    return this;
+  }
+
+  public UpdateTestRecordRequest putExtItem(String key, Object extItem) {
+    if (this.ext == null) {
+      this.ext = new HashMap<>();
+    }
+    this.ext.put(key, extItem);
     return this;
   }
 
   /**
-   * Get requirementCode
+   * Get ext
    *
-   * @return requirementCode
+   * @return ext
    */
-  @Schema(name = "requirementCode", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
-  @JsonProperty("requirementCode")
-  public @Nullable String getRequirementCode() {
-    return requirementCode;
+  @Schema(name = "ext", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @JsonProperty("ext")
+  public Map<String, Object> getExt() {
+    return ext;
   }
 
-  @JsonProperty("requirementCode")
-  public void setRequirementCode(@Nullable String requirementCode) {
-    this.requirementCode = requirementCode;
+  @JsonProperty("ext")
+  public void setExt(Map<String, Object> ext) {
+    this.ext = ext;
   }
 
   public UpdateTestRecordRequest requirement(@Nullable String requirement) {
@@ -195,7 +205,7 @@ public class UpdateTestRecordRequest {
     return Objects.equals(this.sampleId, updateTestRecordRequest.sampleId)
         && Objects.equals(this.parameterCode, updateTestRecordRequest.parameterCode)
         && Objects.equals(this.standardCode, updateTestRecordRequest.standardCode)
-        && Objects.equals(this.requirementCode, updateTestRecordRequest.requirementCode)
+        && Objects.equals(this.ext, updateTestRecordRequest.ext)
         && Objects.equals(this.requirement, updateTestRecordRequest.requirement)
         && Objects.equals(this.result, updateTestRecordRequest.result)
         && Objects.equals(this.verdict, updateTestRecordRequest.verdict);
@@ -203,8 +213,7 @@ public class UpdateTestRecordRequest {
 
   @Override
   public int hashCode() {
-    return Objects.hash(
-        sampleId, parameterCode, standardCode, requirementCode, requirement, result, verdict);
+    return Objects.hash(sampleId, parameterCode, standardCode, ext, requirement, result, verdict);
   }
 
   @Override
@@ -214,7 +223,7 @@ public class UpdateTestRecordRequest {
     sb.append("    sampleId: ").append(toIndentedString(sampleId)).append("\n");
     sb.append("    parameterCode: ").append(toIndentedString(parameterCode)).append("\n");
     sb.append("    standardCode: ").append(toIndentedString(standardCode)).append("\n");
-    sb.append("    requirementCode: ").append(toIndentedString(requirementCode)).append("\n");
+    sb.append("    ext: ").append(toIndentedString(ext)).append("\n");
     sb.append("    requirement: ").append(toIndentedString(requirement)).append("\n");
     sb.append("    result: ").append(toIndentedString(result)).append("\n");
     sb.append("    verdict: ").append(toIndentedString(verdict)).append("\n");

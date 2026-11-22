@@ -6,6 +6,8 @@ import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.annotation.Generated;
 import jakarta.validation.constraints.*;
 import java.util.*;
+import java.util.HashMap;
+import java.util.Map;
 import java.util.Objects;
 import org.springframework.lang.Nullable;
 
@@ -26,8 +28,7 @@ public class TestRecord {
   @JsonInclude(JsonInclude.Include.NON_NULL)
   private @Nullable String standardCode;
 
-  @JsonInclude(JsonInclude.Include.NON_NULL)
-  private @Nullable String requirementCode;
+  private Map<String, Object> ext = new HashMap<>();
 
   private String requirement;
 
@@ -50,6 +51,7 @@ public class TestRecord {
       String tenantId,
       String sampleId,
       String parameterCode,
+      Map<String, Object> ext,
       String requirement,
       String result,
       String createdAt,
@@ -58,6 +60,7 @@ public class TestRecord {
     this.tenantId = tenantId;
     this.sampleId = sampleId;
     this.parameterCode = parameterCode;
+    this.ext = ext;
     this.requirement = requirement;
     this.result = result;
     this.createdAt = createdAt;
@@ -173,25 +176,37 @@ public class TestRecord {
     this.standardCode = standardCode;
   }
 
-  public TestRecord requirementCode(@Nullable String requirementCode) {
-    this.requirementCode = requirementCode;
+  public TestRecord ext(Map<String, Object> ext) {
+    this.ext = ext;
+    return this;
+  }
+
+  public TestRecord putExtItem(String key, Object extItem) {
+    if (this.ext == null) {
+      this.ext = new HashMap<>();
+    }
+    this.ext.put(key, extItem);
     return this;
   }
 
   /**
-   * Get requirementCode
+   * 动态表单采集数据（key-value 原值 + 计算产物快照），缺省 {}。
    *
-   * @return requirementCode
+   * @return ext
    */
-  @Schema(name = "requirementCode", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
-  @JsonProperty("requirementCode")
-  public @Nullable String getRequirementCode() {
-    return requirementCode;
+  @NotNull
+  @Schema(
+      name = "ext",
+      description = "动态表单采集数据（key-value 原值 + 计算产物快照），缺省 {}。",
+      requiredMode = Schema.RequiredMode.REQUIRED)
+  @JsonProperty("ext")
+  public Map<String, Object> getExt() {
+    return ext;
   }
 
-  @JsonProperty("requirementCode")
-  public void setRequirementCode(@Nullable String requirementCode) {
-    this.requirementCode = requirementCode;
+  @JsonProperty("ext")
+  public void setExt(Map<String, Object> ext) {
+    this.ext = ext;
   }
 
   public TestRecord requirement(String requirement) {
@@ -317,7 +332,7 @@ public class TestRecord {
         && Objects.equals(this.sampleId, testRecord.sampleId)
         && Objects.equals(this.parameterCode, testRecord.parameterCode)
         && Objects.equals(this.standardCode, testRecord.standardCode)
-        && Objects.equals(this.requirementCode, testRecord.requirementCode)
+        && Objects.equals(this.ext, testRecord.ext)
         && Objects.equals(this.requirement, testRecord.requirement)
         && Objects.equals(this.result, testRecord.result)
         && Objects.equals(this.verdict, testRecord.verdict)
@@ -333,7 +348,7 @@ public class TestRecord {
         sampleId,
         parameterCode,
         standardCode,
-        requirementCode,
+        ext,
         requirement,
         result,
         verdict,
@@ -350,7 +365,7 @@ public class TestRecord {
     sb.append("    sampleId: ").append(toIndentedString(sampleId)).append("\n");
     sb.append("    parameterCode: ").append(toIndentedString(parameterCode)).append("\n");
     sb.append("    standardCode: ").append(toIndentedString(standardCode)).append("\n");
-    sb.append("    requirementCode: ").append(toIndentedString(requirementCode)).append("\n");
+    sb.append("    ext: ").append(toIndentedString(ext)).append("\n");
     sb.append("    requirement: ").append(toIndentedString(requirement)).append("\n");
     sb.append("    result: ").append(toIndentedString(result)).append("\n");
     sb.append("    verdict: ").append(toIndentedString(verdict)).append("\n");

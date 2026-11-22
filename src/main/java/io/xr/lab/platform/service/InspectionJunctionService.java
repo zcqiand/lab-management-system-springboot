@@ -1,7 +1,5 @@
 package io.xr.lab.platform.service;
 
-import com.fasterxml.jackson.core.type.TypeReference;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import io.xr.lab.platform.entity.InspectionObjectParameterEntity;
 import io.xr.lab.platform.entity.InspectionObjectReportNameEntity;
 import io.xr.lab.platform.entity.InspectionObjectStandardEntity;
@@ -38,24 +36,20 @@ import io.xr.lab.shared.dto.SpecialtyObjectLink;
 import io.xr.lab.shared.dto.StandardParameterLink;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Map;
 import java.util.stream.Collectors;
 import org.springframework.stereotype.Service;
 
 /**
  * M06 检测能力字典 7 个 junction 表的 link/unlink 操作（B6）。
  *
- * <p>每个 junction 表 1 link + 1 unlink 端点 = 14 端点。其中 param_interface_links config 是 jsonb
- * 走 @JdbcTypeCode(SqlTypes.JSON)，写库序列化 String。
+ * <p>每个 junction 表 1 link + 1 unlink 端点 = 14 端点。param_interface_links config 已随契约摘除（DTO 不再携带，Entity
+ * 列不再写入）。
  *
  * <p>link 全部走 save()（upsert 语义：同 PK 重复时覆盖），unlink 幂等 204（REQ-2026-001 推广，Task 2.6：existsById 命中才
  * deleteById，未命中静默 no-op）。
  */
 @Service
 public class InspectionJunctionService {
-
-  private static final ObjectMapper MAPPER = new ObjectMapper();
-  private static final TypeReference<Map<String, Object>> CONFIG_MAP = new TypeReference<>() {};
 
   private final InspectionSpecialtyObjectRepository specialtyObjectRepo;
   private final InspectionObjectParameterRepository objectParameterRepo;
@@ -427,7 +421,6 @@ public class InspectionJunctionService {
     e.setInspectionParameterCode(body.getInspectionParameterCode());
     e.setParamInterfaceCode(body.getParamInterfaceCode());
     e.setReportNameCode(body.getReportNameCode());
-    e.setConfig(serializeConfig(body.getConfig()));
     e.setCreatedAt(now);
     e.setUpdatedAt(now);
     paramInterfaceLinkRepo.save(e);
@@ -464,7 +457,6 @@ public class InspectionJunctionService {
     dto.setInspectionParameterCode(e.getInspectionParameterCode());
     dto.setParamInterfaceCode(e.getParamInterfaceCode());
     dto.setReportNameCode(e.getReportNameCode());
-    dto.setConfig(deserializeConfig(e.getConfig()));
     return dto;
   }
 
@@ -484,27 +476,5 @@ public class InspectionJunctionService {
   private static String nowIso() {
     return java.time.OffsetDateTime.now(java.time.ZoneOffset.UTC)
         .format(java.time.format.DateTimeFormatter.ISO_OFFSET_DATE_TIME);
-  }
-
-  private static String serializeConfig(Map<String, Object> config) {
-    if (config == null) {
-      return null;
-    }
-    try {
-      return MAPPER.writeValueAsString(config);
-    } catch (Exception ex) {
-      throw new IllegalStateException("Failed to serialize param_interface_links.config", ex);
-    }
-  }
-
-  private static Map<String, Object> deserializeConfig(String json) {
-    if (json == null || json.isBlank()) {
-      return null;
-    }
-    try {
-      return MAPPER.readValue(json, new TypeReference<Map<String, Object>>() {});
-    } catch (Exception ex) {
-      throw new IllegalStateException("Failed to deserialize param_interface_links.config", ex);
-    }
   }
 }

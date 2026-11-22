@@ -49,10 +49,10 @@ public class TechnicalRequirementEntity {
   private RequirementValueType valueType;
 
   @Column(name = "min_value")
-  private Integer minValue;
+  private java.math.BigDecimal minValue;
 
   @Column(name = "max_value")
-  private Integer maxValue;
+  private java.math.BigDecimal maxValue;
 
   @Column(name = "target_value")
   private String targetValue;
@@ -108,9 +108,11 @@ public class TechnicalRequirementEntity {
   private Integer sortOrder = 0;
 
   @Column(name = "created_at", nullable = false)
+  @Convert(converter = TimestamptzStringConverter.class)
   private String createdAt = "";
 
   @Column(name = "updated_at", nullable = false)
+  @Convert(converter = TimestamptzStringConverter.class)
   private String updatedAt = "";
 
   // getters/setters (terse — Lombok-style not used per B1 conventions)
@@ -155,19 +157,19 @@ public class TechnicalRequirementEntity {
     this.valueType = v;
   }
 
-  public Integer getMinValue() {
+  public java.math.BigDecimal getMinValue() {
     return minValue;
   }
 
-  public void setMinValue(Integer v) {
+  public void setMinValue(java.math.BigDecimal v) {
     this.minValue = v;
   }
 
-  public Integer getMaxValue() {
+  public java.math.BigDecimal getMaxValue() {
     return maxValue;
   }
 
-  public void setMaxValue(Integer v) {
+  public void setMaxValue(java.math.BigDecimal v) {
     this.maxValue = v;
   }
 

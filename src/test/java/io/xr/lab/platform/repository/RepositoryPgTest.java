@@ -102,6 +102,8 @@ class RepositoryPgTest {
     c.setWitness("pg-test-witness");
     c.setStatus(ContractStatus.ACTIVE);
     c.setTenantId(Tenant);
+    c.setCreatedAt("2026-09-13T00:00:00Z");
+    c.setUpdatedAt("2026-09-13T00:00:00Z");
     return c;
   }
 
@@ -120,6 +122,8 @@ class RepositoryPgTest {
     r.setFlowHistory("[]");
     r.setResult(ReceiptResult.EMPTY);
     r.setTenantId(Tenant);
+    r.setCreatedAt("2026-09-13T00:00:00Z");
+    r.setUpdatedAt("2026-09-13T00:00:00Z");
     return r;
   }
 

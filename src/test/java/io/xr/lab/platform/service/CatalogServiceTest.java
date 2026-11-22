@@ -37,10 +37,10 @@ import org.mockito.ArgumentCaptor;
  *
  * <p>Repos 全 Mockito，不依赖 Spring 上下文。语义基准：lab-msw handlers-extra.ts 的 inspectionCatalogHandlers
  * （faker 数据不直接读；以 msw 端点的「200/204/过滤语义」为参考）。
+ *
+ * <p>2026-11-09 shared 六裁定：码表全局共享、无 tenant_id 列，service 全部方法不带 tenant。
  */
 class CatalogServiceTest {
-
-  private static final String TENANT = "TENANT-001";
 
   private InspectionBrandRepository brandRepo;
   private InspectionModelRepository modelRepo;
@@ -64,12 +64,10 @@ class CatalogServiceTest {
   @Test
   @Fn({"M04.F06.I01"})
   void listModels_returnsMappedDtos() {
-    when(modelRepo.filter(TENANT, "OBJ-01", ""))
+    when(modelRepo.filter("OBJ-01", ""))
         .thenReturn(
-            List.of(
-                entity("M-001", TENANT, "OBJ-01", "Model A"),
-                entity("M-002", TENANT, "OBJ-01", "Model B")));
-    List<InspectionModel> out = service.listModels(TENANT, "OBJ-01", null);
+            List.of(entity("M-001", "OBJ-01", "Model A"), entity("M-002", "OBJ-01", "Model B")));
+    List<InspectionModel> out = service.listModels("OBJ-01", null);
     assertEquals(2, out.size());
     assertEquals("M-001", out.get(0).getCode());
     assertEquals("Model A", out.get(0).getName());
@@ -79,16 +77,15 @@ class CatalogServiceTest {
 
   @Test
   @Fn({"M04.F06.I02"})
-  void createModel_appliesTenantAndStampsTimestamps() {
+  void createModel_appliesFieldsAndStampsTimestamps() {
     CreateCatalogEntryRequest req =
         new CreateCatalogEntryRequest().code("M-NEW").name("New Model").sortOrder(5);
     when(modelRepo.save(any(InspectionModelEntity.class))).thenAnswer(inv -> inv.getArgument(0));
-    InspectionModel out = service.createModel(TENANT, req);
+    InspectionModel out = service.createModel(req);
     ArgumentCaptor<InspectionModelEntity> captor =
         ArgumentCaptor.forClass(InspectionModelEntity.class);
     verify(modelRepo).save(captor.capture());
     InspectionModelEntity saved = captor.getValue();
-    assertEquals(TENANT, saved.getTenantId());
     assertEquals("M-NEW", saved.getCode());
     assertEquals(5, saved.getSortOrder());
     assertTrue(!saved.getCreatedAt().isEmpty());
@@ -101,12 +98,11 @@ class CatalogServiceTest {
   @Test
   @Fn({"M04.F06.I03"})
   void updateModel_appliesNewNameAndStampsUpdatedAt() {
-    InspectionModelEntity existing = entity("M-001", TENANT, null, "Old");
-    when(modelRepo.findByTenantIdAndCode(TENANT, "M-001")).thenReturn(Optional.of(existing));
+    InspectionModelEntity existing = entity("M-001", null, "Old");
+    when(modelRepo.findById("M-001")).thenReturn(Optional.of(existing));
     when(modelRepo.save(any(InspectionModelEntity.class))).thenAnswer(inv -> inv.getArgument(0));
     InspectionModel out =
-        service.updateModel(
-            TENANT, "M-001", new UpdateCatalogEntryRequest().name("New Name").sortOrder(9));
+        service.updateModel("M-001", new UpdateCatalogEntryRequest().name("New Name").sortOrder(9));
     assertEquals("New Name", out.getName());
     assertEquals(9, out.getSortOrder());
     assertTrue(!out.getUpdatedAt().isEmpty());
@@ -117,17 +113,17 @@ class CatalogServiceTest {
   @Test
   @Fn({"M04.F06.I04"})
   void deleteModel_callsRepoDelete() {
-    InspectionModelEntity existing = entity("M-001", TENANT, null, null);
-    when(modelRepo.findByTenantIdAndCode(TENANT, "M-001")).thenReturn(Optional.of(existing));
-    service.deleteModel(TENANT, "M-001");
+    InspectionModelEntity existing = entity("M-001", null, null);
+    when(modelRepo.findById("M-001")).thenReturn(Optional.of(existing));
+    service.deleteModel("M-001");
     verify(modelRepo, times(1)).delete(existing);
   }
 
   @Test
   @Fn({"M04.F06.I04"})
   void deleteModel_missing_throws404() {
-    when(modelRepo.findByTenantIdAndCode(TENANT, "MISSING")).thenReturn(Optional.empty());
-    assertThrows(NoSuchElementException.class, () -> service.deleteModel(TENANT, "MISSING"));
+    when(modelRepo.findById("MISSING")).thenReturn(Optional.empty());
+    assertThrows(NoSuchElementException.class, () -> service.deleteModel("MISSING"));
     verify(modelRepo, never()).delete(any());
   }
 
@@ -136,32 +132,30 @@ class CatalogServiceTest {
   @Test
   @Fn({"M04.F07.I01"})
   void listSpecs_keywordFiltersByName() {
-    when(specRepo.filter(TENANT, "", "fire"))
-        .thenReturn(List.of(specEntity("S-1", TENANT, "fire-A")));
-    List<InspectionSpec> out = service.listSpecs(TENANT, null, "fire");
+    when(specRepo.filter("", "fire")).thenReturn(List.of(specEntity("S-1", "fire-A")));
+    List<InspectionSpec> out = service.listSpecs(null, "fire");
     assertEquals(1, out.size());
     assertEquals("fire-A", out.get(0).getName());
   }
 
   @Test
   @Fn({"M04.F07.I02"})
-  void createSpec_setsTenantAndDefaults() {
+  void createSpec_appliesDefaults() {
     CreateCatalogEntryRequest req =
         new CreateCatalogEntryRequest().code("S-1").name("Spec1").remark("r");
     when(specRepo.save(any(InspectionSpecEntity.class))).thenAnswer(inv -> inv.getArgument(0));
-    InspectionSpec out = service.createSpec(TENANT, req);
-    assertEquals(TENANT, out.getTenantId());
+    InspectionSpec out = service.createSpec(req);
     assertEquals(0, out.getSortOrder()); // default
   }
 
   @Test
   @Fn({"M04.F07.I03"})
   void updateSpec_appliesPartialFields() {
-    InspectionSpecEntity existing = specEntity("S-1", TENANT, "Old");
-    when(specRepo.findByTenantIdAndCode(TENANT, "S-1")).thenReturn(Optional.of(existing));
+    InspectionSpecEntity existing = specEntity("S-1", "Old");
+    when(specRepo.findById("S-1")).thenReturn(Optional.of(existing));
     when(specRepo.save(any())).thenAnswer(inv -> inv.getArgument(0));
     InspectionSpec out =
-        service.updateSpec(TENANT, "S-1", new UpdateCatalogEntryRequest().remark("new remark"));
+        service.updateSpec("S-1", new UpdateCatalogEntryRequest().remark("new remark"));
     assertEquals("new remark", out.getRemark());
     assertEquals("Old", out.getName()); // name untouched
   }
@@ -169,8 +163,8 @@ class CatalogServiceTest {
   @Test
   @Fn({"M04.F07.I04"})
   void deleteSpec_notFound_throws404() {
-    when(specRepo.findByTenantIdAndCode(TENANT, "X")).thenReturn(Optional.empty());
-    assertThrows(NoSuchElementException.class, () -> service.deleteSpec(TENANT, "X"));
+    when(specRepo.findById("X")).thenReturn(Optional.empty());
+    assertThrows(NoSuchElementException.class, () -> service.deleteSpec("X"));
   }
 
   // ===== M04.F08 等级码表 =====
@@ -178,8 +172,8 @@ class CatalogServiceTest {
   @Test
   @Fn({"M04.F08.I01"})
   void listGrades_returnsMappedList() {
-    when(gradeRepo.filter(TENANT, "", "")).thenReturn(List.of(gradeEntity("G-1", TENANT, "A")));
-    assertEquals(1, service.listGrades(TENANT, null, null).size());
+    when(gradeRepo.filter("", "")).thenReturn(List.of(gradeEntity("G-1", "A")));
+    assertEquals(1, service.listGrades(null, null).size());
   }
 
   @Test
@@ -187,27 +181,26 @@ class CatalogServiceTest {
   void createGrade_stampsCreatedAndUpdatedEqual() {
     CreateCatalogEntryRequest req = new CreateCatalogEntryRequest().code("G-1").name("A");
     when(gradeRepo.save(any())).thenAnswer(inv -> inv.getArgument(0));
-    InspectionGrade out = service.createGrade(TENANT, req);
+    InspectionGrade out = service.createGrade(req);
     assertEquals(out.getCreatedAt(), out.getUpdatedAt());
   }
 
   @Test
   @Fn({"M04.F08.I03"})
   void updateGrade_appliesSortOrder() {
-    InspectionGradeEntity existing = gradeEntity("G-1", TENANT, "A");
-    when(gradeRepo.findByTenantIdAndCode(TENANT, "G-1")).thenReturn(Optional.of(existing));
+    InspectionGradeEntity existing = gradeEntity("G-1", "A");
+    when(gradeRepo.findById("G-1")).thenReturn(Optional.of(existing));
     when(gradeRepo.save(any())).thenAnswer(inv -> inv.getArgument(0));
-    InspectionGrade out =
-        service.updateGrade(TENANT, "G-1", new UpdateCatalogEntryRequest().sortOrder(42));
+    InspectionGrade out = service.updateGrade("G-1", new UpdateCatalogEntryRequest().sortOrder(42));
     assertEquals(42, out.getSortOrder());
   }
 
   @Test
   @Fn({"M04.F08.I04"})
   void deleteGrade_succeeds() {
-    InspectionGradeEntity existing = gradeEntity("G-1", TENANT, "A");
-    when(gradeRepo.findByTenantIdAndCode(TENANT, "G-1")).thenReturn(Optional.of(existing));
-    service.deleteGrade(TENANT, "G-1");
+    InspectionGradeEntity existing = gradeEntity("G-1", "A");
+    when(gradeRepo.findById("G-1")).thenReturn(Optional.of(existing));
+    service.deleteGrade("G-1");
     verify(gradeRepo).delete(existing);
   }
 
@@ -216,50 +209,48 @@ class CatalogServiceTest {
   @Test
   @Fn({"M04.F09.I01"})
   void listBrands_supportsObjectFilter() {
-    when(brandRepo.filter(TENANT, "OBJ-X", ""))
-        .thenReturn(List.of(brandEntity("B-1", TENANT, "OBJ-X", "Brand X")));
-    List<InspectionBrand> out = service.listBrands(TENANT, "OBJ-X", null);
+    when(brandRepo.filter("OBJ-X", "")).thenReturn(List.of(brandEntity("B-1", "OBJ-X", "Brand X")));
+    List<InspectionBrand> out = service.listBrands("OBJ-X", null);
     assertEquals(1, out.size());
     assertEquals("Brand X", out.get(0).getName());
   }
 
   @Test
   @Fn({"M04.F09.I02"})
-  void createBrand_setsTenant() {
+  void createBrand_createsEntry() {
     CreateCatalogEntryRequest req = new CreateCatalogEntryRequest().code("B-1").name("Brand");
     when(brandRepo.save(any())).thenAnswer(inv -> inv.getArgument(0));
-    InspectionBrand out = service.createBrand(TENANT, req);
+    InspectionBrand out = service.createBrand(req);
     assertNotNull(out);
-    assertEquals(TENANT, out.getTenantId());
+    assertEquals("B-1", out.getCode());
   }
 
   @Test
   @Fn({"M04.F09.I03"})
   void updateBrand_appliesName() {
-    InspectionBrandEntity existing = brandEntity("B-1", TENANT, null, "Old");
-    when(brandRepo.findByTenantIdAndCode(TENANT, "B-1")).thenReturn(Optional.of(existing));
+    InspectionBrandEntity existing = brandEntity("B-1", null, "Old");
+    when(brandRepo.findById("B-1")).thenReturn(Optional.of(existing));
     when(brandRepo.save(any())).thenAnswer(inv -> inv.getArgument(0));
     InspectionBrand out =
-        service.updateBrand(TENANT, "B-1", new UpdateCatalogEntryRequest().name("Renamed"));
+        service.updateBrand("B-1", new UpdateCatalogEntryRequest().name("Renamed"));
     assertEquals("Renamed", out.getName());
   }
 
   @Test
   @Fn({"M04.F09.I04"})
   void deleteBrand_callsRepoDelete() {
-    InspectionBrandEntity existing = brandEntity("B-1", TENANT, null, null);
-    when(brandRepo.findByTenantIdAndCode(TENANT, "B-1")).thenReturn(Optional.of(existing));
-    service.deleteBrand(TENANT, "B-1");
+    InspectionBrandEntity existing = brandEntity("B-1", null, null);
+    when(brandRepo.findById("B-1")).thenReturn(Optional.of(existing));
+    service.deleteBrand("B-1");
     verify(brandRepo).delete(existing);
   }
 
   // === helpers ===
 
   private static InspectionModelEntity entity(
-      String code, String tenant, String inspectionObjectCode, String name) {
+      String code, String inspectionObjectCode, String name) {
     InspectionModelEntity e = new InspectionModelEntity();
     e.setCode(code);
-    e.setTenantId(tenant);
     e.setInspectionObjectCode(inspectionObjectCode);
     e.setName(name);
     e.setCreatedAt("2026-08-18T10:00:00Z");
@@ -267,27 +258,24 @@ class CatalogServiceTest {
     return e;
   }
 
-  private static InspectionSpecEntity specEntity(String code, String tenant, String name) {
+  private static InspectionSpecEntity specEntity(String code, String name) {
     InspectionSpecEntity e = new InspectionSpecEntity();
     e.setCode(code);
-    e.setTenantId(tenant);
     e.setName(name);
     return e;
   }
 
-  private static InspectionGradeEntity gradeEntity(String code, String tenant, String name) {
+  private static InspectionGradeEntity gradeEntity(String code, String name) {
     InspectionGradeEntity e = new InspectionGradeEntity();
     e.setCode(code);
-    e.setTenantId(tenant);
     e.setName(name);
     return e;
   }
 
   private static InspectionBrandEntity brandEntity(
-      String code, String tenant, String inspectionObjectCode, String name) {
+      String code, String inspectionObjectCode, String name) {
     InspectionBrandEntity e = new InspectionBrandEntity();
     e.setCode(code);
-    e.setTenantId(tenant);
     e.setInspectionObjectCode(inspectionObjectCode);
     e.setName(name);
     return e;

@@ -6,8 +6,6 @@ import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.annotation.Generated;
 import jakarta.validation.constraints.*;
 import java.util.*;
-import java.util.HashMap;
-import java.util.Map;
 import java.util.Objects;
 import org.springframework.lang.Nullable;
 
@@ -25,7 +23,7 @@ public class ParamInterfaceLink {
   private @Nullable String reportNameCode;
 
   @JsonInclude(JsonInclude.Include.NON_NULL)
-  private Map<String, Object> config = new HashMap<>();
+  private @Nullable String inspectionStandardCode;
 
   public ParamInterfaceLink() {
     super();
@@ -102,33 +100,28 @@ public class ParamInterfaceLink {
     this.reportNameCode = reportNameCode;
   }
 
-  public ParamInterfaceLink config(Map<String, Object> config) {
-    this.config = config;
-    return this;
-  }
-
-  public ParamInterfaceLink putConfigItem(String key, Object configItem) {
-    if (this.config == null) {
-      this.config = new HashMap<>();
-    }
-    this.config.put(key, configItem);
+  public ParamInterfaceLink inspectionStandardCode(@Nullable String inspectionStandardCode) {
+    this.inspectionStandardCode = inspectionStandardCode;
     return this;
   }
 
   /**
-   * Get config
+   * 绑定的检测依据 code，可空=不限依据。
    *
-   * @return config
+   * @return inspectionStandardCode
    */
-  @Schema(name = "config", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
-  @JsonProperty("config")
-  public Map<String, Object> getConfig() {
-    return config;
+  @Schema(
+      name = "inspectionStandardCode",
+      description = "绑定的检测依据 code，可空=不限依据。",
+      requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @JsonProperty("inspectionStandardCode")
+  public @Nullable String getInspectionStandardCode() {
+    return inspectionStandardCode;
   }
 
-  @JsonProperty("config")
-  public void setConfig(Map<String, Object> config) {
-    this.config = config;
+  @JsonProperty("inspectionStandardCode")
+  public void setInspectionStandardCode(@Nullable String inspectionStandardCode) {
+    this.inspectionStandardCode = inspectionStandardCode;
   }
 
   @Override
@@ -143,12 +136,13 @@ public class ParamInterfaceLink {
     return Objects.equals(this.inspectionParameterCode, paramInterfaceLink.inspectionParameterCode)
         && Objects.equals(this.paramInterfaceCode, paramInterfaceLink.paramInterfaceCode)
         && Objects.equals(this.reportNameCode, paramInterfaceLink.reportNameCode)
-        && Objects.equals(this.config, paramInterfaceLink.config);
+        && Objects.equals(this.inspectionStandardCode, paramInterfaceLink.inspectionStandardCode);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(inspectionParameterCode, paramInterfaceCode, reportNameCode, config);
+    return Objects.hash(
+        inspectionParameterCode, paramInterfaceCode, reportNameCode, inspectionStandardCode);
   }
 
   @Override
@@ -160,7 +154,9 @@ public class ParamInterfaceLink {
         .append("\n");
     sb.append("    paramInterfaceCode: ").append(toIndentedString(paramInterfaceCode)).append("\n");
     sb.append("    reportNameCode: ").append(toIndentedString(reportNameCode)).append("\n");
-    sb.append("    config: ").append(toIndentedString(config)).append("\n");
+    sb.append("    inspectionStandardCode: ")
+        .append(toIndentedString(inspectionStandardCode))
+        .append("\n");
     sb.append("}");
     return sb.toString();
   }

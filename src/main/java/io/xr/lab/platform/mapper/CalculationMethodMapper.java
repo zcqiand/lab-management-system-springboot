@@ -18,7 +18,6 @@ public final class CalculationMethodMapper {
         .testingStandardCode(e.getTestingStandardCode())
         .reportNameCode(e.getReportNameCode())
         .algorithmType(e.getAlgorithmType())
-        .specimenCount(e.getSpecimenCount())
         .formula(e.getFormula())
         .conditions(e.getConditions())
         .roundingRule(e.getRoundingRule())
@@ -44,8 +43,7 @@ public final class CalculationMethodMapper {
     e.setReportNameCode(report);
     CalculationAlgorithmType algo = req.getAlgorithmType();
     e.setAlgorithmType(algo != null ? algo : CalculationAlgorithmType.MANUAL);
-    Integer specimenCount = req.getSpecimenCount();
-    e.setSpecimenCount(specimenCount != null ? specimenCount : 1);
+    // specimenCount 已随契约摘除：DTO 不再携带，Entity 字段缺省 1（NOT NULL 列由实体默认值承接）
     e.setFormula(req.getFormula());
     e.setConditions(req.getConditions());
     e.setRoundingRule(req.getRoundingRule());
@@ -67,9 +65,6 @@ public final class CalculationMethodMapper {
     }
     if (req.getAlgorithmType() != null) {
       e.setAlgorithmType(req.getAlgorithmType());
-    }
-    if (req.getSpecimenCount() != null) {
-      e.setSpecimenCount(req.getSpecimenCount());
     }
     if (req.getFormula() != null) {
       e.setFormula(req.getFormula());
