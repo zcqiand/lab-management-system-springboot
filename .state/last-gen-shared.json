@@ -2,9 +2,9 @@
   "db_synced_sha": "88a9b32b2cacc3a1475ca6085287a3e5222b3f82",
   "db_synced_at": "2026-09-21T00:32:26.470128+00:00",
   "db_synced_cmd": "scaffold-entities.sh",
-  "shared_sha": "413cb677ce12f8c0115718a6ddfce96227b68868",
+  "shared_sha": "8c95025de28bdd32e186710f168b402d80ca991e",
   "consumer_repo": "lab-management-system-springboot",
-  "api_synced_sha": "413cb677ce12f8c0115718a6ddfce96227b68868",
-  "api_synced_at": "2026-11-22T00:50:34.806590+00:00",
+  "api_synced_sha": "8c95025de28bdd32e186710f168b402d80ca991e",
+  "api_synced_at": "2026-11-23T00:30:57.854356+00:00",
   "api_synced_cmd": "gen-shared.sh"
 }
