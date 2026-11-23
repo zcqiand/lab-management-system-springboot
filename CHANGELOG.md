@@ -5,6 +5,8 @@
 
 ## [Unreleased]
 
+- chore(gen-shared): gen-shared marker 刷新——api_synced_sha 413cb67→8c95025（shared calc 契约段 REQ-2026-043），消费侧同步免批——CalcApi 接口 + 4 DTO 生成物首入仓（Implementation 属 R3+/R5；本仓无 impl 护栏故 marker 可刷）。兄弟仓刷新批 nextjs/react/vue 同批；aspnetcore 护栏拒刷挂账 R5（2026-11-23 人批）。
+
 - fix(calc-methods): calculation-methods 域 V018 三键 PK + R6-2 语义对齐（contract-test live
   四方比对漂移收口续批——gen-shared marker 已刷但 live 暴露 calc 域落后：POST 缺
   testingStandardCode 落 DB 23502 NOT NULL → 500 实锤；参照实现 = nextjs 5201）。
