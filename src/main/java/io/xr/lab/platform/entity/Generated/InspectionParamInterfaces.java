@@ -1,5 +1,7 @@
 package io.xr.lab.platform.entity.Generated;
 
+import java.time.OffsetDateTime;
+
 /**
  * DB-First 镜像：inspection_param_interfaces（ADR-0025/ADR-0033）。 由 scripts/scaffold-entities.mjs 从
  * lab_dev 真库反推生成——<b>纯 POJO 镜像， 无 &#64;Entity，不参与运行时</b>；手写运行时 entity 见上级
@@ -12,13 +14,11 @@ public class InspectionParamInterfaces {
 
   private String code; // PK, NOT NULL
   private String name;
-  private String componentPath; // NOT NULL
   private String description;
-  private Boolean isOfficial; // boolean
-  private Integer sortOrder; // NOT NULL, integer
   private String config; // jsonb
-  private String createdAt; // NOT NULL
-  private String updatedAt; // NOT NULL
+  private OffsetDateTime createdAt; // NOT NULL, timestamp with time zone
+  private OffsetDateTime updatedAt; // NOT NULL, timestamp with time zone
+  private Integer version; // NOT NULL, integer
 
   public String getCode() {
     return code;
@@ -36,36 +36,12 @@ public class InspectionParamInterfaces {
     this.name = name;
   }
 
-  public String getComponentPath() {
-    return componentPath;
-  }
-
-  public void setComponentPath(String componentPath) {
-    this.componentPath = componentPath;
-  }
-
   public String getDescription() {
     return description;
   }
 
   public void setDescription(String description) {
     this.description = description;
-  }
-
-  public Boolean getIsOfficial() {
-    return isOfficial;
-  }
-
-  public void setIsOfficial(Boolean isOfficial) {
-    this.isOfficial = isOfficial;
-  }
-
-  public Integer getSortOrder() {
-    return sortOrder;
-  }
-
-  public void setSortOrder(Integer sortOrder) {
-    this.sortOrder = sortOrder;
   }
 
   public String getConfig() {
@@ -76,19 +52,27 @@ public class InspectionParamInterfaces {
     this.config = config;
   }
 
-  public String getCreatedAt() {
+  public OffsetDateTime getCreatedAt() {
     return createdAt;
   }
 
-  public void setCreatedAt(String createdAt) {
+  public void setCreatedAt(OffsetDateTime createdAt) {
     this.createdAt = createdAt;
   }
 
-  public String getUpdatedAt() {
+  public OffsetDateTime getUpdatedAt() {
     return updatedAt;
   }
 
-  public void setUpdatedAt(String updatedAt) {
+  public void setUpdatedAt(OffsetDateTime updatedAt) {
     this.updatedAt = updatedAt;
+  }
+
+  public Integer getVersion() {
+    return version;
+  }
+
+  public void setVersion(Integer version) {
+    this.version = version;
   }
 }

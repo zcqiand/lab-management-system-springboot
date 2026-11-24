@@ -43,6 +43,7 @@ public class SampleReceipts {
   private String judgmentBasis; // jsonb
   private String testingBasis; // jsonb
   private String testParameters; // jsonb
+  private String ext; // NOT NULL, jsonb
   private String flowStatus; // NOT NULL
   private String flowHistory; // NOT NULL, jsonb
   private String lastSubmittedBy;
@@ -54,9 +55,10 @@ public class SampleReceipts {
   private String conclusion;
   private String result;
   private OffsetDateTime issuedAt; // timestamp with time zone
-  private String createdAt; // NOT NULL
-  private String updatedAt; // NOT NULL
+  private OffsetDateTime createdAt; // NOT NULL, timestamp with time zone
+  private OffsetDateTime updatedAt; // NOT NULL, timestamp with time zone
   private String tenantId; // NOT NULL
+  private String retestMode; // NOT NULL
 
   public String getId() {
     return id;
@@ -306,6 +308,14 @@ public class SampleReceipts {
     this.testParameters = testParameters;
   }
 
+  public String getExt() {
+    return ext;
+  }
+
+  public void setExt(String ext) {
+    this.ext = ext;
+  }
+
   public String getFlowStatus() {
     return flowStatus;
   }
@@ -394,19 +404,19 @@ public class SampleReceipts {
     this.issuedAt = issuedAt;
   }
 
-  public String getCreatedAt() {
+  public OffsetDateTime getCreatedAt() {
     return createdAt;
   }
 
-  public void setCreatedAt(String createdAt) {
+  public void setCreatedAt(OffsetDateTime createdAt) {
     this.createdAt = createdAt;
   }
 
-  public String getUpdatedAt() {
+  public OffsetDateTime getUpdatedAt() {
     return updatedAt;
   }
 
-  public void setUpdatedAt(String updatedAt) {
+  public void setUpdatedAt(OffsetDateTime updatedAt) {
     this.updatedAt = updatedAt;
   }
 
@@ -416,5 +426,13 @@ public class SampleReceipts {
 
   public void setTenantId(String tenantId) {
     this.tenantId = tenantId;
+  }
+
+  public String getRetestMode() {
+    return retestMode;
+  }
+
+  public void setRetestMode(String retestMode) {
+    this.retestMode = retestMode;
   }
 }

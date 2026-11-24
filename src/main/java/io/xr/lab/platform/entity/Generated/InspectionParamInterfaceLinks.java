@@ -1,5 +1,7 @@
 package io.xr.lab.platform.entity.Generated;
 
+import java.time.OffsetDateTime;
+
 /**
  * DB-First 镜像：inspection_param_interface_links（ADR-0025/ADR-0033）。 由 scripts/scaffold-entities.mjs
  * 从 lab_dev 真库反推生成——<b>纯 POJO 镜像， 无 &#64;Entity，不参与运行时</b>；手写运行时 entity 见上级
@@ -14,9 +16,9 @@ public class InspectionParamInterfaceLinks {
   private String inspectionParameterCode; // PK, NOT NULL
   private String paramInterfaceCode; // PK, NOT NULL
   private String reportNameCode;
-  private String config; // jsonb
-  private String createdAt; // NOT NULL
-  private String updatedAt; // NOT NULL
+  private OffsetDateTime createdAt; // NOT NULL, timestamp with time zone
+  private OffsetDateTime updatedAt; // NOT NULL, timestamp with time zone
+  private String inspectionStandardCode;
 
   public String getInspectionParameterCode() {
     return inspectionParameterCode;
@@ -42,27 +44,27 @@ public class InspectionParamInterfaceLinks {
     this.reportNameCode = reportNameCode;
   }
 
-  public String getConfig() {
-    return config;
-  }
-
-  public void setConfig(String config) {
-    this.config = config;
-  }
-
-  public String getCreatedAt() {
+  public OffsetDateTime getCreatedAt() {
     return createdAt;
   }
 
-  public void setCreatedAt(String createdAt) {
+  public void setCreatedAt(OffsetDateTime createdAt) {
     this.createdAt = createdAt;
   }
 
-  public String getUpdatedAt() {
+  public OffsetDateTime getUpdatedAt() {
     return updatedAt;
   }
 
-  public void setUpdatedAt(String updatedAt) {
+  public void setUpdatedAt(OffsetDateTime updatedAt) {
     this.updatedAt = updatedAt;
+  }
+
+  public String getInspectionStandardCode() {
+    return inspectionStandardCode;
+  }
+
+  public void setInspectionStandardCode(String inspectionStandardCode) {
+    this.inspectionStandardCode = inspectionStandardCode;
   }
 }

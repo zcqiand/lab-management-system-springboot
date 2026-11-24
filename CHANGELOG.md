@@ -5,6 +5,21 @@
 
 ## [Unreleased]
 
+- feat(entity): **calculation_methods report_name_code 列退役同步（2026-11-24 人批，
+  spec `xr-code-suite/docs/superpowers/specs/2026-11-24-calc-evaluate-lookup-design.md`
+  裁定 5/10）**——gen-shared 刷新（marker → shared d3e9489；CalcEvaluateRequest
+  新形状三键+contexts+sample、CalcTechReqRef 退役、CalcSampleContext 首入）+
+  scaffold-entities 整库镜像重生成（calc-methods 实体删 reportNameCode；tech_req
+  min/max Integer→BigDecimal 漂移修正）+ 手写面删行（CalculationMethodEntity
+  字段/getter/setter + CalculationMethodMapper 三处映射删行）。
+  **指纹**：scaffold-entities.mjs PG_TYPE_MAP 缺 `numeric` 键——min/max_value
+  ADR-0055 re-baseline 起 numeric(12,4)，2026-09-13 后该脚本重跑必炸；本批补
+  `numeric → BigDecimal`（对齐手写层）后整库镜像一次到位（tech_req PK 扩维
+  V020 的 8 列 id-class 镜像同步补齐）。springboot 无 calc evaluate impl
+  （calc 归 rules canonical，R2 定格）——DTO 生成物为契约面同步。
+  **同步清单**：shared d3e9489 / rules 1e44679+2514eec / nextjs 2a7cadb / CT
+  3ca26e9 / aspnetcore Task 6 / react+vue Task 7。
+
 - chore(gen-shared): gen-shared marker 刷新——api_synced_sha 413cb67→8c95025（shared calc 契约段 REQ-2026-043），消费侧同步免批——CalcApi 接口 + 4 DTO 生成物首入仓（Implementation 属 R3+/R5；本仓无 impl 护栏故 marker 可刷）。兄弟仓刷新批 nextjs/react/vue 同批；aspnetcore 护栏拒刷挂账 R5（2026-11-23 人批）。
 
 - fix(calc-methods): calculation-methods 域 V018 三键 PK + R6-2 语义对齐（contract-test live

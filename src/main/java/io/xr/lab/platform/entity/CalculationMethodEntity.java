@@ -31,9 +31,6 @@ public class CalculationMethodEntity {
   @Column(name = "testing_standard_code", length = 64, nullable = false)
   private String testingStandardCode;
 
-  @Column(name = "report_name_code", length = 64)
-  private String reportNameCode;
-
   /**
    * calculation_algorithm_type PG enum。Hibernate 6 NAMED_ENUM + EnumType.STRING 会传 enum
    * 常量名（SIMPLE_AVG），与 PG enum 小写标签不一致；改用 AttributeConverter 写 DTO @JsonValue 同款小写字符串（PG 会把 text
@@ -88,14 +85,6 @@ public class CalculationMethodEntity {
 
   public void setTestingStandardCode(String v) {
     this.testingStandardCode = v;
-  }
-
-  public String getReportNameCode() {
-    return reportNameCode;
-  }
-
-  public void setReportNameCode(String v) {
-    this.reportNameCode = v;
   }
 
   public CalculationAlgorithmType getAlgorithmType() {

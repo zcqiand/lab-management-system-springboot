@@ -1,5 +1,7 @@
 package io.xr.lab.platform.entity.Generated;
 
+import java.time.OffsetDateTime;
+
 /**
  * DB-First 镜像：inspection_report_name_standards（ADR-0025/ADR-0033）。 由 scripts/scaffold-entities.mjs
  * 从 lab_dev 真库反推生成——<b>纯 POJO 镜像， 无 &#64;Entity，不参与运行时</b>；手写运行时 entity 见上级
@@ -15,8 +17,8 @@ public class InspectionReportNameStandards {
   private String inspectionStandardCode; // PK, NOT NULL
   private String role; // PK, NOT NULL
   private String remark;
-  private String createdAt; // NOT NULL
-  private String updatedAt; // NOT NULL
+  private OffsetDateTime createdAt; // NOT NULL, timestamp with time zone
+  private OffsetDateTime updatedAt; // NOT NULL, timestamp with time zone
 
   public String getReportNameCode() {
     return reportNameCode;
@@ -50,19 +52,19 @@ public class InspectionReportNameStandards {
     this.remark = remark;
   }
 
-  public String getCreatedAt() {
+  public OffsetDateTime getCreatedAt() {
     return createdAt;
   }
 
-  public void setCreatedAt(String createdAt) {
+  public void setCreatedAt(OffsetDateTime createdAt) {
     this.createdAt = createdAt;
   }
 
-  public String getUpdatedAt() {
+  public OffsetDateTime getUpdatedAt() {
     return updatedAt;
   }
 
-  public void setUpdatedAt(String updatedAt) {
+  public void setUpdatedAt(OffsetDateTime updatedAt) {
     this.updatedAt = updatedAt;
   }
 }

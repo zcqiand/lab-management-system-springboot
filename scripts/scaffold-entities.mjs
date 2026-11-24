@@ -69,6 +69,9 @@ const PG_TYPE_MAP = {
   integer: { java: "Integer", box: true },
   smallint: { java: "Short", box: true },
   bigint: { java: "Long", box: true },
+  // numeric(12,4)（tech_req min/max_value 等，ADR-0055 re-baseline 起 numeric）：
+  // 镜像层 BigDecimal 对齐手写运行时 entity（TechnicalRequirementEntity 已 BigDecimal）
+  numeric: { java: "java.math.BigDecimal", imports: ["java.math.BigDecimal"] },
   boolean: { java: "Boolean", box: true },
   jsonb: { java: "String" },
   "timestamp without time zone": {

@@ -15,14 +15,31 @@ public class InspectionTechnicalRequirementsId implements Serializable {
   private String inspectionObjectCode; // PK 列 inspection_object_code
   private String inspectionParameterCode; // PK 列 inspection_parameter_code
   private String judgmentStandardCode; // PK 列 judgment_standard_code
+  private String brand; // PK 列 brand
+  private String model; // PK 列 model
+  private String spec; // PK 列 spec
+  private String grade; // PK 列 grade
+  private String sieve; // PK 列 sieve
 
   public InspectionTechnicalRequirementsId() {}
 
   public InspectionTechnicalRequirementsId(
-      String inspectionObjectCode, String inspectionParameterCode, String judgmentStandardCode) {
+      String inspectionObjectCode,
+      String inspectionParameterCode,
+      String judgmentStandardCode,
+      String brand,
+      String model,
+      String spec,
+      String grade,
+      String sieve) {
     this.inspectionObjectCode = inspectionObjectCode;
     this.inspectionParameterCode = inspectionParameterCode;
     this.judgmentStandardCode = judgmentStandardCode;
+    this.brand = brand;
+    this.model = model;
+    this.spec = spec;
+    this.grade = grade;
+    this.sieve = sieve;
   }
 
   public String getInspectionObjectCode() {
@@ -49,6 +66,46 @@ public class InspectionTechnicalRequirementsId implements Serializable {
     this.judgmentStandardCode = judgmentStandardCode;
   }
 
+  public String getBrand() {
+    return brand;
+  }
+
+  public void setBrand(String brand) {
+    this.brand = brand;
+  }
+
+  public String getModel() {
+    return model;
+  }
+
+  public void setModel(String model) {
+    this.model = model;
+  }
+
+  public String getSpec() {
+    return spec;
+  }
+
+  public void setSpec(String spec) {
+    this.spec = spec;
+  }
+
+  public String getGrade() {
+    return grade;
+  }
+
+  public void setGrade(String grade) {
+    this.grade = grade;
+  }
+
+  public String getSieve() {
+    return sieve;
+  }
+
+  public void setSieve(String sieve) {
+    this.sieve = sieve;
+  }
+
   @Override
   public boolean equals(Object o) {
     if (this == o) return true;
@@ -56,11 +113,24 @@ public class InspectionTechnicalRequirementsId implements Serializable {
     InspectionTechnicalRequirementsId that = (InspectionTechnicalRequirementsId) o;
     return Objects.equals(inspectionObjectCode, that.inspectionObjectCode)
         && Objects.equals(inspectionParameterCode, that.inspectionParameterCode)
-        && Objects.equals(judgmentStandardCode, that.judgmentStandardCode);
+        && Objects.equals(judgmentStandardCode, that.judgmentStandardCode)
+        && Objects.equals(brand, that.brand)
+        && Objects.equals(model, that.model)
+        && Objects.equals(spec, that.spec)
+        && Objects.equals(grade, that.grade)
+        && Objects.equals(sieve, that.sieve);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(inspectionObjectCode, inspectionParameterCode, judgmentStandardCode);
+    return Objects.hash(
+        inspectionObjectCode,
+        inspectionParameterCode,
+        judgmentStandardCode,
+        brand,
+        model,
+        spec,
+        grade,
+        sieve);
   }
 }

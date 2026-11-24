@@ -16,7 +16,6 @@ public final class CalculationMethodMapper {
         .inspectionObjectCode(e.getInspectionObjectCode())
         .inspectionParameterCode(e.getInspectionParameterCode())
         .testingStandardCode(e.getTestingStandardCode())
-        .reportNameCode(e.getReportNameCode())
         .algorithmType(e.getAlgorithmType())
         .formula(e.getFormula())
         .conditions(e.getConditions())
@@ -39,8 +38,6 @@ public final class CalculationMethodMapper {
     e.setInspectionParameterCode(param);
     String standard = req.getTestingStandardCode();
     e.setTestingStandardCode(standard);
-    String report = req.getReportNameCode();
-    e.setReportNameCode(report);
     CalculationAlgorithmType algo = req.getAlgorithmType();
     e.setAlgorithmType(algo != null ? algo : CalculationAlgorithmType.MANUAL);
     // specimenCount 已随契约摘除：DTO 不再携带，Entity 字段缺省 1（NOT NULL 列由实体默认值承接）
@@ -59,9 +56,6 @@ public final class CalculationMethodMapper {
       CalculationMethodEntity e, UpdateCalculationMethodRequest req, String now) {
     // testingStandardCode 是 PK 三键成员（V018），不可被 patch 改写——请求带值也忽略
     // （镜像 nextjs updateCalcMethodDb 的 PK 列跳过）
-    if (req.getReportNameCode() != null) {
-      e.setReportNameCode(req.getReportNameCode());
-    }
     if (req.getAlgorithmType() != null) {
       e.setAlgorithmType(req.getAlgorithmType());
     }

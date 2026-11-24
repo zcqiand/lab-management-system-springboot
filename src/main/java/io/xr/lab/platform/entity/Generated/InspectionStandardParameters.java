@@ -1,5 +1,7 @@
 package io.xr.lab.platform.entity.Generated;
 
+import java.time.OffsetDateTime;
+
 /**
  * DB-First 镜像：inspection_standard_parameters（ADR-0025/ADR-0033）。 由 scripts/scaffold-entities.mjs 从
  * lab_dev 真库反推生成——<b>纯 POJO 镜像， 无 &#64;Entity，不参与运行时</b>；手写运行时 entity 见上级
@@ -13,8 +15,8 @@ public class InspectionStandardParameters {
 
   private String inspectionStandardCode; // PK, NOT NULL
   private String inspectionParameterCode; // PK, NOT NULL
-  private String createdAt; // NOT NULL
-  private String updatedAt; // NOT NULL
+  private OffsetDateTime createdAt; // NOT NULL, timestamp with time zone
+  private OffsetDateTime updatedAt; // NOT NULL, timestamp with time zone
 
   public String getInspectionStandardCode() {
     return inspectionStandardCode;
@@ -32,19 +34,19 @@ public class InspectionStandardParameters {
     this.inspectionParameterCode = inspectionParameterCode;
   }
 
-  public String getCreatedAt() {
+  public OffsetDateTime getCreatedAt() {
     return createdAt;
   }
 
-  public void setCreatedAt(String createdAt) {
+  public void setCreatedAt(OffsetDateTime createdAt) {
     this.createdAt = createdAt;
   }
 
-  public String getUpdatedAt() {
+  public OffsetDateTime getUpdatedAt() {
     return updatedAt;
   }
 
-  public void setUpdatedAt(String updatedAt) {
+  public void setUpdatedAt(OffsetDateTime updatedAt) {
     this.updatedAt = updatedAt;
   }
 }

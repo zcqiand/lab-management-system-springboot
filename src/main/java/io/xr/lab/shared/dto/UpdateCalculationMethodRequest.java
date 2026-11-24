@@ -20,9 +20,6 @@ public class UpdateCalculationMethodRequest {
   private @Nullable String testingStandardCode;
 
   @JsonInclude(JsonInclude.Include.NON_NULL)
-  private @Nullable String reportNameCode;
-
-  @JsonInclude(JsonInclude.Include.NON_NULL)
   private @Nullable CalculationAlgorithmType algorithmType;
 
   @JsonInclude(JsonInclude.Include.NON_NULL)
@@ -59,27 +56,6 @@ public class UpdateCalculationMethodRequest {
   @JsonProperty("testingStandardCode")
   public void setTestingStandardCode(@Nullable String testingStandardCode) {
     this.testingStandardCode = testingStandardCode;
-  }
-
-  public UpdateCalculationMethodRequest reportNameCode(@Nullable String reportNameCode) {
-    this.reportNameCode = reportNameCode;
-    return this;
-  }
-
-  /**
-   * Get reportNameCode
-   *
-   * @return reportNameCode
-   */
-  @Schema(name = "reportNameCode", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
-  @JsonProperty("reportNameCode")
-  public @Nullable String getReportNameCode() {
-    return reportNameCode;
-  }
-
-  @JsonProperty("reportNameCode")
-  public void setReportNameCode(@Nullable String reportNameCode) {
-    this.reportNameCode = reportNameCode;
   }
 
   public UpdateCalculationMethodRequest algorithmType(
@@ -222,7 +198,6 @@ public class UpdateCalculationMethodRequest {
         (UpdateCalculationMethodRequest) o;
     return Objects.equals(
             this.testingStandardCode, updateCalculationMethodRequest.testingStandardCode)
-        && Objects.equals(this.reportNameCode, updateCalculationMethodRequest.reportNameCode)
         && Objects.equals(this.algorithmType, updateCalculationMethodRequest.algorithmType)
         && Objects.equals(this.formula, updateCalculationMethodRequest.formula)
         && Objects.equals(this.conditions, updateCalculationMethodRequest.conditions)
@@ -234,14 +209,7 @@ public class UpdateCalculationMethodRequest {
   @Override
   public int hashCode() {
     return Objects.hash(
-        testingStandardCode,
-        reportNameCode,
-        algorithmType,
-        formula,
-        conditions,
-        roundingRule,
-        remark,
-        sortOrder);
+        testingStandardCode, algorithmType, formula, conditions, roundingRule, remark, sortOrder);
   }
 
   @Override
@@ -251,7 +219,6 @@ public class UpdateCalculationMethodRequest {
     sb.append("    testingStandardCode: ")
         .append(toIndentedString(testingStandardCode))
         .append("\n");
-    sb.append("    reportNameCode: ").append(toIndentedString(reportNameCode)).append("\n");
     sb.append("    algorithmType: ").append(toIndentedString(algorithmType)).append("\n");
     sb.append("    formula: ").append(toIndentedString(formula)).append("\n");
     sb.append("    conditions: ").append(toIndentedString(conditions)).append("\n");

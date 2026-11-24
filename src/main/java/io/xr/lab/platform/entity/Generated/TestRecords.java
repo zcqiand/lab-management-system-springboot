@@ -1,5 +1,7 @@
 package io.xr.lab.platform.entity.Generated;
 
+import java.time.OffsetDateTime;
+
 /**
  * DB-First 镜像：test_records（ADR-0025/ADR-0033）。 由 scripts/scaffold-entities.mjs 从 lab_dev
  * 真库反推生成——<b>纯 POJO 镜像， 无 &#64;Entity，不参与运行时</b>；手写运行时 entity 见上级 io.xr.lab.platform.entity（带
@@ -14,13 +16,13 @@ public class TestRecords {
   private String sampleId; // NOT NULL
   private String parameterCode; // NOT NULL
   private String standardCode;
-  private String requirementCode;
   private String requirement; // NOT NULL
   private String result; // NOT NULL
   private String verdict;
-  private String createdAt; // NOT NULL
-  private String updatedAt; // NOT NULL
+  private OffsetDateTime createdAt; // NOT NULL, timestamp with time zone
+  private OffsetDateTime updatedAt; // NOT NULL, timestamp with time zone
   private String tenantId; // NOT NULL
+  private String ext; // NOT NULL, jsonb
 
   public String getId() {
     return id;
@@ -54,14 +56,6 @@ public class TestRecords {
     this.standardCode = standardCode;
   }
 
-  public String getRequirementCode() {
-    return requirementCode;
-  }
-
-  public void setRequirementCode(String requirementCode) {
-    this.requirementCode = requirementCode;
-  }
-
   public String getRequirement() {
     return requirement;
   }
@@ -86,19 +80,19 @@ public class TestRecords {
     this.verdict = verdict;
   }
 
-  public String getCreatedAt() {
+  public OffsetDateTime getCreatedAt() {
     return createdAt;
   }
 
-  public void setCreatedAt(String createdAt) {
+  public void setCreatedAt(OffsetDateTime createdAt) {
     this.createdAt = createdAt;
   }
 
-  public String getUpdatedAt() {
+  public OffsetDateTime getUpdatedAt() {
     return updatedAt;
   }
 
-  public void setUpdatedAt(String updatedAt) {
+  public void setUpdatedAt(OffsetDateTime updatedAt) {
     this.updatedAt = updatedAt;
   }
 
@@ -108,5 +102,13 @@ public class TestRecords {
 
   public void setTenantId(String tenantId) {
     this.tenantId = tenantId;
+  }
+
+  public String getExt() {
+    return ext;
+  }
+
+  public void setExt(String ext) {
+    this.ext = ext;
   }
 }

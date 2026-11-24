@@ -24,9 +24,6 @@ public class CreateCalculationMethodRequest {
   private @Nullable String testingStandardCode;
 
   @JsonInclude(JsonInclude.Include.NON_NULL)
-  private @Nullable String reportNameCode;
-
-  @JsonInclude(JsonInclude.Include.NON_NULL)
   private @Nullable CalculationAlgorithmType algorithmType;
 
   @JsonInclude(JsonInclude.Include.NON_NULL)
@@ -118,27 +115,6 @@ public class CreateCalculationMethodRequest {
   @JsonProperty("testingStandardCode")
   public void setTestingStandardCode(@Nullable String testingStandardCode) {
     this.testingStandardCode = testingStandardCode;
-  }
-
-  public CreateCalculationMethodRequest reportNameCode(@Nullable String reportNameCode) {
-    this.reportNameCode = reportNameCode;
-    return this;
-  }
-
-  /**
-   * Get reportNameCode
-   *
-   * @return reportNameCode
-   */
-  @Schema(name = "reportNameCode", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
-  @JsonProperty("reportNameCode")
-  public @Nullable String getReportNameCode() {
-    return reportNameCode;
-  }
-
-  @JsonProperty("reportNameCode")
-  public void setReportNameCode(@Nullable String reportNameCode) {
-    this.reportNameCode = reportNameCode;
   }
 
   public CreateCalculationMethodRequest algorithmType(
@@ -285,7 +261,6 @@ public class CreateCalculationMethodRequest {
             this.inspectionParameterCode, createCalculationMethodRequest.inspectionParameterCode)
         && Objects.equals(
             this.testingStandardCode, createCalculationMethodRequest.testingStandardCode)
-        && Objects.equals(this.reportNameCode, createCalculationMethodRequest.reportNameCode)
         && Objects.equals(this.algorithmType, createCalculationMethodRequest.algorithmType)
         && Objects.equals(this.formula, createCalculationMethodRequest.formula)
         && Objects.equals(this.conditions, createCalculationMethodRequest.conditions)
@@ -300,7 +275,6 @@ public class CreateCalculationMethodRequest {
         inspectionObjectCode,
         inspectionParameterCode,
         testingStandardCode,
-        reportNameCode,
         algorithmType,
         formula,
         conditions,
@@ -322,7 +296,6 @@ public class CreateCalculationMethodRequest {
     sb.append("    testingStandardCode: ")
         .append(toIndentedString(testingStandardCode))
         .append("\n");
-    sb.append("    reportNameCode: ").append(toIndentedString(reportNameCode)).append("\n");
     sb.append("    algorithmType: ").append(toIndentedString(algorithmType)).append("\n");
     sb.append("    formula: ").append(toIndentedString(formula)).append("\n");
     sb.append("    conditions: ").append(toIndentedString(conditions)).append("\n");

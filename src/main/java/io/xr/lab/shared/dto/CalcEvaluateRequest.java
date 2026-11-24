@@ -19,49 +19,75 @@ import org.springframework.lang.Nullable;
     comments = "Generator version: 7.24.0")
 public class CalcEvaluateRequest {
 
-  private String formula;
+  private String parameterCode;
+
+  private String testingStandardCode;
 
   private List<Map<String, Double>> contexts = new ArrayList<>();
 
   @JsonInclude(JsonInclude.Include.NON_NULL)
-  private @Nullable CalcTechReqRef techReq;
-
-  @JsonInclude(JsonInclude.Include.NON_NULL)
-  private @Nullable Boolean resultNonNegative;
+  private @Nullable CalcSampleContext sample;
 
   public CalcEvaluateRequest() {
     super();
   }
 
   /** Constructor with only required parameters */
-  public CalcEvaluateRequest(String formula, List<Map<String, Double>> contexts) {
-    this.formula = formula;
+  public CalcEvaluateRequest(
+      String parameterCode, String testingStandardCode, List<Map<String, Double>> contexts) {
+    this.parameterCode = parameterCode;
+    this.testingStandardCode = testingStandardCode;
     this.contexts = contexts;
   }
 
-  public CalcEvaluateRequest formula(String formula) {
-    this.formula = formula;
+  public CalcEvaluateRequest parameterCode(String parameterCode) {
+    this.parameterCode = parameterCode;
     return this;
   }
 
   /**
-   * calc 表 formula 列原文
+   * 检测参数码（calc_methods.inspection_parameter_code，服务端选行键之一）
    *
-   * @return formula
+   * @return parameterCode
    */
   @NotNull
   @Schema(
-      name = "formula",
-      description = "calc 表 formula 列原文",
+      name = "parameterCode",
+      description = "检测参数码（calc_methods.inspection_parameter_code，服务端选行键之一）",
       requiredMode = Schema.RequiredMode.REQUIRED)
-  @JsonProperty("formula")
-  public String getFormula() {
-    return formula;
+  @JsonProperty("parameterCode")
+  public String getParameterCode() {
+    return parameterCode;
   }
 
-  @JsonProperty("formula")
-  public void setFormula(String formula) {
-    this.formula = formula;
+  @JsonProperty("parameterCode")
+  public void setParameterCode(String parameterCode) {
+    this.parameterCode = parameterCode;
+  }
+
+  public CalcEvaluateRequest testingStandardCode(String testingStandardCode) {
+    this.testingStandardCode = testingStandardCode;
+    return this;
+  }
+
+  /**
+   * 检测依据标准码（calc_methods.testing_standard_code，服务端选行键之二）
+   *
+   * @return testingStandardCode
+   */
+  @NotNull
+  @Schema(
+      name = "testingStandardCode",
+      description = "检测依据标准码（calc_methods.testing_standard_code，服务端选行键之二）",
+      requiredMode = Schema.RequiredMode.REQUIRED)
+  @JsonProperty("testingStandardCode")
+  public String getTestingStandardCode() {
+    return testingStandardCode;
+  }
+
+  @JsonProperty("testingStandardCode")
+  public void setTestingStandardCode(String testingStandardCode) {
+    this.testingStandardCode = testingStandardCode;
   }
 
   public CalcEvaluateRequest contexts(List<Map<String, Double>> contexts) {
@@ -78,7 +104,7 @@ public class CalcEvaluateRequest {
   }
 
   /**
-   * 每组试件一个上下文（装配器产物）
+   * 每组试件一个上下文（实测值键值集）
    *
    * @return contexts
    */
@@ -86,7 +112,7 @@ public class CalcEvaluateRequest {
   @Valid
   @Schema(
       name = "contexts",
-      description = "每组试件一个上下文（装配器产物）",
+      description = "每组试件一个上下文（实测值键值集）",
       requiredMode = Schema.RequiredMode.REQUIRED)
   @JsonProperty("contexts")
   public List<Map<String, Double>> getContexts() {
@@ -98,55 +124,29 @@ public class CalcEvaluateRequest {
     this.contexts = contexts;
   }
 
-  public CalcEvaluateRequest techReq(@Nullable CalcTechReqRef techReq) {
-    this.techReq = techReq;
+  public CalcEvaluateRequest sample(@Nullable CalcSampleContext sample) {
+    this.sample = sample;
     return this;
   }
 
   /**
-   * 判定参照；缺省 = 不产 verdict（返回 \"\"）
+   * 样品属性上下文（裁定 3：techReq 行属性过滤）；缺省=零过滤
    *
-   * @return techReq
+   * @return sample
    */
   @Valid
   @Schema(
-      name = "techReq",
-      description = "判定参照；缺省 = 不产 verdict（返回 \"\"）",
+      name = "sample",
+      description = "样品属性上下文（裁定 3：techReq 行属性过滤）；缺省=零过滤",
       requiredMode = Schema.RequiredMode.NOT_REQUIRED)
-  @JsonProperty("techReq")
-  public @Nullable CalcTechReqRef getTechReq() {
-    return techReq;
+  @JsonProperty("sample")
+  public @Nullable CalcSampleContext getSample() {
+    return sample;
   }
 
-  @JsonProperty("techReq")
-  public void setTechReq(@Nullable CalcTechReqRef techReq) {
-    this.techReq = techReq;
-  }
-
-  public CalcEvaluateRequest resultNonNegative(@Nullable Boolean resultNonNegative) {
-    this.resultNonNegative = resultNonNegative;
-    return this;
-  }
-
-  /**
-   * 计算方法行 conditions 携带的物理非负旗标（2026-11-24 spec 裁定 3：true 时 mean<0 ⇒ errors 追加 NEGATIVE_RESULT 且
-   * verdict=\"\"——物理有效性守卫； 缺省/false 不守卫，禁兜底只认 === true）
-   *
-   * @return resultNonNegative
-   */
-  @Schema(
-      name = "resultNonNegative",
-      description =
-          "计算方法行 conditions 携带的物理非负旗标（2026-11-24 spec 裁定 3：true 时 mean<0 ⇒ errors 追加 NEGATIVE_RESULT 且 verdict=\"\"——物理有效性守卫； 缺省/false 不守卫，禁兜底只认 === true）",
-      requiredMode = Schema.RequiredMode.NOT_REQUIRED)
-  @JsonProperty("resultNonNegative")
-  public @Nullable Boolean getResultNonNegative() {
-    return resultNonNegative;
-  }
-
-  @JsonProperty("resultNonNegative")
-  public void setResultNonNegative(@Nullable Boolean resultNonNegative) {
-    this.resultNonNegative = resultNonNegative;
+  @JsonProperty("sample")
+  public void setSample(@Nullable CalcSampleContext sample) {
+    this.sample = sample;
   }
 
   @Override
@@ -158,25 +158,27 @@ public class CalcEvaluateRequest {
       return false;
     }
     CalcEvaluateRequest calcEvaluateRequest = (CalcEvaluateRequest) o;
-    return Objects.equals(this.formula, calcEvaluateRequest.formula)
+    return Objects.equals(this.parameterCode, calcEvaluateRequest.parameterCode)
+        && Objects.equals(this.testingStandardCode, calcEvaluateRequest.testingStandardCode)
         && Objects.equals(this.contexts, calcEvaluateRequest.contexts)
-        && Objects.equals(this.techReq, calcEvaluateRequest.techReq)
-        && Objects.equals(this.resultNonNegative, calcEvaluateRequest.resultNonNegative);
+        && Objects.equals(this.sample, calcEvaluateRequest.sample);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(formula, contexts, techReq, resultNonNegative);
+    return Objects.hash(parameterCode, testingStandardCode, contexts, sample);
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class CalcEvaluateRequest {\n");
-    sb.append("    formula: ").append(toIndentedString(formula)).append("\n");
+    sb.append("    parameterCode: ").append(toIndentedString(parameterCode)).append("\n");
+    sb.append("    testingStandardCode: ")
+        .append(toIndentedString(testingStandardCode))
+        .append("\n");
     sb.append("    contexts: ").append(toIndentedString(contexts)).append("\n");
-    sb.append("    techReq: ").append(toIndentedString(techReq)).append("\n");
-    sb.append("    resultNonNegative: ").append(toIndentedString(resultNonNegative)).append("\n");
+    sb.append("    sample: ").append(toIndentedString(sample)).append("\n");
     sb.append("}");
     return sb.toString();
   }
