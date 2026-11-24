@@ -23,7 +23,9 @@ public class CalcError {
 
     CONTEXT_KEY_MISSING("CONTEXT_KEY_MISSING"),
 
-    DIVIDE_BY_ZERO("DIVIDE_BY_ZERO");
+    DIVIDE_BY_ZERO("DIVIDE_BY_ZERO"),
+
+    NEGATIVE_RESULT("NEGATIVE_RESULT");
 
     private final String value;
 

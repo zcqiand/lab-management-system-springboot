@@ -26,6 +26,9 @@ public class CalcEvaluateRequest {
   @JsonInclude(JsonInclude.Include.NON_NULL)
   private @Nullable CalcTechReqRef techReq;
 
+  @JsonInclude(JsonInclude.Include.NON_NULL)
+  private @Nullable Boolean resultNonNegative;
+
   public CalcEvaluateRequest() {
     super();
   }
@@ -120,6 +123,32 @@ public class CalcEvaluateRequest {
     this.techReq = techReq;
   }
 
+  public CalcEvaluateRequest resultNonNegative(@Nullable Boolean resultNonNegative) {
+    this.resultNonNegative = resultNonNegative;
+    return this;
+  }
+
+  /**
+   * 计算方法行 conditions 携带的物理非负旗标（2026-11-24 spec 裁定 3：true 时 mean<0 ⇒ errors 追加 NEGATIVE_RESULT 且
+   * verdict=\"\"——物理有效性守卫； 缺省/false 不守卫，禁兜底只认 === true）
+   *
+   * @return resultNonNegative
+   */
+  @Schema(
+      name = "resultNonNegative",
+      description =
+          "计算方法行 conditions 携带的物理非负旗标（2026-11-24 spec 裁定 3：true 时 mean<0 ⇒ errors 追加 NEGATIVE_RESULT 且 verdict=\"\"——物理有效性守卫； 缺省/false 不守卫，禁兜底只认 === true）",
+      requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @JsonProperty("resultNonNegative")
+  public @Nullable Boolean getResultNonNegative() {
+    return resultNonNegative;
+  }
+
+  @JsonProperty("resultNonNegative")
+  public void setResultNonNegative(@Nullable Boolean resultNonNegative) {
+    this.resultNonNegative = resultNonNegative;
+  }
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -131,12 +160,13 @@ public class CalcEvaluateRequest {
     CalcEvaluateRequest calcEvaluateRequest = (CalcEvaluateRequest) o;
     return Objects.equals(this.formula, calcEvaluateRequest.formula)
         && Objects.equals(this.contexts, calcEvaluateRequest.contexts)
-        && Objects.equals(this.techReq, calcEvaluateRequest.techReq);
+        && Objects.equals(this.techReq, calcEvaluateRequest.techReq)
+        && Objects.equals(this.resultNonNegative, calcEvaluateRequest.resultNonNegative);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(formula, contexts, techReq);
+    return Objects.hash(formula, contexts, techReq, resultNonNegative);
   }
 
   @Override
@@ -146,6 +176,7 @@ public class CalcEvaluateRequest {
     sb.append("    formula: ").append(toIndentedString(formula)).append("\n");
     sb.append("    contexts: ").append(toIndentedString(contexts)).append("\n");
     sb.append("    techReq: ").append(toIndentedString(techReq)).append("\n");
+    sb.append("    resultNonNegative: ").append(toIndentedString(resultNonNegative)).append("\n");
     sb.append("}");
     return sb.toString();
   }
