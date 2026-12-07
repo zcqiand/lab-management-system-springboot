@@ -5,6 +5,26 @@
 
 ## [Unreleased]
 
+- fix(shared-drift): **检测参数 0013 摘列追补（2026-12-07，gate L0-L5 全绿 exit 0）**——
+  RepositoryPgTest ddl-auto=validate 对 lab_test 真库红：
+  `missing column [aliases] in table [inspection_parameters]`。三件套：
+  ① gen-shared 重生成（marker → shared a13c54d；InspectionParameter/
+  Create/UpdateInspectionParameterRequest 摘 rawName/canonicalName/methodText/
+  aliases；CalcEvaluateRequest 同批带上 2026-11-25 人裁形状 judgmentStandardCode
+  必填+testingStandardCode 可空——本仓无 calc evaluate controller，纯 DTO 面）；②
+  InspectionParameterEntity 摘四列字段（真源=lab_test 现库扫描全实体列差分，
+  唯一本仓漂移点）；③ InspectionDictionaryMapper 摘四字段映射 +
+  aliases jsonb 序列化辅助退役；测试面 parameter() fixture 与 create/update
+  两用例同批重写。兄弟仓同步清单：无（本仓单边欠账追补）。
+
+- chore(cors): **.env.production LAB_CORS_ALLOWED_ORIGINS 补 lab-angular prod origin
+  （2026-12-07，angular X15 槽位进 deploy 链前置件收尾，nextjs 30cdb3d 同款）**——
+  家族 L0.5 synced key 值漂移收口：nextjs .env.production 已带
+  `https://lab-angular.xiangru.uk`，本仓跟进同值；deploy 脚本 bootstrap printf
+  初值/append_if_missing 缺省值已含本域，origin 级 reconcile 随下次本仓 tag
+  deploy 对存量 env-file 生效。兄弟仓同步清单：lab-aspnetcore / lab-kotlin /
+  lab-rails 同批同值（本条），lab-nextjs 30cdb3d 在册。
+
 - feat(entity): **calculation_methods report_name_code 列退役同步（2026-11-24 人批，
   spec `xr-code-suite/docs/superpowers/specs/2026-11-24-calc-evaluate-lookup-design.md`
   裁定 5/10）**——gen-shared 刷新（marker → shared d3e9489；CalcEvaluateRequest

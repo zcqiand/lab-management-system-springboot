@@ -7,8 +7,6 @@ import jakarta.annotation.Generated;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.*;
 import java.util.*;
-import java.util.ArrayList;
-import java.util.List;
 import java.util.Objects;
 import org.springframework.lang.Nullable;
 
@@ -21,16 +19,6 @@ public class CreateInspectionParameterRequest {
   private String code;
 
   private String name;
-
-  private String rawName;
-
-  private String canonicalName;
-
-  @JsonInclude(JsonInclude.Include.NON_NULL)
-  private @Nullable String methodText;
-
-  @JsonInclude(JsonInclude.Include.NON_NULL)
-  private List<String> aliases = new ArrayList<>();
 
   @JsonInclude(JsonInclude.Include.NON_NULL)
   private @Nullable String unit;
@@ -46,12 +34,9 @@ public class CreateInspectionParameterRequest {
   }
 
   /** Constructor with only required parameters */
-  public CreateInspectionParameterRequest(
-      String code, String name, String rawName, String canonicalName) {
+  public CreateInspectionParameterRequest(String code, String name) {
     this.code = code;
     this.name = name;
-    this.rawName = rawName;
-    this.canonicalName = canonicalName;
   }
 
   public CreateInspectionParameterRequest code(String code) {
@@ -96,100 +81,6 @@ public class CreateInspectionParameterRequest {
   @JsonProperty("name")
   public void setName(String name) {
     this.name = name;
-  }
-
-  public CreateInspectionParameterRequest rawName(String rawName) {
-    this.rawName = rawName;
-    return this;
-  }
-
-  /**
-   * Get rawName
-   *
-   * @return rawName
-   */
-  @NotNull
-  @Schema(name = "rawName", requiredMode = Schema.RequiredMode.REQUIRED)
-  @JsonProperty("rawName")
-  public String getRawName() {
-    return rawName;
-  }
-
-  @JsonProperty("rawName")
-  public void setRawName(String rawName) {
-    this.rawName = rawName;
-  }
-
-  public CreateInspectionParameterRequest canonicalName(String canonicalName) {
-    this.canonicalName = canonicalName;
-    return this;
-  }
-
-  /**
-   * Get canonicalName
-   *
-   * @return canonicalName
-   */
-  @NotNull
-  @Schema(name = "canonicalName", requiredMode = Schema.RequiredMode.REQUIRED)
-  @JsonProperty("canonicalName")
-  public String getCanonicalName() {
-    return canonicalName;
-  }
-
-  @JsonProperty("canonicalName")
-  public void setCanonicalName(String canonicalName) {
-    this.canonicalName = canonicalName;
-  }
-
-  public CreateInspectionParameterRequest methodText(@Nullable String methodText) {
-    this.methodText = methodText;
-    return this;
-  }
-
-  /**
-   * Get methodText
-   *
-   * @return methodText
-   */
-  @Schema(name = "methodText", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
-  @JsonProperty("methodText")
-  public @Nullable String getMethodText() {
-    return methodText;
-  }
-
-  @JsonProperty("methodText")
-  public void setMethodText(@Nullable String methodText) {
-    this.methodText = methodText;
-  }
-
-  public CreateInspectionParameterRequest aliases(List<String> aliases) {
-    this.aliases = aliases;
-    return this;
-  }
-
-  public CreateInspectionParameterRequest addAliasesItem(String aliasesItem) {
-    if (this.aliases == null) {
-      this.aliases = new ArrayList<>();
-    }
-    this.aliases.add(aliasesItem);
-    return this;
-  }
-
-  /**
-   * Get aliases
-   *
-   * @return aliases
-   */
-  @Schema(name = "aliases", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
-  @JsonProperty("aliases")
-  public List<String> getAliases() {
-    return aliases;
-  }
-
-  @JsonProperty("aliases")
-  public void setAliases(List<String> aliases) {
-    this.aliases = aliases;
   }
 
   public CreateInspectionParameterRequest unit(@Nullable String unit) {
@@ -269,10 +160,6 @@ public class CreateInspectionParameterRequest {
         (CreateInspectionParameterRequest) o;
     return Objects.equals(this.code, createInspectionParameterRequest.code)
         && Objects.equals(this.name, createInspectionParameterRequest.name)
-        && Objects.equals(this.rawName, createInspectionParameterRequest.rawName)
-        && Objects.equals(this.canonicalName, createInspectionParameterRequest.canonicalName)
-        && Objects.equals(this.methodText, createInspectionParameterRequest.methodText)
-        && Objects.equals(this.aliases, createInspectionParameterRequest.aliases)
         && Objects.equals(this.unit, createInspectionParameterRequest.unit)
         && Objects.equals(this.sourceType, createInspectionParameterRequest.sourceType)
         && Objects.equals(this.sortOrder, createInspectionParameterRequest.sortOrder);
@@ -280,8 +167,7 @@ public class CreateInspectionParameterRequest {
 
   @Override
   public int hashCode() {
-    return Objects.hash(
-        code, name, rawName, canonicalName, methodText, aliases, unit, sourceType, sortOrder);
+    return Objects.hash(code, name, unit, sourceType, sortOrder);
   }
 
   @Override
@@ -290,10 +176,6 @@ public class CreateInspectionParameterRequest {
     sb.append("class CreateInspectionParameterRequest {\n");
     sb.append("    code: ").append(toIndentedString(code)).append("\n");
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
-    sb.append("    rawName: ").append(toIndentedString(rawName)).append("\n");
-    sb.append("    canonicalName: ").append(toIndentedString(canonicalName)).append("\n");
-    sb.append("    methodText: ").append(toIndentedString(methodText)).append("\n");
-    sb.append("    aliases: ").append(toIndentedString(aliases)).append("\n");
     sb.append("    unit: ").append(toIndentedString(unit)).append("\n");
     sb.append("    sourceType: ").append(toIndentedString(sourceType)).append("\n");
     sb.append("    sortOrder: ").append(toIndentedString(sortOrder)).append("\n");

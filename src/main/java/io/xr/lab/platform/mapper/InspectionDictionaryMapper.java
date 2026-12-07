@@ -1,7 +1,5 @@
 package io.xr.lab.platform.mapper;
 
-import com.fasterxml.jackson.core.type.TypeReference;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import io.xr.lab.platform.entity.InspectionObjectEntity;
 import io.xr.lab.platform.entity.InspectionParameterEntity;
 import io.xr.lab.platform.entity.InspectionSpecialtyEntity;
@@ -20,19 +18,9 @@ import io.xr.lab.shared.dto.UpdateInspectionObjectRequest;
 import io.xr.lab.shared.dto.UpdateInspectionParameterRequest;
 import io.xr.lab.shared.dto.UpdateInspectionSpecialtyRequest;
 import io.xr.lab.shared.dto.UpdateInspectionStandardRequest;
-import java.util.ArrayList;
-import java.util.List;
 
-/**
- * M06 字典 3 实体（specialty/parameter/standard）DTO ↔ Entity。结构差异较大不复用，统一在一个文件按实体切分。
- *
- * <p>parameter.aliases 是 {@code List<String>} 走 jsonb：Entity 端用 {@code String} 装 Jackson 序列化值， 写库走
- * {@code @JdbcTypeCode(SqlTypes.JSON)}；DTO 端直接 List<String>，mapper 用共享 ObjectMapper 转换。
- */
+/** M06 字典 3 实体（specialty/parameter/standard）DTO ↔ Entity。结构差异较大不复用，统一在一个文件按实体切分。 */
 public final class InspectionDictionaryMapper {
-
-  private static final ObjectMapper MAPPER = new ObjectMapper();
-  private static final TypeReference<List<String>> STRING_LIST = new TypeReference<>() {};
 
   private InspectionDictionaryMapper() {}
 
@@ -168,10 +156,6 @@ public final class InspectionDictionaryMapper {
     return new InspectionParameter()
         .code(e.getCode())
         .name(e.getName())
-        .rawName(e.getRawName())
-        .canonicalName(e.getCanonicalName())
-        .methodText(e.getMethodText())
-        .aliases(deserializeAliases(e.getAliases()))
         .unit(e.getUnit())
         .sourceType(e.getSourceType())
         .sortOrder(e.getSortOrder())
@@ -187,12 +171,6 @@ public final class InspectionDictionaryMapper {
     InspectionParameterEntity e = new InspectionParameterEntity();
     e.setCode(req.getCode());
     e.setName(req.getName());
-    // rawName/canonicalName 默认 = name（前端不传时回退）
-    e.setRawName(req.getRawName() != null ? req.getRawName() : req.getName());
-    e.setCanonicalName(req.getCanonicalName() != null ? req.getCanonicalName() : req.getName());
-    e.setMethodText(req.getMethodText());
-    List<String> aliases = req.getAliases();
-    e.setAliases(serializeAliases(aliases == null ? List.of() : aliases));
     e.setUnit(req.getUnit());
     InspectionParameterSourceType src = req.getSourceType();
     e.setSourceType(src != null ? src : InspectionParameterSourceType.OFFICIAL);
@@ -207,18 +185,6 @@ public final class InspectionDictionaryMapper {
       InspectionParameterEntity e, UpdateInspectionParameterRequest req, String now) {
     if (req.getName() != null) {
       e.setName(req.getName());
-    }
-    if (req.getRawName() != null) {
-      e.setRawName(req.getRawName());
-    }
-    if (req.getCanonicalName() != null) {
-      e.setCanonicalName(req.getCanonicalName());
-    }
-    if (req.getMethodText() != null) {
-      e.setMethodText(req.getMethodText());
-    }
-    if (req.getAliases() != null) {
-      e.setAliases(serializeAliases(req.getAliases()));
     }
     if (req.getUnit() != null) {
       e.setUnit(req.getUnit());
@@ -288,26 +254,5 @@ public final class InspectionDictionaryMapper {
       e.setSortOrder(req.getSortOrder());
     }
     e.setUpdatedAt(now);
-  }
-
-  // === aliases jsonb 序列化辅助 ===
-
-  private static String serializeAliases(List<String> aliases) {
-    try {
-      return MAPPER.writeValueAsString(aliases);
-    } catch (Exception ex) {
-      throw new IllegalStateException("Failed to serialize parameter.aliases", ex);
-    }
-  }
-
-  private static List<String> deserializeAliases(String json) {
-    if (json == null || json.isBlank()) {
-      return new ArrayList<>();
-    }
-    try {
-      return MAPPER.readValue(json, STRING_LIST);
-    } catch (Exception ex) {
-      throw new IllegalStateException("Failed to deserialize parameter.aliases: " + json, ex);
-    }
   }
 }

@@ -9,12 +9,10 @@ import jakarta.persistence.Convert;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
-import org.hibernate.annotations.JdbcTypeCode;
-import org.hibernate.type.SqlTypes;
 
 /**
  * V008__init_inspection_dictionary.sql — 检测参数（M06.F03）。PK = code。平台级字典（无 tenant_id，per V012
- * 备注）。aliases 走 jsonb（List<String>）。
+ * 备注）。raw_name/canonical_name/method_text/aliases 已随 shared migration 0013 摘列（DTO 不再携带）。
  */
 @Entity
 @Table(name = "inspection_parameters")
@@ -26,19 +24,6 @@ public class InspectionParameterEntity {
 
   @Column(name = "name", nullable = false)
   private String name;
-
-  @Column(name = "raw_name", nullable = false)
-  private String rawName;
-
-  @Column(name = "canonical_name", nullable = false)
-  private String canonicalName;
-
-  @Column(name = "method_text")
-  private String methodText;
-
-  @JdbcTypeCode(SqlTypes.JSON)
-  @Column(name = "aliases", columnDefinition = "jsonb", nullable = false)
-  private String aliases = "[]";
 
   @Column(name = "unit")
   private String unit;
@@ -72,38 +57,6 @@ public class InspectionParameterEntity {
 
   public void setName(String v) {
     this.name = v;
-  }
-
-  public String getRawName() {
-    return rawName;
-  }
-
-  public void setRawName(String v) {
-    this.rawName = v;
-  }
-
-  public String getCanonicalName() {
-    return canonicalName;
-  }
-
-  public void setCanonicalName(String v) {
-    this.canonicalName = v;
-  }
-
-  public String getMethodText() {
-    return methodText;
-  }
-
-  public void setMethodText(String v) {
-    this.methodText = v;
-  }
-
-  public String getAliases() {
-    return aliases;
-  }
-
-  public void setAliases(String v) {
-    this.aliases = v;
   }
 
   public String getUnit() {

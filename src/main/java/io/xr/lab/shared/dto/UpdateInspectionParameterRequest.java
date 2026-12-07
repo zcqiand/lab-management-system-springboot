@@ -7,8 +7,6 @@ import jakarta.annotation.Generated;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.*;
 import java.util.*;
-import java.util.ArrayList;
-import java.util.List;
 import java.util.Objects;
 import org.springframework.lang.Nullable;
 
@@ -20,18 +18,6 @@ public class UpdateInspectionParameterRequest {
 
   @JsonInclude(JsonInclude.Include.NON_NULL)
   private @Nullable String name;
-
-  @JsonInclude(JsonInclude.Include.NON_NULL)
-  private @Nullable String rawName;
-
-  @JsonInclude(JsonInclude.Include.NON_NULL)
-  private @Nullable String canonicalName;
-
-  @JsonInclude(JsonInclude.Include.NON_NULL)
-  private @Nullable String methodText;
-
-  @JsonInclude(JsonInclude.Include.NON_NULL)
-  private List<String> aliases = new ArrayList<>();
 
   @JsonInclude(JsonInclude.Include.NON_NULL)
   private @Nullable String unit;
@@ -61,98 +47,6 @@ public class UpdateInspectionParameterRequest {
   @JsonProperty("name")
   public void setName(@Nullable String name) {
     this.name = name;
-  }
-
-  public UpdateInspectionParameterRequest rawName(@Nullable String rawName) {
-    this.rawName = rawName;
-    return this;
-  }
-
-  /**
-   * Get rawName
-   *
-   * @return rawName
-   */
-  @Schema(name = "rawName", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
-  @JsonProperty("rawName")
-  public @Nullable String getRawName() {
-    return rawName;
-  }
-
-  @JsonProperty("rawName")
-  public void setRawName(@Nullable String rawName) {
-    this.rawName = rawName;
-  }
-
-  public UpdateInspectionParameterRequest canonicalName(@Nullable String canonicalName) {
-    this.canonicalName = canonicalName;
-    return this;
-  }
-
-  /**
-   * Get canonicalName
-   *
-   * @return canonicalName
-   */
-  @Schema(name = "canonicalName", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
-  @JsonProperty("canonicalName")
-  public @Nullable String getCanonicalName() {
-    return canonicalName;
-  }
-
-  @JsonProperty("canonicalName")
-  public void setCanonicalName(@Nullable String canonicalName) {
-    this.canonicalName = canonicalName;
-  }
-
-  public UpdateInspectionParameterRequest methodText(@Nullable String methodText) {
-    this.methodText = methodText;
-    return this;
-  }
-
-  /**
-   * Get methodText
-   *
-   * @return methodText
-   */
-  @Schema(name = "methodText", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
-  @JsonProperty("methodText")
-  public @Nullable String getMethodText() {
-    return methodText;
-  }
-
-  @JsonProperty("methodText")
-  public void setMethodText(@Nullable String methodText) {
-    this.methodText = methodText;
-  }
-
-  public UpdateInspectionParameterRequest aliases(List<String> aliases) {
-    this.aliases = aliases;
-    return this;
-  }
-
-  public UpdateInspectionParameterRequest addAliasesItem(String aliasesItem) {
-    if (this.aliases == null) {
-      this.aliases = new ArrayList<>();
-    }
-    this.aliases.add(aliasesItem);
-    return this;
-  }
-
-  /**
-   * Get aliases
-   *
-   * @return aliases
-   */
-  @Schema(name = "aliases", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
-  @JsonProperty("aliases")
-  public List<String> getAliases() {
-    return aliases;
-  }
-
-  @JsonProperty("aliases")
-  public void setAliases(List<String> aliases) {
-    this.aliases = aliases;
   }
 
   public UpdateInspectionParameterRequest unit(@Nullable String unit) {
@@ -231,10 +125,6 @@ public class UpdateInspectionParameterRequest {
     UpdateInspectionParameterRequest updateInspectionParameterRequest =
         (UpdateInspectionParameterRequest) o;
     return Objects.equals(this.name, updateInspectionParameterRequest.name)
-        && Objects.equals(this.rawName, updateInspectionParameterRequest.rawName)
-        && Objects.equals(this.canonicalName, updateInspectionParameterRequest.canonicalName)
-        && Objects.equals(this.methodText, updateInspectionParameterRequest.methodText)
-        && Objects.equals(this.aliases, updateInspectionParameterRequest.aliases)
         && Objects.equals(this.unit, updateInspectionParameterRequest.unit)
         && Objects.equals(this.sourceType, updateInspectionParameterRequest.sourceType)
         && Objects.equals(this.sortOrder, updateInspectionParameterRequest.sortOrder);
@@ -242,8 +132,7 @@ public class UpdateInspectionParameterRequest {
 
   @Override
   public int hashCode() {
-    return Objects.hash(
-        name, rawName, canonicalName, methodText, aliases, unit, sourceType, sortOrder);
+    return Objects.hash(name, unit, sourceType, sortOrder);
   }
 
   @Override
@@ -251,10 +140,6 @@ public class UpdateInspectionParameterRequest {
     StringBuilder sb = new StringBuilder();
     sb.append("class UpdateInspectionParameterRequest {\n");
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
-    sb.append("    rawName: ").append(toIndentedString(rawName)).append("\n");
-    sb.append("    canonicalName: ").append(toIndentedString(canonicalName)).append("\n");
-    sb.append("    methodText: ").append(toIndentedString(methodText)).append("\n");
-    sb.append("    aliases: ").append(toIndentedString(aliases)).append("\n");
     sb.append("    unit: ").append(toIndentedString(unit)).append("\n");
     sb.append("    sourceType: ").append(toIndentedString(sourceType)).append("\n");
     sb.append("    sortOrder: ").append(toIndentedString(sortOrder)).append("\n");

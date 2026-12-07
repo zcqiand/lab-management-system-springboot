@@ -21,7 +21,10 @@ public class CalcEvaluateRequest {
 
   private String parameterCode;
 
-  private String testingStandardCode;
+  private String judgmentStandardCode;
+
+  @JsonInclude(JsonInclude.Include.NON_NULL)
+  private @Nullable String testingStandardCode;
 
   private List<Map<String, Double>> contexts = new ArrayList<>();
 
@@ -34,9 +37,9 @@ public class CalcEvaluateRequest {
 
   /** Constructor with only required parameters */
   public CalcEvaluateRequest(
-      String parameterCode, String testingStandardCode, List<Map<String, Double>> contexts) {
+      String parameterCode, String judgmentStandardCode, List<Map<String, Double>> contexts) {
     this.parameterCode = parameterCode;
-    this.testingStandardCode = testingStandardCode;
+    this.judgmentStandardCode = judgmentStandardCode;
     this.contexts = contexts;
   }
 
@@ -65,28 +68,53 @@ public class CalcEvaluateRequest {
     this.parameterCode = parameterCode;
   }
 
-  public CalcEvaluateRequest testingStandardCode(String testingStandardCode) {
+  public CalcEvaluateRequest judgmentStandardCode(String judgmentStandardCode) {
+    this.judgmentStandardCode = judgmentStandardCode;
+    return this;
+  }
+
+  /**
+   * 判定依据标准码（tech_req.judgment_standard_code 选行键；2026-11-25 人裁：判定依据必填，缺省 400）
+   *
+   * @return judgmentStandardCode
+   */
+  @NotNull
+  @Schema(
+      name = "judgmentStandardCode",
+      description = "判定依据标准码（tech_req.judgment_standard_code 选行键；2026-11-25 人裁：判定依据必填，缺省 400）",
+      requiredMode = Schema.RequiredMode.REQUIRED)
+  @JsonProperty("judgmentStandardCode")
+  public String getJudgmentStandardCode() {
+    return judgmentStandardCode;
+  }
+
+  @JsonProperty("judgmentStandardCode")
+  public void setJudgmentStandardCode(String judgmentStandardCode) {
+    this.judgmentStandardCode = judgmentStandardCode;
+  }
+
+  public CalcEvaluateRequest testingStandardCode(@Nullable String testingStandardCode) {
     this.testingStandardCode = testingStandardCode;
     return this;
   }
 
   /**
-   * 检测依据标准码（calc_methods.testing_standard_code，服务端选行键之二）
+   * 检测依据标准码（calc_methods.testing_standard_code 选行键；2026-11-25 人裁：可空——空时服务端按参数选行，obj 升序首个）
    *
    * @return testingStandardCode
    */
-  @NotNull
   @Schema(
       name = "testingStandardCode",
-      description = "检测依据标准码（calc_methods.testing_standard_code，服务端选行键之二）",
-      requiredMode = Schema.RequiredMode.REQUIRED)
+      description =
+          "检测依据标准码（calc_methods.testing_standard_code 选行键；2026-11-25 人裁：可空——空时服务端按参数选行，obj 升序首个）",
+      requiredMode = Schema.RequiredMode.NOT_REQUIRED)
   @JsonProperty("testingStandardCode")
-  public String getTestingStandardCode() {
+  public @Nullable String getTestingStandardCode() {
     return testingStandardCode;
   }
 
   @JsonProperty("testingStandardCode")
-  public void setTestingStandardCode(String testingStandardCode) {
+  public void setTestingStandardCode(@Nullable String testingStandardCode) {
     this.testingStandardCode = testingStandardCode;
   }
 
@@ -159,6 +187,7 @@ public class CalcEvaluateRequest {
     }
     CalcEvaluateRequest calcEvaluateRequest = (CalcEvaluateRequest) o;
     return Objects.equals(this.parameterCode, calcEvaluateRequest.parameterCode)
+        && Objects.equals(this.judgmentStandardCode, calcEvaluateRequest.judgmentStandardCode)
         && Objects.equals(this.testingStandardCode, calcEvaluateRequest.testingStandardCode)
         && Objects.equals(this.contexts, calcEvaluateRequest.contexts)
         && Objects.equals(this.sample, calcEvaluateRequest.sample);
@@ -166,7 +195,7 @@ public class CalcEvaluateRequest {
 
   @Override
   public int hashCode() {
-    return Objects.hash(parameterCode, testingStandardCode, contexts, sample);
+    return Objects.hash(parameterCode, judgmentStandardCode, testingStandardCode, contexts, sample);
   }
 
   @Override
@@ -174,6 +203,9 @@ public class CalcEvaluateRequest {
     StringBuilder sb = new StringBuilder();
     sb.append("class CalcEvaluateRequest {\n");
     sb.append("    parameterCode: ").append(toIndentedString(parameterCode)).append("\n");
+    sb.append("    judgmentStandardCode: ")
+        .append(toIndentedString(judgmentStandardCode))
+        .append("\n");
     sb.append("    testingStandardCode: ")
         .append(toIndentedString(testingStandardCode))
         .append("\n");

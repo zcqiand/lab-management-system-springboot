@@ -170,35 +170,33 @@ class InspectionDictionaryServiceTest {
   // I02 create
   @Test
   @Fn({"M06.F03.I02"})
-  void createParameter_fallsBackRawNameAndCanonicalFromName() {
+  void createParameter_defaultsSourceTypeAndSortOrder() {
     when(parameterRepo.save(any())).thenAnswer(inv -> inv.getArgument(0));
-    var req = new CreateInspectionParameterRequest("P-1", "抗压强度", "raw-抗压", "canonical-抗压");
+    var req = new CreateInspectionParameterRequest("P-1", "抗压强度");
     InspectionParameter out = service.createParameter(req);
     ArgumentCaptor<InspectionParameterEntity> captor =
         ArgumentCaptor.forClass(InspectionParameterEntity.class);
     verify(parameterRepo).save(captor.capture());
     InspectionParameterEntity saved = captor.getValue();
-    // rawName/canonicalName 显式提供
-    assertEquals("raw-抗压", saved.getRawName());
-    assertEquals("canonical-抗压", saved.getCanonicalName());
     assertEquals(InspectionParameterSourceType.OFFICIAL, saved.getSourceType());
     assertEquals(0, saved.getSortOrder());
-    // aliases 默认 [] 序列化
-    assertEquals("[]", saved.getAliases());
     assertEquals("P-1", out.getCode());
   }
 
-  // I03 update
+  // I03 update（0013 摘列后 update 面只剩 name/unit/sourceType/sortOrder）
   @Test
   @Fn({"M06.F03.I03"})
-  void updateParameter_replacesAliasesWhenProvided() {
+  void updateParameter_updatesUnitAndSourceType() {
     InspectionParameterEntity existing = parameter("P-1");
     when(parameterRepo.findById("P-1")).thenReturn(Optional.of(existing));
     when(parameterRepo.save(any())).thenAnswer(inv -> inv.getArgument(0));
-    var req = new UpdateInspectionParameterRequest().aliases(List.of("抗压", "compressive"));
+    var req =
+        new UpdateInspectionParameterRequest()
+            .unit("MPa")
+            .sourceType(InspectionParameterSourceType.CUSTOM);
     InspectionParameter out = service.updateParameter("P-1", req);
-    assertEquals(2, out.getAliases().size());
-    assertTrue(out.getAliases().contains("抗压"));
+    assertEquals("MPa", out.getUnit());
+    assertEquals(InspectionParameterSourceType.CUSTOM, out.getSourceType());
   }
 
   @Test
@@ -312,9 +310,6 @@ class InspectionDictionaryServiceTest {
     InspectionParameterEntity e = new InspectionParameterEntity();
     e.setCode(code);
     e.setName("参数-" + code);
-    e.setRawName("raw-" + code);
-    e.setCanonicalName("canonical-" + code);
-    e.setAliases("[]");
     e.setSourceType(InspectionParameterSourceType.OFFICIAL);
     e.setSortOrder(0);
     e.setCreatedAt("2026-08-18T10:00:00Z");
