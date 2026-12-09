@@ -1,5 +1,7 @@
 # 建筑工程实验室管理系统 · Spring Boot 后端
 
+简体中文 | [繁體中文](README.zh-TW.md) | [English](README.en.md) | [日本語](README.ja.md)
+
 建筑工程实验室管理系统的 Java 后端 —— codegen Controller + 手写 Service，对接 lab_prod PostgreSQL。
 
 本仓为《Spring Boot 从入门到项目实践》（亚马逊电子书）案例一「建筑工程实验室管理系统」（第 37-46 章）的可运行配套工程，是书稿代码块的 **source of truth**。
