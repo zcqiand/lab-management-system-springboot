@@ -94,6 +94,14 @@ public class LabJwtSigner {
 
   /** 签发 refresh token，载荷内嵌 saas refresh token（lab 自家 stateless 后端不持 saas 状态）。 */
   public String issueRefresh(String userId, String saasRefreshToken) {
+    return issueRefresh(userId, saasRefreshToken, null);
+  }
+
+  /**
+   * 1.B⑯ 三缺陷批②（nextjs 6517279 / rails c2e263b 镜像）：tenantId 可选嵌 RT claim——
+   * login/callback/switch/refresh 发 RT 即嵌已选租户，refresh 保留链靠它。空值不嵌。
+   */
+  public String issueRefresh(String userId, String saasRefreshToken, String tenantId) {
     if (saasRefreshToken == null || saasRefreshToken.isEmpty()) {
       throw new IllegalArgumentException("saasRefreshToken required for refresh token");
     }
@@ -101,6 +109,9 @@ public class LabJwtSigner {
     Map<String, Object> claims = new HashMap<>();
     claims.put("sub", userId);
     claims.put("saas_refresh_token", saasRefreshToken);
+    if (tenantId != null && !tenantId.isEmpty()) {
+      claims.put("tenant_id", tenantId);
+    }
     claims.put("iat", now);
     claims.put("exp", now + refreshTtlSeconds);
     claims.put("typ", TYP_REFRESH);
@@ -110,6 +121,14 @@ public class LabJwtSigner {
 
   /** 同步 HMAC 验签 + iss 校验 + exp 校验。失败抛 {@link IllegalArgumentException}。 */
   public Map<String, Object> verify(String token) {
+    return verify(token, false);
+  }
+
+  /**
+   * ignoreExpiration：refresh 保留链头链用——401 触发的刷新通常发生在 access 已过期 之后，只信签名不信时效（nextjs verify
+   * opts.ignoreExpiration 同款）。
+   */
+  public Map<String, Object> verify(String token, boolean ignoreExpiration) {
     if (token == null || token.isEmpty()) {
       throw new IllegalArgumentException("token is empty");
     }
@@ -132,11 +151,13 @@ public class LabJwtSigner {
     if (claimIss == null || !issuer.equals(claimIss.toString())) {
       throw new IllegalArgumentException("bad issuer: " + claimIss);
     }
-    Object exp = claims.get("exp");
-    if (exp instanceof Number n) {
-      long expSec = n.longValue();
-      if (expSec < Instant.now().getEpochSecond()) {
-        throw new IllegalArgumentException("token expired");
+    if (!ignoreExpiration) {
+      Object exp = claims.get("exp");
+      if (exp instanceof Number n) {
+        long expSec = n.longValue();
+        if (expSec < Instant.now().getEpochSecond()) {
+          throw new IllegalArgumentException("token expired");
+        }
       }
     }
     return claims;

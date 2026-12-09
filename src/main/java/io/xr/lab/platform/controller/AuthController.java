@@ -21,6 +21,8 @@ import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.security.oauth2.server.resource.authentication.JwtAuthenticationToken;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.context.request.RequestContextHolder;
+import org.springframework.web.context.request.ServletRequestAttributes;
 
 /**
  * M00.F01/F02 + M01.F04/F05 - 认证域（B1，真后端）。
@@ -74,7 +76,7 @@ public class AuthController implements AuthApi {
 
   @Override
   public ResponseEntity<LoginResponse> authRefresh(RefreshTokenRequest refreshTokenRequest) {
-    return ResponseEntity.ok(service.refresh(refreshTokenRequest));
+    return ResponseEntity.ok(service.refresh(refreshTokenRequest, currentAuthzHeader()));
   }
 
   /**
@@ -109,5 +111,13 @@ public class AuthController implements AuthApi {
       return jwt.getClaims();
     }
     return Map.of();
+  }
+
+  /** 1.B⑯②：Authorization 原值头（保留链链 1 源头；无请求上下文返回 null）。 */
+  private static String currentAuthzHeader() {
+    if (RequestContextHolder.getRequestAttributes() instanceof ServletRequestAttributes attrs) {
+      return attrs.getRequest().getHeader("Authorization");
+    }
+    return null;
   }
 }

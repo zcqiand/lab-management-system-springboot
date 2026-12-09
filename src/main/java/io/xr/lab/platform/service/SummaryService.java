@@ -115,7 +115,16 @@ public class SummaryService {
             + countByStatus(receipts, FlowStatus.REVIEW);
 
     // ─── M05.F01.I03 今日试验总数 ───
-    String today = LocalDate.now().toString();
+    // 比较基准与渲染同钟（rails/fastapi 时区窗翻案同族，2026-12-10 1.B⑯ 批顺带核查）：
+    // created_at 存 UTC ISO（OffsetDateTime.now(UTC)）→ 配 UTC 今日；test_start_date
+    // 是用户录入的业务日历日 → 配本机 LocalDate.now()。修前两串都配本机今日，
+    // +0800 机器 00:00-08:00 窗内 created_at 桶必漏计（窗内红例在册）。
+    String todayLocal = LocalDate.now().toString();
+    String todayUtc =
+        java.time.OffsetDateTime.now(java.time.ZoneOffset.UTC)
+            .toInstant()
+            .toString()
+            .substring(0, 10);
     int todayTestCount =
         (int)
             receipts.stream()
@@ -124,7 +133,7 @@ public class SummaryService {
                       String c = r.getCreatedAt() == null ? "" : String.valueOf(r.getCreatedAt());
                       String t =
                           r.getTestStartDate() == null ? "" : String.valueOf(r.getTestStartDate());
-                      return c.startsWith(today) || t.startsWith(today);
+                      return c.startsWith(todayUtc) || t.startsWith(todayLocal);
                     })
                 .count();
 

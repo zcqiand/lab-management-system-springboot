@@ -8,6 +8,8 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.oauth2.jwt.JwtDecoder;
+import org.springframework.security.oauth2.server.resource.web.BearerTokenResolver;
+import org.springframework.security.oauth2.server.resource.web.DefaultBearerTokenResolver;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.CorsConfigurationSource;
@@ -63,7 +65,8 @@ public class SecurityConfig {
                     .permitAll()
                     .anyRequest()
                     .authenticated())
-        .oauth2ResourceServer(o -> o.jwt(jwt -> {}));
+        .oauth2ResourceServer(
+            o -> o.bearerTokenResolver(refreshLenientBearerResolver()).jwt(jwt -> {}));
     return http.build();
   }
 
@@ -85,6 +88,22 @@ public class SecurityConfig {
     UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
     source.registerCorsConfiguration("/**", config);
     return source;
+  }
+
+  /**
+   * 1.B⑯② refresh 路由让路：refresh 请求携带的可能是已过期 access（保留链链 1 源头） ——过滤器层不吃这个头（返回 null=匿名放行到 permitAll），由
+   * AuthService.refresh 自行 ignoreExpiration 验签（nextjs 无过滤器资源服务器，nextjs 同语义在 service 层
+   * 达成）。其余路由照旧解析。不设此件=过期头在过滤器层 401，头链不可达。
+   */
+  private BearerTokenResolver refreshLenientBearerResolver() {
+    DefaultBearerTokenResolver delegate = new DefaultBearerTokenResolver();
+    return request -> {
+      String uri = request.getRequestURI();
+      if (uri.startsWith("/api/auth/refresh")) {
+        return null;
+      }
+      return delegate.resolve(request);
+    };
   }
 
   /** 真签 HS256 JWT decoder。 */

@@ -60,6 +60,58 @@ class LabJwtSignerTest {
     assertEquals("USER-A", claims.get("sub"));
   }
 
+  /**
+   * 1.B⑯ 三缺陷批② signer 面（nextjs 6517279 / rails c2e263b 镜像）：tenant 重载嵌 RT claim（两参旧签名不嵌，存量兼容面不动）+
+   * verify ignoreExpiration 过期放行（保留链头链 只信签名不信时效）。
+   */
+  @Test
+  @Fn({"M01.F05.I04"})
+  void issueRefresh_tenantOverloadAndVerifyIgnoreExpiration() throws Exception {
+    LabJwtSigner signer = new LabJwtSigner(SECRET, "lab-test", 3600, 604800);
+    JwtDecoder decoder = NimbusLabJwtDecoderFactory.build(signer);
+
+    // 三参重载：RT payload 嵌 tenant_id
+    String withTenant = signer.issueRefresh("USER-A", "saas-rt-xyz", "TENANT-001");
+    assertEquals("TENANT-001", decoder.decode(withTenant).getClaims().get("tenant_id"));
+    // 两参旧签名：不带 tenant_id（存量调用兼容）
+    String bare = signer.issueRefresh("USER-A", "saas-rt-xyz");
+    assertEquals(null, decoder.decode(bare).getClaims().get("tenant_id"));
+
+    // 手拼已过期 access（exp 过去 1h，TreeMap 字典序 payload 同款）：
+    // 默认 verify 过期拒（Nimbus 镜像），ignoreExpiration=true 放行且 claim 命中
+    long now = java.time.Instant.now().getEpochSecond() - 7200;
+    String payload =
+        "{\"exp\":"
+            + (now - 3600)
+            + ",\"iat\":"
+            + now
+            + ",\"iss\":\"lab-test\",\"sub\":\"USER-A\",\"tenant_id\":\"TENANT-001\",\"typ\":\"access\"}";
+    javax.crypto.Mac mac = javax.crypto.Mac.getInstance("HmacSHA256");
+    mac.init(
+        new javax.crypto.spec.SecretKeySpec(
+            SECRET.getBytes(java.nio.charset.StandardCharsets.UTF_8), "HmacSHA256"));
+    String signingInput =
+        java.util.Base64.getUrlEncoder()
+                .withoutPadding()
+                .encodeToString(
+                    "{\"alg\":\"HS256\",\"typ\":\"JWT\"}"
+                        .getBytes(java.nio.charset.StandardCharsets.UTF_8))
+            + "."
+            + java.util.Base64.getUrlEncoder()
+                .withoutPadding()
+                .encodeToString(payload.getBytes(java.nio.charset.StandardCharsets.UTF_8));
+    String sig =
+        java.util.Base64.getUrlEncoder()
+            .withoutPadding()
+            .encodeToString(
+                mac.doFinal(signingInput.getBytes(java.nio.charset.StandardCharsets.UTF_8)));
+    String expired = signingInput + "." + sig;
+
+    assertThrows(IllegalArgumentException.class, () -> signer.verify(expired));
+    Map<String, Object> expiredClaims = signer.verify(expired, true);
+    assertEquals("TENANT-001", expiredClaims.get("tenant_id"));
+  }
+
   @Test
   @Fn({"M01.F05.I01"})
   void tamperedPayload_signatureRejected() {

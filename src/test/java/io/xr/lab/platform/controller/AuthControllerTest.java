@@ -29,4 +29,26 @@ class AuthControllerTest {
     assertSame(response, actual);
     verify(service).login(request);
   }
+
+  /** 1.B⑯②：refresh 端点透传 Authorization 头（保留链链 1 源头，RequestContextHolder 缝）。 */
+  @Test
+  void authRefresh_passesAuthorizationHeaderToService() {
+    AuthService service = mock(AuthService.class);
+    io.xr.lab.shared.dto.RefreshTokenRequest request =
+        new io.xr.lab.shared.dto.RefreshTokenRequest().refreshToken("rt-1");
+    LoginResponse response = new LoginResponse();
+    org.springframework.mock.web.MockHttpServletRequest servletRequest =
+        new org.springframework.mock.web.MockHttpServletRequest();
+    servletRequest.addHeader("Authorization", "Bearer stale-access-token");
+    org.springframework.web.context.request.RequestContextHolder.setRequestAttributes(
+        new org.springframework.web.context.request.ServletRequestAttributes(servletRequest));
+    when(service.refresh(request, "Bearer stale-access-token")).thenReturn(response);
+    try {
+      LoginResponse actual = new AuthController(service).authRefresh(request).getBody();
+      assertSame(response, actual);
+      verify(service).refresh(request, "Bearer stale-access-token");
+    } finally {
+      org.springframework.web.context.request.RequestContextHolder.resetRequestAttributes();
+    }
+  }
 }

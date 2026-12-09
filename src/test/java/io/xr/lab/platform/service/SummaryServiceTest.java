@@ -18,7 +18,6 @@ import io.xr.lab.shared.dto.DashboardStatsFunnelByStage;
 import io.xr.lab.shared.dto.FlowStatus;
 import io.xr.lab.shared.dto.ReceiptResult;
 import io.xr.lab.shared.dto.SummaryData;
-import java.time.LocalDate;
 import java.util.List;
 import java.util.Map;
 import org.junit.jupiter.api.BeforeEach;
@@ -173,11 +172,12 @@ class SummaryServiceTest {
   @Test
   @Fn({"M05.F01.I03"})
   void getDashboardStats_todayTestCountAndReportOutput() {
-    // 今日试验总数：createdAt 今日前缀命中 1 条（另一条昨日字面）
-    String today = LocalDate.now().toString();
+    // 今日试验总数：createdAt 今日前缀命中 1 条（另一条昨日字面）。
+    // fixture 用 UTC 当下真串（1.B⑯ 批随修：created_at 桶配 UTC 今日，全窗口确定；
+    // 旧写法 today+"T03:00:00Z" 是本地今日语义，窗内与 UTC 桶错位）
     SampleReceiptEntity todayReceipt =
         receipt("R1", "CAT-A", FlowStatus.DATA_ENTRY, ReceiptResult.PASS, "RP-1");
-    todayReceipt.setCreatedAt(today + "T03:00:00Z");
+    todayReceipt.setCreatedAt(java.time.OffsetDateTime.now(java.time.ZoneOffset.UTC).toString());
     when(receiptRepo.summary(TENANT, "ALL", "", ""))
         .thenReturn(
             List.of(
@@ -191,6 +191,25 @@ class SummaryServiceTest {
     assertEquals(2, out.getReportOutputByStatus().getGenerated());
     assertEquals(1, out.getReportOutputByStatus().getPending());
     assertEquals(0, out.getReportOutputByStatus().getIssued());
+  }
+
+  /**
+   * created_at 桶窗口敏感例（1.B⑯ 批顺带核查实锤，rails/fastapi 同族翻案）：created_at 存 UTC
+   * ISO（OffsetDateTime.now(UTC)），「今日」比较基准必须与渲染同钟（UTC）—— +0800 机器 00:00-08:00 窗内新单 created_at（UTC
+   * 昨天）≠本机 LocalDate.now() 必漏计。 baseline-delta 形：fixture 用 UTC 当下真串，全窗口须命中。
+   */
+  @Test
+  @Fn({"M05.F01.I03"})
+  void getDashboardStats_todayTestCount_createdAtUtcWindow() {
+    when(reportNameRepo.findAll()).thenReturn(List.of());
+    SampleReceiptEntity utcReceipt =
+        receipt("R1", "CAT-A", FlowStatus.DATA_ENTRY, ReceiptResult.PASS, "RP-1");
+    utcReceipt.setCreatedAt(java.time.OffsetDateTime.now(java.time.ZoneOffset.UTC).toString());
+    when(receiptRepo.summary(TENANT, "ALL", "", "")).thenReturn(List.of(utcReceipt));
+
+    DashboardStats out = service.getDashboardStats(TENANT);
+
+    assertEquals(1, out.getTodayTestCount());
   }
 
   // === M05.F01.I04 任务漏斗（data_entry 按 reportCode 分 testing/reporting）===

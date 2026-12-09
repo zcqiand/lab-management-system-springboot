@@ -5,6 +5,30 @@
 
 ## [Unreleased]
 
+- fix(auth+summary): **1.B⑯ 三缺陷批② refresh 租户保留链（2026-12-10，六仓回放第三仓，nextjs 6517279 / rails c2e263b / fastapi 03aad82 镜像）+ todayTestCount created_at 桶时区窗翻案**——
+  修前 RT 不嵌 tenant_id（`LabJwtSigner.issueRefresh` 两参，claim 恒空）+ refresh 只读 RT claim：
+  每次刷新静默重置回快照首租户（switch-tenant 已选租户被冲掉）。修复五面：
+  ①`LabJwtSigner` `issueRefresh` 三参重载（tenantId 嵌 RT claim，两参旧签名委托 null 存量兼容）与
+  ②`verify` 二参重载 `ignoreExpiration`（exp 检查包裹跳过）；
+  ②`AuthService.session()` 发 RT 即嵌已选租户（login/callback/switch/refresh 全路径）+
+  `refresh(RefreshTokenRequest, String authzHeader)` 二参重载 + `retainedTenant`（链 1 头链
+  access claim ignoreExpiration 验签，陈旧/异签/伪造静默跳过 → 链 2 RT claim）+
+  `refreshCurrent`（链 3 保留租户 ∈ 快照 membership 才生效，∉ 弃用落快照首租户；空快照 claim 仍生效）；
+  ③controller `RequestContextHolder` 透传 Authorization 头（生成 AuthApi 签名不可加参，薄层 helper）；
+  ④**SecurityConfig 新增 refreshLenientBearerResolver**——refresh 路由过滤器层不吃 Bearer 头
+  （返回 null=匿名放行到 permitAll），由 service 自行 ignoreExpiration 验签；不设此件=过期头在
+  BearerTokenAuthenticationFilter 层 401，头链不可达（nextjs 无过滤器资源服务器，springboot 特有件）；
+  ⑤`SummaryService` todayTestCount 比较基准与渲染同钟：created_at 存 UTC ISO 配 UTC 今日、
+  test_start_date 业务日历日配本机今日（+0800 机器 00:00-08:00 窗内 created_at 桶必漏计；
+  窗内红例 `getDashboardStats_todayTestCount_createdAtUtcWindow` expected 1 but was 0 实锤；
+  既有例 fixture 随修改 UTC 真串全窗口确定）。TDD：AuthServiceTest 三新例 + LabJwtSignerTest
+  一合并例 + AuthControllerTest 一例编译红目击（gate --only L4 取证 phase lock 正门出红）→
+  36/36 绿；SummaryServiceTest 窗内红 1F → 10/10 绿；门 L0-L5 exit 0。
+  **本仓特记：Resolver 配置面（过滤器层 401→200 翻转）无仓库内测试证人**（RootRedirect
+  切片形状的集成例连续四次生成损坏弃置，见 suite 会话档），由 contract-test live 刷新链
+  承担——refresh with stale Bearer 头 200 即证。**兄弟仓同步清单**：aspnetcore/laravel/go
+  三仓同缺陷回放（本批后续）；prod tag 部署随批尾。
+
 - fix(deploy): **CORS 收尾批勘误——deploy 脚本三处实改 lab-angular origin（2026-12-07 追加）**
   ——前条 chore(cors)「deploy 脚本 bootstrap printf 初值/append_if_missing 缺省值已含本域」
   与实况不符：实查 master 脚本，bootstrap 初值/append 缺省值/origin 级 reconcile loop 清单

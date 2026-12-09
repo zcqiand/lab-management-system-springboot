@@ -222,6 +222,15 @@ public class AuthService {
   // === M01.F05.I04 刷新 token ===
 
   public LoginResponse refresh(RefreshTokenRequest body) {
+    return refresh(body, null);
+  }
+
+  /**
+   * 1.B⑯ 三缺陷批②（nextjs 6517279 / rails c2e263b 镜像）：authzHeader 为保留链链 1 源头——Authorization 头 access
+   * claim（ignoreExpiration 验签，陈旧/异签/伪造静默 跳过）→ RT claim → membership 校验。controller 经
+   * RequestContextHolder 透传。
+   */
+  public LoginResponse refresh(RefreshTokenRequest body, String authzHeader) {
     if (body == null || body.getRefreshToken() == null) {
       throw new SecurityException("missing refresh_token");
     }
@@ -234,7 +243,7 @@ public class AuthService {
     if (!"refresh".equals(claims.get("typ"))) {
       throw new SecurityException("invalid refresh_token: not a refresh token");
     }
-    String tenantId = (String) claims.get("tenant_id");
+    String retained = retainedTenant(claims, authzHeader);
     String saasRefresh = (String) claims.get("saas_refresh_token");
     if (saasRefresh == null || saasRefresh.isEmpty()) {
       throw new SecurityException("invalid refresh_token: missing saas_refresh_token claim");
@@ -265,9 +274,43 @@ public class AuthService {
     // 2026-09-15 租户显示名：同 ssoCallback，瞬时持 token 拉平台租户列表注入真名
     Map<String, SaasMeClient.SaasPlatformTenant> tenantNameById =
         fetchTenantNames(labUser.getId(), t.getAccessToken());
-    membershipCache.put(labUser.getId(), tenantsFrom(memberships, tenantNameById));
-    return session(
-        labUser, tenantId, tenantsFrom(memberships, tenantNameById), t.getRefreshToken());
+    List<MyTenant> tenants = tenantsFrom(memberships, tenantNameById);
+    membershipCache.put(labUser.getId(), tenants);
+    return session(labUser, refreshCurrent(retained, tenants), tenants, t.getRefreshToken());
+  }
+
+  /**
+   * 保留链（1.B⑯②）：链 1 Authorization 头 access claim——ignoreExpiration 验签，
+   * 只信签名不信时效；陈旧/异签/伪造静默跳过（IllegalArgumentException 吞掉）。 链 2：RT claim（发 RT 即嵌已选租户）。
+   */
+  private String retainedTenant(Map<String, Object> rtClaims, String authzHeader) {
+    if (authzHeader != null && authzHeader.startsWith("Bearer ")) {
+      try {
+        Map<String, Object> accessClaims = jwt.verify(authzHeader.substring(7).trim(), true);
+        Object tid = accessClaims.get("tenant_id");
+        if (tid != null && !tid.toString().isEmpty()) {
+          return tid.toString();
+        }
+      } catch (IllegalArgumentException ignored) {
+        // 陈旧/异签/伪造静默跳过（nextjs 同语义）
+      }
+    }
+    Object tid = rtClaims.get("tenant_id");
+    return tid != null && !tid.toString().isEmpty() ? tid.toString() : null;
+  }
+
+  /** 链 3 membership 校验：保留租户 ∈ 快照才生效，∉ 弃用落快照首租户；空快照保留 claim 仍生效（空即空，禁 demo 兜底——终审 I2 家族裁定同源）。 */
+  private static String refreshCurrent(String retained, List<MyTenant> tenants) {
+    String tid = retained;
+    if (tid != null
+        && !tenants.isEmpty()
+        && tenants.stream().noneMatch(t -> t.getTenantId().equals(tid))) {
+      return tenants.isEmpty() ? null : tenants.get(0).getTenantId();
+    }
+    if (tid == null && !tenants.isEmpty()) {
+      return tenants.get(0).getTenantId();
+    }
+    return tid;
   }
 
   // === M01.F05.I05 登出（无状态 JWT，服务端无 session store） ===
@@ -513,8 +556,8 @@ public class AuthService {
     String accessToken = jwt.issue(user.getId(), tenantId);
     String refreshToken =
         saasRefreshToken == null
-            ? jwt.issueRefresh(user.getId(), "dev-placeholder")
-            : jwt.issueRefresh(user.getId(), saasRefreshToken);
+            ? jwt.issueRefresh(user.getId(), "dev-placeholder", tenantId)
+            : jwt.issueRefresh(user.getId(), saasRefreshToken, tenantId);
     List<MyTenant> useTenants = tenants == null ? directory.tenantsOf(user.getUsername()) : tenants;
     return new LoginResponse()
         .token(accessToken)

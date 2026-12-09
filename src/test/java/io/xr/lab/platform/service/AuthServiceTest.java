@@ -199,6 +199,51 @@ class AuthServiceTest {
         () -> service.refresh(new io.xr.lab.shared.dto.RefreshTokenRequest().refreshToken("junk")));
   }
 
+  // === 1.B⑯ 三缺陷批② refresh 租户保留链（nextjs 6517279 / rails c2e263b 镜像） ===
+
+  private org.springframework.security.oauth2.jwt.JwtDecoder rtDecoder() {
+    return NimbusLabJwtDecoderFactory.build(jwt);
+  }
+
+  @Test
+  @Fn({"M01.F05.I04"})
+  void refresh_loginRtEmbedsSelectedTenant() {
+    // 发 RT 即嵌已选租户：login 响应 RT payload 带 tenant_id（修前 issueRefresh 两参恒空）
+    LoginResponse first = service.login(new LoginRequest().username("alice").password("dev123456"));
+    assertEquals(
+        "TENANT-001", rtDecoder().decode(first.getRefreshToken()).getClaimAsString("tenant_id"));
+  }
+
+  @Test
+  @Fn({"M01.F05.I04"})
+  void refresh_prefersAuthorizationHeaderClaim() {
+    // 链 1 头链优先：Authorization 头 access claim ∈ 快照时压过 RT claim（RT 带异租户）
+    LoginResponse first = service.login(new LoginRequest().username("alice").password("dev123456"));
+    // 手工造 RT：claim TENANT-999（∉ refresh 链快照 [acme]）；头链 access claim acme
+    String rt = jwt.issueRefresh("USER-A", "dev-refresh-token", "TENANT-999");
+    String headerToken = jwt.issue("USER-A", "acme");
+    LoginResponse second =
+        service.refresh(
+            new io.xr.lab.shared.dto.RefreshTokenRequest().refreshToken(rt),
+            "Bearer " + headerToken);
+    assertEquals("acme", rtDecoder().decode(second.getToken()).getClaimAsString("tenant_id"));
+    assertEquals(
+        "acme", rtDecoder().decode(second.getRefreshToken()).getClaimAsString("tenant_id"));
+    assertNotNull(first.getRefreshToken());
+  }
+
+  @Test
+  @Fn({"M01.F05.I04"})
+  void refresh_ghostClaimFallsBackToSnapshotFirst() {
+    // 链 3 membership 校验：RT claim ∉ 快照 → 弃用落快照首租户（修前 claim 直接透传）
+    String rt = jwt.issueRefresh("USER-A", "dev-refresh-token", "TENANT-999");
+    LoginResponse second =
+        service.refresh(new io.xr.lab.shared.dto.RefreshTokenRequest().refreshToken(rt), null);
+    assertEquals("acme", rtDecoder().decode(second.getToken()).getClaimAsString("tenant_id"));
+    assertEquals(
+        "acme", rtDecoder().decode(second.getRefreshToken()).getClaimAsString("tenant_id"));
+  }
+
   @Test
   @Fn({"M01.F05.I05"})
   void logout_isNoOp() {
