@@ -1,75 +1,75 @@
-# 建筑工程实验室管理系统 · Spring Boot 后端
+# Construction Engineering Laboratory Management System · Spring Boot Backend
 
-简体中文 | [繁體中文](README.zh-TW.md) | [English](README.en.md) | [日本語](README.ja.md)
+English | [简体中文](README.zh-CN.md) | [繁體中文](README.zh-TW.md) | [日本語](README.ja.md)
 
-建筑工程实验室管理系统的 Java 后端 —— codegen Controller + 手写 Service，对接 lab_prod PostgreSQL。
+The Java backend of the construction engineering laboratory management system — codegen Controllers + handwritten Services, connecting to the lab_prod PostgreSQL database.
 
-本仓为《Spring Boot 从入门到项目实践》（亚马逊电子书）案例一「建筑工程实验室管理系统」（第 37-46 章）的可运行配套工程，是书稿代码块的 **source of truth**。
+This repo is the runnable companion project for Case 1 "Construction Engineering Laboratory Management System" (Chapters 37-46) of *Spring Boot: From Basics to Real-World Projects* (Amazon eBook), and is the **source of truth** for the book's code blocks.
 
-## 快速开始
+## Quick Start
 
 ```bash
-mvn verify                    # 全量测试（含 Spotless / SpotBugs）
-bash scripts/gen-shared.sh    # 改了 shared API 契约后同步 codegen 产物
-bash scripts/scaffold-entities.sh  # 改了 shared DB schema（已 db:migrate）后同步 entity 镜像
-mvn spring-boot:run           # 本地起服务
+mvn verify                    # Full test suite (includes Spotless / SpotBugs)
+bash scripts/gen-shared.sh    # Sync codegen artifacts after changing the shared API contract
+bash scripts/scaffold-entities.sh  # Sync entity mirrors after changing the shared DB schema (already db:migrate)
+mvn spring-boot:run           # Start the service locally
 ```
 
-## 功能特性
+## Features
 
-- Controller 与 DTO 由 shared 仓 TypeSpec codegen 全覆盖（openapi-generator）
-- 手写 Service 与 Repository；DB-First（ADR-0025/0033）：schema 真源 = shared `src/db/schema.ts`，entity 镜像 = `bash scripts/scaffold-entities.sh`
-- OAuth2 resource server（JWT）；HS256 真签名（ADR-0008）
+- Controllers and DTOs are fully covered by TypeSpec codegen from the shared repo (openapi-generator)
+- Handwritten Services and Repositories; DB-First (ADR-0025/0033): schema source of truth = shared `src/db/schema.ts`, entity mirrors = `bash scripts/scaffold-entities.sh`
+- OAuth2 resource server (JWT); real HS256 signing (ADR-0008)
 
-## 技术栈
+## Tech Stack
 
-| 技术 | 版本 |
+| Technology | Version |
 | :--- | :--- |
 | Java | 21 |
 | Spring Boot | 3.4.1 |
-| PostgreSQL driver | 随 spring-boot-starter-parent |
-| JUnit 5 | 随 starter-test |
+| PostgreSQL driver | Follows spring-boot-starter-parent |
+| JUnit 5 | Follows starter-test |
 | Maven | 3.9+ |
 
-> 依赖版本与 `version-lock.json` 的 `version_lock` 一致，不引入 lock 外的库。
+> Dependency versions match the `version_lock` in `version-lock.json`; do not introduce libraries outside the lock.
 
-## 配套书籍及章节映射
+## Companion Books and Chapter Mapping
 
-> 同一案例仓后续接入其他书籍时，在此节下新增书籍小节。
+> When this case repo is later connected to other books, add a new book subsection under this section.
 
-### 书一《Spring Boot 从入门到项目实践》（亚马逊电子书）
+### Book 1: *Spring Boot: From Basics to Real-World Projects* (Amazon eBook)
 
-- 书稿基线：tag `v0.1.47-20260926`（冻结，正文代码清单以此为准）
-- 书稿定位：案例一「建筑工程实验室管理系统」，覆盖第 37-46 章
+- Book baseline: tag `v0.1.47-20260926` (frozen; code listings in the book are based on this)
+- Book scope: Case 1 "Construction Engineering Laboratory Management System", covering Chapters 37-46
 
-| 章 | 主题 | 对应源文件 |
+| Chapter | Topic | Corresponding Source Files |
 | :--- | :--- | :--- |
-| 37 | 项目立项与需求分析：从检测业务到功能清单 | `src/main/java/io/xr/lab/platform/entity/ContractEntity.java`、`src/main/java/io/xr/lab/platform/entity/SampleReceiptEntity.java` |
-| 38 | 架构设计：分层架构与数据模型骨架 | `src/main/java/io/xr/lab/platform/controller/TestRecordController.java`、`src/main/java/io/xr/lab/platform/repository/SampleRepository.java`、`src/main/resources/application.yml` |
-| 39 | 检测字典管理：专项、检测项目与参数的实体设计 | `src/main/java/io/xr/lab/platform/entity/InspectionSpecialtyEntity.java`、`src/main/java/io/xr/lab/platform/entity/InspectionObjectEntity.java`、`src/main/java/io/xr/lab/platform/entity/InspectionParameterEntity.java` |
-| 40 | 接样登记与流程状态机：提交、退回与流转历史 | `src/main/java/io/xr/lab/platform/entity/SampleReceiptEntity.java`、`src/main/java/io/xr/lab/platform/entity/enums/FlowStatusConverter.java`、`src/main/java/io/xr/lab/platform/service/SampleReceiptService.java` |
-| 41 | 检测记录管理：数据录入、更新与结果改判 | `src/main/java/io/xr/lab/platform/controller/TestRecordController.java`、`src/main/java/io/xr/lab/platform/repository/TestRecordRepository.java`、`src/main/java/io/xr/lab/platform/service/TestRecordService.java` |
-| 42 | 报告审核流程：审核提交与流程服务设计 | `src/main/java/io/xr/lab/platform/service/ReportFlowService.java` |
-| 43 | 统计汇总接口：报告汇总与状态聚合查询 | `src/main/java/io/xr/lab/platform/service/SummaryService.java` |
-| 44 | 检测标准目录：标准、参数界面与连接表设计 | `src/main/java/io/xr/lab/platform/entity/InspectionStandardEntity.java`、`src/main/java/io/xr/lab/platform/entity/ParamInterfaceEntity.java`、`src/main/java/io/xr/lab/platform/entity/InspectionObjectParameterEntity.java` |
-| 45 | Docker 部署实战：镜像构建与 VPS 交付脚本 | `Dockerfile`、`deploy/setup-vps.sh`、`deploy/nginx-vps.conf.example` |
-| 46 | 项目总结：从需求到交付的全链路复盘 | — |
+| 37 | Project kickoff and requirements analysis: from inspection business to function list | `src/main/java/io/xr/lab/platform/entity/ContractEntity.java`, `src/main/java/io/xr/lab/platform/entity/SampleReceiptEntity.java` |
+| 38 | Architecture design: layered architecture and data model skeleton | `src/main/java/io/xr/lab/platform/controller/TestRecordController.java`, `src/main/java/io/xr/lab/platform/repository/SampleRepository.java`, `src/main/resources/application.yml` |
+| 39 | Inspection dictionary management: entity design for specialties, inspection items, and parameters | `src/main/java/io/xr/lab/platform/entity/InspectionSpecialtyEntity.java`, `src/main/java/io/xr/lab/platform/entity/InspectionObjectEntity.java`, `src/main/java/io/xr/lab/platform/entity/InspectionParameterEntity.java` |
+| 40 | Sample receipt registration and process state machine: submission, rejection, and flow history | `src/main/java/io/xr/lab/platform/entity/SampleReceiptEntity.java`, `src/main/java/io/xr/lab/platform/entity/enums/FlowStatusConverter.java`, `src/main/java/io/xr/lab/platform/service/SampleReceiptService.java` |
+| 41 | Test record management: data entry, updates, and result reversal | `src/main/java/io/xr/lab/platform/controller/TestRecordController.java`, `src/main/java/io/xr/lab/platform/repository/TestRecordRepository.java`, `src/main/java/io/xr/lab/platform/service/TestRecordService.java` |
+| 42 | Report review process: review submission and process service design | `src/main/java/io/xr/lab/platform/service/ReportFlowService.java` |
+| 43 | Statistics summary API: report summaries and status aggregation queries | `src/main/java/io/xr/lab/platform/service/SummaryService.java` |
+| 44 | Inspection standards catalog: standards and parameters UI, and link table design | `src/main/java/io/xr/lab/platform/entity/InspectionStandardEntity.java`, `src/main/java/io/xr/lab/platform/entity/ParamInterfaceEntity.java`, `src/main/java/io/xr/lab/platform/entity/InspectionObjectParameterEntity.java` |
+| 45 | Docker deployment in practice: image build and VPS delivery scripts | `Dockerfile`, `deploy/setup-vps.sh`, `deploy/nginx-vps.conf.example` |
+| 46 | Project summary: a full-chain retrospective from requirements to delivery | — |
 
-### 书二《PostgreSQL DBA 实战：从开发到数据库专家的转型指南》（第二部分）
+### Book 2: *PostgreSQL DBA in Practice: A Transition Guide from Developer to Database Expert* (Part Two)
 
-- 书稿定位：xr-know-007，第 33、34、35、36 章正文代码块挂本仓 `source=` 锚点
-- 配套版本：`v0.1.47-20260926`（registry 冻结 tag，代码以此为准）
+- Book scope: xr-know-007; the Chapter 33, 34, 35, and 36 code blocks anchor to this repo via `source=`
+- Companion version: `v0.1.47-20260926` (registry frozen tag; code is based on this)
 
-| 章 | 章题 | 对应源文件 |
+| Chapter | Chapter Title | Corresponding Source Files |
 | :--- | :--- | :--- |
-| 33 | 实战一启动：检测业务系统数据库架构设计 | `src/main/java/io/xr/lab/platform/entity/ContractEntity.java` + `src/main/java/io/xr/lab/platform/repository/ContractRepository.java` + `src/main/java/io/xr/lab/platform/entity/SampleReceiptEntity.java` + `src/main/java/io/xr/lab/platform/controller/TestRecordController.java` + `src/main/java/io/xr/lab/platform/entity/SampleEntity.java` + `src/main/java/io/xr/lab/platform/repository/SampleRepository.java` + `src/main/java/io/xr/lab/platform/entity/InspectionSpecialtyEntity.java` + `src/main/java/io/xr/lab/platform/entity/InspectionObjectEntity.java` + `src/main/java/io/xr/lab/platform/entity/InspectionObjectParameterEntity.java` + `src/main/java/io/xr/lab/platform/entity/InspectionParameterEntity.java` + `src/main/java/io/xr/lab/platform/entity/InspectionStandardEntity.java` |
-| 34 | 实战一：检测数据的 JSONB 扩展字段与分区设计 | `src/main/java/io/xr/lab/platform/entity/SampleEntity.java` + `src/main/java/io/xr/lab/platform/service/SampleService.java` + `src/main/java/io/xr/lab/platform/entity/ParamInterfaceEntity.java` |
-| 35 | 状态流转与事务一致性：报告流转状态机设计 | `src/main/java/io/xr/lab/platform/entity/enums/FlowStatusConverter.java` + `src/main/java/io/xr/lab/platform/service/SampleReceiptService.java` + `src/main/java/io/xr/lab/platform/service/TestRecordService.java` + `src/main/java/io/xr/lab/platform/service/ReportFlowService.java` |
-| 36 | 实战一收官：检测业务系统交付部署与验收 | `src/main/java/io/xr/lab/platform/controller/TestRecordController.java` + `src/main/java/io/xr/lab/platform/entity/SampleEntity.java` + `src/main/java/io/xr/lab/platform/repository/SampleRepository.java` + `src/main/java/io/xr/lab/platform/repository/TestRecordRepository.java` + `src/main/java/io/xr/lab/platform/service/SummaryService.java` |
-## 快速链接
+| 33 | Practical case 1 kickoff: database architecture design for the inspection business system | `src/main/java/io/xr/lab/platform/entity/ContractEntity.java` + `src/main/java/io/xr/lab/platform/repository/ContractRepository.java` + `src/main/java/io/xr/lab/platform/entity/SampleReceiptEntity.java` + `src/main/java/io/xr/lab/platform/controller/TestRecordController.java` + `src/main/java/io/xr/lab/platform/entity/SampleEntity.java` + `src/main/java/io/xr/lab/platform/repository/SampleRepository.java` + `src/main/java/io/xr/lab/platform/entity/InspectionSpecialtyEntity.java` + `src/main/java/io/xr/lab/platform/entity/InspectionObjectEntity.java` + `src/main/java/io/xr/lab/platform/entity/InspectionObjectParameterEntity.java` + `src/main/java/io/xr/lab/platform/entity/InspectionParameterEntity.java` + `src/main/java/io/xr/lab/platform/entity/InspectionStandardEntity.java` |
+| 34 | Practical case 1: JSONB extension fields and partitioning design for inspection data | `src/main/java/io/xr/lab/platform/entity/SampleEntity.java` + `src/main/java/io/xr/lab/platform/service/SampleService.java` + `src/main/java/io/xr/lab/platform/entity/ParamInterfaceEntity.java` |
+| 35 | State transitions and transactional consistency: report flow state machine design | `src/main/java/io/xr/lab/platform/entity/enums/FlowStatusConverter.java` + `src/main/java/io/xr/lab/platform/service/SampleReceiptService.java` + `src/main/java/io/xr/lab/platform/service/TestRecordService.java` + `src/main/java/io/xr/lab/platform/service/ReportFlowService.java` |
+| 36 | Practical case 1 wrap-up: delivery deployment and acceptance of the inspection business system | `src/main/java/io/xr/lab/platform/controller/TestRecordController.java` + `src/main/java/io/xr/lab/platform/entity/SampleEntity.java` + `src/main/java/io/xr/lab/platform/repository/SampleRepository.java` + `src/main/java/io/xr/lab/platform/repository/TestRecordRepository.java` + `src/main/java/io/xr/lab/platform/service/SummaryService.java` |
+## Quick Links
 
-- [CLAUDE.md](CLAUDE.md) — 开发约定与编码规范
-- [系统架构.md](docs/ARCHITECTURE.md) — 结构 / 边界 / 数据流 / 决策
-- [功能规格.md](docs/functions/function-tree.md) — 功能名称、描述与验收标准
-- [未来开发计划](PLAN.md) — 待办与迭代方向
-- [更新日志](CHANGELOG.md) — 版本变更记录
+- [CLAUDE.md](CLAUDE.md) — development conventions and coding standards
+- [Architecture](docs/ARCHITECTURE.md) — structure / boundaries / data flow / decisions
+- [Function spec](docs/functions/function-tree.md) — function names, descriptions, and acceptance criteria
+- [Future development plan](PLAN.md) — backlog and iteration direction
+- [Changelog](CHANGELOG.md) — version history
