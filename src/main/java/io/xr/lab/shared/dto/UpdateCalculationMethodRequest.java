@@ -10,7 +10,8 @@ import java.util.*;
 import java.util.Objects;
 import org.springframework.lang.Nullable;
 
-/** UpdateCalculationMethodRequest */
+/** 更新计算方法请求（主键两键不可改；仅传字段更新） */
+@Schema(name = "UpdateCalculationMethodRequest", description = "更新计算方法请求（主键两键不可改；仅传字段更新）")
 @Generated(
     value = "org.openapitools.codegen.languages.SpringCodegen",
     comments = "Generator version: 7.24.0")

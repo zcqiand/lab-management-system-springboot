@@ -9,7 +9,8 @@ import java.util.*;
 import java.util.Objects;
 import org.springframework.lang.Nullable;
 
-/** SpecialtyObjectLink */
+/** 专项↔项目关联行 */
+@Schema(name = "SpecialtyObjectLink", description = "专项↔项目关联行")
 @Generated(
     value = "org.openapitools.codegen.languages.SpringCodegen",
     comments = "Generator version: 7.24.0")
@@ -38,12 +39,15 @@ public class SpecialtyObjectLink {
   }
 
   /**
-   * Get inspectionSpecialtyCode
+   * 检测专项 code
    *
    * @return inspectionSpecialtyCode
    */
   @NotNull
-  @Schema(name = "inspectionSpecialtyCode", requiredMode = Schema.RequiredMode.REQUIRED)
+  @Schema(
+      name = "inspectionSpecialtyCode",
+      description = "检测专项 code",
+      requiredMode = Schema.RequiredMode.REQUIRED)
   @JsonProperty("inspectionSpecialtyCode")
   public String getInspectionSpecialtyCode() {
     return inspectionSpecialtyCode;
@@ -60,12 +64,15 @@ public class SpecialtyObjectLink {
   }
 
   /**
-   * Get inspectionObjectCode
+   * 检测项目 code
    *
    * @return inspectionObjectCode
    */
   @NotNull
-  @Schema(name = "inspectionObjectCode", requiredMode = Schema.RequiredMode.REQUIRED)
+  @Schema(
+      name = "inspectionObjectCode",
+      description = "检测项目 code",
+      requiredMode = Schema.RequiredMode.REQUIRED)
   @JsonProperty("inspectionObjectCode")
   public String getInspectionObjectCode() {
     return inspectionObjectCode;
@@ -82,11 +89,11 @@ public class SpecialtyObjectLink {
   }
 
   /**
-   * Get remark
+   * 备注
    *
    * @return remark
    */
-  @Schema(name = "remark", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @Schema(name = "remark", description = "备注", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
   @JsonProperty("remark")
   public @Nullable String getRemark() {
     return remark;

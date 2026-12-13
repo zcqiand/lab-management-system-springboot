@@ -10,7 +10,8 @@ import java.util.*;
 import java.util.Objects;
 import org.springframework.lang.Nullable;
 
-/** Contract */
+/** 检测委托合同（M02 委托登记主实体） */
+@Schema(name = "Contract", description = "检测委托合同（M02 委托登记主实体）")
 @Generated(
     value = "org.openapitools.codegen.languages.SpringCodegen",
     comments = "Generator version: 7.24.0")
@@ -104,12 +105,12 @@ public class Contract {
   }
 
   /**
-   * Get id
+   * 合同 ID
    *
    * @return id
    */
   @NotNull
-  @Schema(name = "id", requiredMode = Schema.RequiredMode.REQUIRED)
+  @Schema(name = "id", description = "合同 ID", requiredMode = Schema.RequiredMode.REQUIRED)
   @JsonProperty("id")
   public String getId() {
     return id;
@@ -126,12 +127,12 @@ public class Contract {
   }
 
   /**
-   * Get tenantId
+   * 租户 ID
    *
    * @return tenantId
    */
   @NotNull
-  @Schema(name = "tenantId", requiredMode = Schema.RequiredMode.REQUIRED)
+  @Schema(name = "tenantId", description = "租户 ID", requiredMode = Schema.RequiredMode.REQUIRED)
   @JsonProperty("tenantId")
   public String getTenantId() {
     return tenantId;
@@ -148,12 +149,12 @@ public class Contract {
   }
 
   /**
-   * Get contractCode
+   * 合同编号
    *
    * @return contractCode
    */
   @NotNull
-  @Schema(name = "contractCode", requiredMode = Schema.RequiredMode.REQUIRED)
+  @Schema(name = "contractCode", description = "合同编号", requiredMode = Schema.RequiredMode.REQUIRED)
   @JsonProperty("contractCode")
   public String getContractCode() {
     return contractCode;
@@ -170,12 +171,12 @@ public class Contract {
   }
 
   /**
-   * Get clientUnit
+   * 委托单位
    *
    * @return clientUnit
    */
   @NotNull
-  @Schema(name = "clientUnit", requiredMode = Schema.RequiredMode.REQUIRED)
+  @Schema(name = "clientUnit", description = "委托单位", requiredMode = Schema.RequiredMode.REQUIRED)
   @JsonProperty("clientUnit")
   public String getClientUnit() {
     return clientUnit;
@@ -192,12 +193,12 @@ public class Contract {
   }
 
   /**
-   * Get projectName
+   * 工程名称
    *
    * @return projectName
    */
   @NotNull
-  @Schema(name = "projectName", requiredMode = Schema.RequiredMode.REQUIRED)
+  @Schema(name = "projectName", description = "工程名称", requiredMode = Schema.RequiredMode.REQUIRED)
   @JsonProperty("projectName")
   public String getProjectName() {
     return projectName;
@@ -214,11 +215,14 @@ public class Contract {
   }
 
   /**
-   * Get projectLocation
+   * 工程地点
    *
    * @return projectLocation
    */
-  @Schema(name = "projectLocation", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @Schema(
+      name = "projectLocation",
+      description = "工程地点",
+      requiredMode = Schema.RequiredMode.NOT_REQUIRED)
   @JsonProperty("projectLocation")
   public @Nullable String getProjectLocation() {
     return projectLocation;
@@ -235,12 +239,15 @@ public class Contract {
   }
 
   /**
-   * Get constructionUnit
+   * 施工单位
    *
    * @return constructionUnit
    */
   @NotNull
-  @Schema(name = "constructionUnit", requiredMode = Schema.RequiredMode.REQUIRED)
+  @Schema(
+      name = "constructionUnit",
+      description = "施工单位",
+      requiredMode = Schema.RequiredMode.REQUIRED)
   @JsonProperty("constructionUnit")
   public String getConstructionUnit() {
     return constructionUnit;
@@ -257,11 +264,14 @@ public class Contract {
   }
 
   /**
-   * Get inspectionSpecialtyCode
+   * 检测专项 code（逻辑引用 M06 检测专项，不强制）
    *
    * @return inspectionSpecialtyCode
    */
-  @Schema(name = "inspectionSpecialtyCode", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @Schema(
+      name = "inspectionSpecialtyCode",
+      description = "检测专项 code（逻辑引用 M06 检测专项，不强制）",
+      requiredMode = Schema.RequiredMode.NOT_REQUIRED)
   @JsonProperty("inspectionSpecialtyCode")
   public @Nullable String getInspectionSpecialtyCode() {
     return inspectionSpecialtyCode;
@@ -278,11 +288,14 @@ public class Contract {
   }
 
   /**
-   * Get buildingUnit
+   * 建设单位
    *
    * @return buildingUnit
    */
-  @Schema(name = "buildingUnit", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @Schema(
+      name = "buildingUnit",
+      description = "建设单位",
+      requiredMode = Schema.RequiredMode.NOT_REQUIRED)
   @JsonProperty("buildingUnit")
   public @Nullable String getBuildingUnit() {
     return buildingUnit;
@@ -299,11 +312,14 @@ public class Contract {
   }
 
   /**
-   * Get supervisorUnit
+   * 监理单位
    *
    * @return supervisorUnit
    */
-  @Schema(name = "supervisorUnit", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @Schema(
+      name = "supervisorUnit",
+      description = "监理单位",
+      requiredMode = Schema.RequiredMode.NOT_REQUIRED)
   @JsonProperty("supervisorUnit")
   public @Nullable String getSupervisorUnit() {
     return supervisorUnit;
@@ -320,11 +336,14 @@ public class Contract {
   }
 
   /**
-   * Get inspectionPerson
+   * 送样人员
    *
    * @return inspectionPerson
    */
-  @Schema(name = "inspectionPerson", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @Schema(
+      name = "inspectionPerson",
+      description = "送样人员",
+      requiredMode = Schema.RequiredMode.NOT_REQUIRED)
   @JsonProperty("inspectionPerson")
   public @Nullable String getInspectionPerson() {
     return inspectionPerson;
@@ -341,11 +360,14 @@ public class Contract {
   }
 
   /**
-   * Get inspectionPhone
+   * 送样人员电话
    *
    * @return inspectionPhone
    */
-  @Schema(name = "inspectionPhone", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @Schema(
+      name = "inspectionPhone",
+      description = "送样人员电话",
+      requiredMode = Schema.RequiredMode.NOT_REQUIRED)
   @JsonProperty("inspectionPhone")
   public @Nullable String getInspectionPhone() {
     return inspectionPhone;
@@ -362,12 +384,12 @@ public class Contract {
   }
 
   /**
-   * Get witnessUnit
+   * 见证单位
    *
    * @return witnessUnit
    */
   @NotNull
-  @Schema(name = "witnessUnit", requiredMode = Schema.RequiredMode.REQUIRED)
+  @Schema(name = "witnessUnit", description = "见证单位", requiredMode = Schema.RequiredMode.REQUIRED)
   @JsonProperty("witnessUnit")
   public String getWitnessUnit() {
     return witnessUnit;
@@ -384,12 +406,12 @@ public class Contract {
   }
 
   /**
-   * Get witness
+   * 见证人
    *
    * @return witness
    */
   @NotNull
-  @Schema(name = "witness", requiredMode = Schema.RequiredMode.REQUIRED)
+  @Schema(name = "witness", description = "见证人", requiredMode = Schema.RequiredMode.REQUIRED)
   @JsonProperty("witness")
   public String getWitness() {
     return witness;
@@ -406,11 +428,14 @@ public class Contract {
   }
 
   /**
-   * Get witnessPhone
+   * 见证人电话
    *
    * @return witnessPhone
    */
-  @Schema(name = "witnessPhone", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @Schema(
+      name = "witnessPhone",
+      description = "见证人电话",
+      requiredMode = Schema.RequiredMode.NOT_REQUIRED)
   @JsonProperty("witnessPhone")
   public @Nullable String getWitnessPhone() {
     return witnessPhone;
@@ -427,11 +452,14 @@ public class Contract {
   }
 
   /**
-   * Get contactPerson
+   * 联系人
    *
    * @return contactPerson
    */
-  @Schema(name = "contactPerson", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @Schema(
+      name = "contactPerson",
+      description = "联系人",
+      requiredMode = Schema.RequiredMode.NOT_REQUIRED)
   @JsonProperty("contactPerson")
   public @Nullable String getContactPerson() {
     return contactPerson;
@@ -448,11 +476,14 @@ public class Contract {
   }
 
   /**
-   * Get contactPhone
+   * 联系电话
    *
    * @return contactPhone
    */
-  @Schema(name = "contactPhone", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @Schema(
+      name = "contactPhone",
+      description = "联系电话",
+      requiredMode = Schema.RequiredMode.NOT_REQUIRED)
   @JsonProperty("contactPhone")
   public @Nullable String getContactPhone() {
     return contactPhone;
@@ -469,11 +500,14 @@ public class Contract {
   }
 
   /**
-   * Get entrustedDate
+   * 签订日期
    *
    * @return entrustedDate
    */
-  @Schema(name = "entrustedDate", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @Schema(
+      name = "entrustedDate",
+      description = "签订日期",
+      requiredMode = Schema.RequiredMode.NOT_REQUIRED)
   @JsonProperty("entrustedDate")
   public @Nullable String getEntrustedDate() {
     return entrustedDate;
@@ -490,13 +524,13 @@ public class Contract {
   }
 
   /**
-   * Get status
+   * 合同状态
    *
    * @return status
    */
   @NotNull
   @Valid
-  @Schema(name = "status", requiredMode = Schema.RequiredMode.REQUIRED)
+  @Schema(name = "status", description = "合同状态", requiredMode = Schema.RequiredMode.REQUIRED)
   @JsonProperty("status")
   public ContractStatus getStatus() {
     return status;
@@ -513,12 +547,12 @@ public class Contract {
   }
 
   /**
-   * Get createdAt
+   * 创建时间
    *
    * @return createdAt
    */
   @NotNull
-  @Schema(name = "createdAt", requiredMode = Schema.RequiredMode.REQUIRED)
+  @Schema(name = "createdAt", description = "创建时间", requiredMode = Schema.RequiredMode.REQUIRED)
   @JsonProperty("createdAt")
   public String getCreatedAt() {
     return createdAt;
@@ -535,12 +569,12 @@ public class Contract {
   }
 
   /**
-   * Get updatedAt
+   * 更新时间
    *
    * @return updatedAt
    */
   @NotNull
-  @Schema(name = "updatedAt", requiredMode = Schema.RequiredMode.REQUIRED)
+  @Schema(name = "updatedAt", description = "更新时间", requiredMode = Schema.RequiredMode.REQUIRED)
   @JsonProperty("updatedAt")
   public String getUpdatedAt() {
     return updatedAt;

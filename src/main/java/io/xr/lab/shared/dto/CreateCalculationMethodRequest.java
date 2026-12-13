@@ -10,7 +10,10 @@ import java.util.*;
 import java.util.Objects;
 import org.springframework.lang.Nullable;
 
-/** CreateCalculationMethodRequest */
+/** 创建计算方法请求（复合主键两键必填；algorithmType 缺省由服务端定） */
+@Schema(
+    name = "CreateCalculationMethodRequest",
+    description = "创建计算方法请求（复合主键两键必填；algorithmType 缺省由服务端定）")
 @Generated(
     value = "org.openapitools.codegen.languages.SpringCodegen",
     comments = "Generator version: 7.24.0")

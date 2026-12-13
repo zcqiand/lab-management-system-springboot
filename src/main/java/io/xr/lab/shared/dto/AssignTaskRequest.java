@@ -9,7 +9,8 @@ import java.util.*;
 import java.util.Objects;
 import org.springframework.lang.Nullable;
 
-/** AssignTaskRequest */
+/** 任务分配请求（分配/改派检测负责人） */
+@Schema(name = "AssignTaskRequest", description = "任务分配请求（分配/改派检测负责人）")
 @Generated(
     value = "org.openapitools.codegen.languages.SpringCodegen",
     comments = "Generator version: 7.24.0")
@@ -30,11 +31,14 @@ public class AssignTaskRequest {
   }
 
   /**
-   * Get assigneeId
+   * 负责人 ID
    *
    * @return assigneeId
    */
-  @Schema(name = "assigneeId", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @Schema(
+      name = "assigneeId",
+      description = "负责人 ID",
+      requiredMode = Schema.RequiredMode.NOT_REQUIRED)
   @JsonProperty("assigneeId")
   public @Nullable String getAssigneeId() {
     return assigneeId;
@@ -51,11 +55,14 @@ public class AssignTaskRequest {
   }
 
   /**
-   * Get assigneeName
+   * 负责人姓名
    *
    * @return assigneeName
    */
-  @Schema(name = "assigneeName", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @Schema(
+      name = "assigneeName",
+      description = "负责人姓名",
+      requiredMode = Schema.RequiredMode.NOT_REQUIRED)
   @JsonProperty("assigneeName")
   public @Nullable String getAssigneeName() {
     return assigneeName;
@@ -72,11 +79,14 @@ public class AssignTaskRequest {
   }
 
   /**
-   * Get plannedTestDate
+   * 计划检测日期
    *
    * @return plannedTestDate
    */
-  @Schema(name = "plannedTestDate", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @Schema(
+      name = "plannedTestDate",
+      description = "计划检测日期",
+      requiredMode = Schema.RequiredMode.NOT_REQUIRED)
   @JsonProperty("plannedTestDate")
   public @Nullable String getPlannedTestDate() {
     return plannedTestDate;

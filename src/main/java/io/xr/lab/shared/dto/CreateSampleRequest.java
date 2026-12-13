@@ -11,7 +11,8 @@ import java.util.Map;
 import java.util.Objects;
 import org.springframework.lang.Nullable;
 
-/** CreateSampleRequest */
+/** 创建样品请求（字段语义同 Sample 实体） */
+@Schema(name = "CreateSampleRequest", description = "创建样品请求（字段语义同 Sample 实体）")
 @Generated(
     value = "org.openapitools.codegen.languages.SpringCodegen",
     comments = "Generator version: 7.24.0")

@@ -6,7 +6,7 @@ import jakarta.annotation.Generated;
 import jakarta.validation.constraints.*;
 import java.util.*;
 
-/** Gets or Sets FlowStatus */
+/** 试验流程 8 阶段状态 */
 @Generated(
     value = "org.openapitools.codegen.languages.SpringCodegen",
     comments = "Generator version: 7.24.0")

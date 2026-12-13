@@ -12,7 +12,8 @@ import java.util.List;
 import java.util.Objects;
 import org.springframework.lang.Nullable;
 
-/** UpdateSampleReceiptRequest */
+/** 更新接样单请求（仅传字段更新，未传字段保持不变） */
+@Schema(name = "UpdateSampleReceiptRequest", description = "更新接样单请求（仅传字段更新，未传字段保持不变）")
 @Generated(
     value = "org.openapitools.codegen.languages.SpringCodegen",
     comments = "Generator version: 7.24.0")

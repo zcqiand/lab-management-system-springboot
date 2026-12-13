@@ -9,7 +9,8 @@ import java.util.*;
 import java.util.Objects;
 import org.springframework.lang.Nullable;
 
-/** InspectionReportName */
+/** 报告名称（检测报告模板的字典条目，接样单 categoryCode 引用） */
+@Schema(name = "InspectionReportName", description = "报告名称（检测报告模板的字典条目，接样单 categoryCode 引用）")
 @Generated(
     value = "org.openapitools.codegen.languages.SpringCodegen",
     comments = "Generator version: 7.24.0")
@@ -57,12 +58,12 @@ public class InspectionReportName {
   }
 
   /**
-   * Get code
+   * 报告名称 code（主键）
    *
    * @return code
    */
   @NotNull
-  @Schema(name = "code", requiredMode = Schema.RequiredMode.REQUIRED)
+  @Schema(name = "code", description = "报告名称 code（主键）", requiredMode = Schema.RequiredMode.REQUIRED)
   @JsonProperty("code")
   public String getCode() {
     return code;
@@ -79,12 +80,12 @@ public class InspectionReportName {
   }
 
   /**
-   * Get name
+   * 报告名称简称
    *
    * @return name
    */
   @NotNull
-  @Schema(name = "name", requiredMode = Schema.RequiredMode.REQUIRED)
+  @Schema(name = "name", description = "报告名称简称", requiredMode = Schema.RequiredMode.REQUIRED)
   @JsonProperty("name")
   public String getName() {
     return name;
@@ -101,11 +102,11 @@ public class InspectionReportName {
   }
 
   /**
-   * Get fullName
+   * 报告全称
    *
    * @return fullName
    */
-  @Schema(name = "fullName", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @Schema(name = "fullName", description = "报告全称", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
   @JsonProperty("fullName")
   public @Nullable String getFullName() {
     return fullName;
@@ -122,11 +123,14 @@ public class InspectionReportName {
   }
 
   /**
-   * Get templatePath
+   * 报告模板路径
    *
    * @return templatePath
    */
-  @Schema(name = "templatePath", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @Schema(
+      name = "templatePath",
+      description = "报告模板路径",
+      requiredMode = Schema.RequiredMode.NOT_REQUIRED)
   @JsonProperty("templatePath")
   public @Nullable String getTemplatePath() {
     return templatePath;
@@ -143,11 +147,14 @@ public class InspectionReportName {
   }
 
   /**
-   * Get summaryName
+   * 汇总表用名称
    *
    * @return summaryName
    */
-  @Schema(name = "summaryName", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @Schema(
+      name = "summaryName",
+      description = "汇总表用名称",
+      requiredMode = Schema.RequiredMode.NOT_REQUIRED)
   @JsonProperty("summaryName")
   public @Nullable String getSummaryName() {
     return summaryName;
@@ -164,11 +171,11 @@ public class InspectionReportName {
   }
 
   /**
-   * Get description
+   * 描述
    *
    * @return description
    */
-  @Schema(name = "description", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @Schema(name = "description", description = "描述", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
   @JsonProperty("description")
   public @Nullable String getDescription() {
     return description;
@@ -185,12 +192,12 @@ public class InspectionReportName {
   }
 
   /**
-   * Get sortOrder
+   * 排序号
    *
    * @return sortOrder
    */
   @NotNull
-  @Schema(name = "sortOrder", requiredMode = Schema.RequiredMode.REQUIRED)
+  @Schema(name = "sortOrder", description = "排序号", requiredMode = Schema.RequiredMode.REQUIRED)
   @JsonProperty("sortOrder")
   public Integer getSortOrder() {
     return sortOrder;
@@ -207,12 +214,12 @@ public class InspectionReportName {
   }
 
   /**
-   * Get createdAt
+   * 创建时间
    *
    * @return createdAt
    */
   @NotNull
-  @Schema(name = "createdAt", requiredMode = Schema.RequiredMode.REQUIRED)
+  @Schema(name = "createdAt", description = "创建时间", requiredMode = Schema.RequiredMode.REQUIRED)
   @JsonProperty("createdAt")
   public String getCreatedAt() {
     return createdAt;
@@ -229,12 +236,12 @@ public class InspectionReportName {
   }
 
   /**
-   * Get updatedAt
+   * 更新时间
    *
    * @return updatedAt
    */
   @NotNull
-  @Schema(name = "updatedAt", requiredMode = Schema.RequiredMode.REQUIRED)
+  @Schema(name = "updatedAt", description = "更新时间", requiredMode = Schema.RequiredMode.REQUIRED)
   @JsonProperty("updatedAt")
   public String getUpdatedAt() {
     return updatedAt;

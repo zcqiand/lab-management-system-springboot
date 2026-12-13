@@ -9,7 +9,8 @@ import java.util.*;
 import java.util.Objects;
 import org.springframework.lang.Nullable;
 
-/** ReportNameParameterLink */
+/** 报告名称↔参数关联行 */
+@Schema(name = "ReportNameParameterLink", description = "报告名称↔参数关联行")
 @Generated(
     value = "org.openapitools.codegen.languages.SpringCodegen",
     comments = "Generator version: 7.24.0")
@@ -38,12 +39,15 @@ public class ReportNameParameterLink {
   }
 
   /**
-   * Get reportNameCode
+   * 报告名称 code
    *
    * @return reportNameCode
    */
   @NotNull
-  @Schema(name = "reportNameCode", requiredMode = Schema.RequiredMode.REQUIRED)
+  @Schema(
+      name = "reportNameCode",
+      description = "报告名称 code",
+      requiredMode = Schema.RequiredMode.REQUIRED)
   @JsonProperty("reportNameCode")
   public String getReportNameCode() {
     return reportNameCode;
@@ -60,12 +64,15 @@ public class ReportNameParameterLink {
   }
 
   /**
-   * Get inspectionParameterCode
+   * 检测参数 code
    *
    * @return inspectionParameterCode
    */
   @NotNull
-  @Schema(name = "inspectionParameterCode", requiredMode = Schema.RequiredMode.REQUIRED)
+  @Schema(
+      name = "inspectionParameterCode",
+      description = "检测参数 code",
+      requiredMode = Schema.RequiredMode.REQUIRED)
   @JsonProperty("inspectionParameterCode")
   public String getInspectionParameterCode() {
     return inspectionParameterCode;
@@ -82,11 +89,11 @@ public class ReportNameParameterLink {
   }
 
   /**
-   * Get remark
+   * 备注
    *
    * @return remark
    */
-  @Schema(name = "remark", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @Schema(name = "remark", description = "备注", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
   @JsonProperty("remark")
   public @Nullable String getRemark() {
     return remark;

@@ -11,7 +11,8 @@ import java.util.Map;
 import java.util.Objects;
 import org.springframework.lang.Nullable;
 
-/** ParamInterface */
+/** 参数界面（检测参数的动态采集表单定义，schema 驱动） */
+@Schema(name = "ParamInterface", description = "参数界面（检测参数的动态采集表单定义，schema 驱动）")
 @Generated(
     value = "org.openapitools.codegen.languages.SpringCodegen",
     comments = "Generator version: 7.24.0")
@@ -52,12 +53,15 @@ public class ParamInterface {
   }
 
   /**
-   * Get code
+   * 界面 code（主键）界面 code（主键）
    *
    * @return code
    */
   @NotNull
-  @Schema(name = "code", requiredMode = Schema.RequiredMode.REQUIRED)
+  @Schema(
+      name = "code",
+      description = "界面 code（主键）界面 code（主键）",
+      requiredMode = Schema.RequiredMode.REQUIRED)
   @JsonProperty("code")
   public String getCode() {
     return code;
@@ -74,11 +78,11 @@ public class ParamInterface {
   }
 
   /**
-   * Get name
+   * 界面名称
    *
    * @return name
    */
-  @Schema(name = "name", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @Schema(name = "name", description = "界面名称", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
   @JsonProperty("name")
   public @Nullable String getName() {
     return name;
@@ -95,11 +99,11 @@ public class ParamInterface {
   }
 
   /**
-   * Get description
+   * 描述
    *
    * @return description
    */
-  @Schema(name = "description", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @Schema(name = "description", description = "描述", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
   @JsonProperty("description")
   public @Nullable String getDescription() {
     return description;
@@ -173,12 +177,12 @@ public class ParamInterface {
   }
 
   /**
-   * Get createdAt
+   * 创建时间
    *
    * @return createdAt
    */
   @NotNull
-  @Schema(name = "createdAt", requiredMode = Schema.RequiredMode.REQUIRED)
+  @Schema(name = "createdAt", description = "创建时间", requiredMode = Schema.RequiredMode.REQUIRED)
   @JsonProperty("createdAt")
   public String getCreatedAt() {
     return createdAt;
@@ -195,12 +199,12 @@ public class ParamInterface {
   }
 
   /**
-   * Get updatedAt
+   * 更新时间
    *
    * @return updatedAt
    */
   @NotNull
-  @Schema(name = "updatedAt", requiredMode = Schema.RequiredMode.REQUIRED)
+  @Schema(name = "updatedAt", description = "更新时间", requiredMode = Schema.RequiredMode.REQUIRED)
   @JsonProperty("updatedAt")
   public String getUpdatedAt() {
     return updatedAt;

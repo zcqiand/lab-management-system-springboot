@@ -10,7 +10,8 @@ import java.util.*;
 import java.util.Objects;
 import org.springframework.lang.Nullable;
 
-/** FlowActionResult */
+/** 流程批量动作逐单结果 */
+@Schema(name = "FlowActionResult", description = "流程批量动作逐单结果")
 @Generated(
     value = "org.openapitools.codegen.languages.SpringCodegen",
     comments = "Generator version: 7.24.0")
@@ -42,12 +43,12 @@ public class FlowActionResult {
   }
 
   /**
-   * Get id
+   * 接样单 ID
    *
    * @return id
    */
   @NotNull
-  @Schema(name = "id", requiredMode = Schema.RequiredMode.REQUIRED)
+  @Schema(name = "id", description = "接样单 ID", requiredMode = Schema.RequiredMode.REQUIRED)
   @JsonProperty("id")
   public String getId() {
     return id;
@@ -64,12 +65,12 @@ public class FlowActionResult {
   }
 
   /**
-   * Get ok
+   * 本单动作是否成功
    *
    * @return ok
    */
   @NotNull
-  @Schema(name = "ok", requiredMode = Schema.RequiredMode.REQUIRED)
+  @Schema(name = "ok", description = "本单动作是否成功", requiredMode = Schema.RequiredMode.REQUIRED)
   @JsonProperty("ok")
   public Boolean getOk() {
     return ok;
@@ -86,11 +87,14 @@ public class FlowActionResult {
   }
 
   /**
-   * Get message
+   * 失败原因（ok=false 时给出）
    *
    * @return message
    */
-  @Schema(name = "message", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @Schema(
+      name = "message",
+      description = "失败原因（ok=false 时给出）",
+      requiredMode = Schema.RequiredMode.NOT_REQUIRED)
   @JsonProperty("message")
   public @Nullable String getMessage() {
     return message;
@@ -107,12 +111,15 @@ public class FlowActionResult {
   }
 
   /**
-   * Get flowStatus
+   * 动作后的流程状态
    *
    * @return flowStatus
    */
   @Valid
-  @Schema(name = "flowStatus", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @Schema(
+      name = "flowStatus",
+      description = "动作后的流程状态",
+      requiredMode = Schema.RequiredMode.NOT_REQUIRED)
   @JsonProperty("flowStatus")
   public @Nullable FlowStatus getFlowStatus() {
     return flowStatus;

@@ -6,11 +6,13 @@ import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.annotation.Generated;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.*;
+import java.math.BigDecimal;
 import java.util.*;
 import java.util.Objects;
 import org.springframework.lang.Nullable;
 
-/** UpdateTechnicalRequirementRequest */
+/** 更新技术要求请求（复合主键三键定位、不可改；仅传字段更新） */
+@Schema(name = "UpdateTechnicalRequirementRequest", description = "更新技术要求请求（复合主键三键定位、不可改；仅传字段更新）")
 @Generated(
     value = "org.openapitools.codegen.languages.SpringCodegen",
     comments = "Generator version: 7.24.0")
@@ -23,10 +25,10 @@ public class UpdateTechnicalRequirementRequest {
   private @Nullable RequirementValueType valueType;
 
   @JsonInclude(JsonInclude.Include.NON_NULL)
-  private @Nullable Integer minValue;
+  private @Nullable BigDecimal minValue;
 
   @JsonInclude(JsonInclude.Include.NON_NULL)
-  private @Nullable Integer maxValue;
+  private @Nullable BigDecimal maxValue;
 
   @JsonInclude(JsonInclude.Include.NON_NULL)
   private @Nullable String targetValue;
@@ -119,7 +121,7 @@ public class UpdateTechnicalRequirementRequest {
     this.valueType = valueType;
   }
 
-  public UpdateTechnicalRequirementRequest minValue(@Nullable Integer minValue) {
+  public UpdateTechnicalRequirementRequest minValue(@Nullable BigDecimal minValue) {
     this.minValue = minValue;
     return this;
   }
@@ -129,18 +131,19 @@ public class UpdateTechnicalRequirementRequest {
    *
    * @return minValue
    */
+  @Valid
   @Schema(name = "minValue", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
   @JsonProperty("minValue")
-  public @Nullable Integer getMinValue() {
+  public @Nullable BigDecimal getMinValue() {
     return minValue;
   }
 
   @JsonProperty("minValue")
-  public void setMinValue(@Nullable Integer minValue) {
+  public void setMinValue(@Nullable BigDecimal minValue) {
     this.minValue = minValue;
   }
 
-  public UpdateTechnicalRequirementRequest maxValue(@Nullable Integer maxValue) {
+  public UpdateTechnicalRequirementRequest maxValue(@Nullable BigDecimal maxValue) {
     this.maxValue = maxValue;
     return this;
   }
@@ -150,14 +153,15 @@ public class UpdateTechnicalRequirementRequest {
    *
    * @return maxValue
    */
+  @Valid
   @Schema(name = "maxValue", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
   @JsonProperty("maxValue")
-  public @Nullable Integer getMaxValue() {
+  public @Nullable BigDecimal getMaxValue() {
     return maxValue;
   }
 
   @JsonProperty("maxValue")
-  public void setMaxValue(@Nullable Integer maxValue) {
+  public void setMaxValue(@Nullable BigDecimal maxValue) {
     this.maxValue = maxValue;
   }
 

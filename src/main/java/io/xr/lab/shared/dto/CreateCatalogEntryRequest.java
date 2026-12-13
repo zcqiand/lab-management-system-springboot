@@ -9,7 +9,10 @@ import java.util.*;
 import java.util.Objects;
 import org.springframework.lang.Nullable;
 
-/** CreateCatalogEntryRequest */
+/** 四码表通用创建请求（brand/model/spec/grade 四表同构复用） */
+@Schema(
+    name = "CreateCatalogEntryRequest",
+    description = "四码表通用创建请求（brand/model/spec/grade 四表同构复用）")
 @Generated(
     value = "org.openapitools.codegen.languages.SpringCodegen",
     comments = "Generator version: 7.24.0")

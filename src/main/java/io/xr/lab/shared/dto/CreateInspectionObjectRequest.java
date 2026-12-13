@@ -9,7 +9,8 @@ import java.util.*;
 import java.util.Objects;
 import org.springframework.lang.Nullable;
 
-/** CreateInspectionObjectRequest */
+/** 创建检测项目请求（字段语义同 InspectionObject 实体） */
+@Schema(name = "CreateInspectionObjectRequest", description = "创建检测项目请求（字段语义同 InspectionObject 实体）")
 @Generated(
     value = "org.openapitools.codegen.languages.SpringCodegen",
     comments = "Generator version: 7.24.0")

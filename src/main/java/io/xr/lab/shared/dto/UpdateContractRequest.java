@@ -10,7 +10,8 @@ import java.util.*;
 import java.util.Objects;
 import org.springframework.lang.Nullable;
 
-/** UpdateContractRequest */
+/** 更新合同请求（仅传字段更新，未传字段保持不变） */
+@Schema(name = "UpdateContractRequest", description = "更新合同请求（仅传字段更新，未传字段保持不变）")
 @Generated(
     value = "org.openapitools.codegen.languages.SpringCodegen",
     comments = "Generator version: 7.24.0")

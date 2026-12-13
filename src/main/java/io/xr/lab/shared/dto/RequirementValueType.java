@@ -6,7 +6,7 @@ import jakarta.annotation.Generated;
 import jakarta.validation.constraints.*;
 import java.util.*;
 
-/** Gets or Sets RequirementValueType */
+/** 技术要求值类型 */
 @Generated(
     value = "org.openapitools.codegen.languages.SpringCodegen",
     comments = "Generator version: 7.24.0")

@@ -8,7 +8,8 @@ import java.util.*;
 import java.util.Objects;
 import org.springframework.lang.Nullable;
 
-/** StandardParameterLink */
+/** 标准↔参数关联行（该标准下定义的参数） */
+@Schema(name = "StandardParameterLink", description = "标准↔参数关联行（该标准下定义的参数）")
 @Generated(
     value = "org.openapitools.codegen.languages.SpringCodegen",
     comments = "Generator version: 7.24.0")
@@ -34,12 +35,15 @@ public class StandardParameterLink {
   }
 
   /**
-   * Get inspectionStandardCode
+   * 检测标准 code
    *
    * @return inspectionStandardCode
    */
   @NotNull
-  @Schema(name = "inspectionStandardCode", requiredMode = Schema.RequiredMode.REQUIRED)
+  @Schema(
+      name = "inspectionStandardCode",
+      description = "检测标准 code",
+      requiredMode = Schema.RequiredMode.REQUIRED)
   @JsonProperty("inspectionStandardCode")
   public String getInspectionStandardCode() {
     return inspectionStandardCode;
@@ -56,12 +60,15 @@ public class StandardParameterLink {
   }
 
   /**
-   * Get inspectionParameterCode
+   * 检测参数 code
    *
    * @return inspectionParameterCode
    */
   @NotNull
-  @Schema(name = "inspectionParameterCode", requiredMode = Schema.RequiredMode.REQUIRED)
+  @Schema(
+      name = "inspectionParameterCode",
+      description = "检测参数 code",
+      requiredMode = Schema.RequiredMode.REQUIRED)
   @JsonProperty("inspectionParameterCode")
   public String getInspectionParameterCode() {
     return inspectionParameterCode;

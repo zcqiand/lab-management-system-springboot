@@ -6,7 +6,7 @@ import jakarta.annotation.Generated;
 import jakarta.validation.constraints.*;
 import java.util.*;
 
-/** Gets or Sets InspectionStandardRole */
+/** 检测标准角色（检测依据 / 判定依据） */
 @Generated(
     value = "org.openapitools.codegen.languages.SpringCodegen",
     comments = "Generator version: 7.24.0")

@@ -5,6 +5,9 @@
 
 ## [Unreleased]
 
+- chore(shared): 同步契约镜像——四码表 tenantId 摘键 + models 中文 @doc 补齐（shared 8546aa6..4d42191 随批）；
+  随跳段带入 techreq decimal DTO 镜像（minValue/maxValue Integer→BigDecimal，entity 侧已先行），
+  `TechnicalRequirementMapper` 拆 Integer 换算桥（toEntityDecimal/toDtoInt）改直传
 - fix(auth+summary): **1.B⑯ 三缺陷批② refresh 租户保留链（2026-12-10，六仓回放第三仓，nextjs 6517279 / rails c2e263b / fastapi 03aad82 镜像）+ todayTestCount created_at 桶时区窗翻案**——
   修前 RT 不嵌 tenant_id（`LabJwtSigner.issueRefresh` 两参，claim 恒空）+ refresh 只读 RT claim：
   每次刷新静默重置回快照首租户（switch-tenant 已选租户被冲掉）。修复五面：

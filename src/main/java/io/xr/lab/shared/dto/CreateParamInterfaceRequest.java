@@ -11,7 +11,8 @@ import java.util.Map;
 import java.util.Objects;
 import org.springframework.lang.Nullable;
 
-/** CreateParamInterfaceRequest */
+/** 创建参数界面请求（字段语义同 ParamInterface 实体） */
+@Schema(name = "CreateParamInterfaceRequest", description = "创建参数界面请求（字段语义同 ParamInterface 实体）")
 @Generated(
     value = "org.openapitools.codegen.languages.SpringCodegen",
     comments = "Generator version: 7.24.0")

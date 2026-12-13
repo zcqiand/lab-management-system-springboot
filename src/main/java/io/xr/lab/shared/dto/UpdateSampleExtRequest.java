@@ -10,7 +10,8 @@ import java.util.Map;
 import java.util.Objects;
 import org.springframework.lang.Nullable;
 
-/** UpdateSampleExtRequest */
+/** 样品扩展属性整体替换请求（PUT 语义：整体覆盖，非合并） */
+@Schema(name = "UpdateSampleExtRequest", description = "样品扩展属性整体替换请求（PUT 语义：整体覆盖，非合并）")
 @Generated(
     value = "org.openapitools.codegen.languages.SpringCodegen",
     comments = "Generator version: 7.24.0")

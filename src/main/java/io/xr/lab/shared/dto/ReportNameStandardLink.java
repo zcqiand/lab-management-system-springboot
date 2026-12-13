@@ -10,7 +10,8 @@ import java.util.*;
 import java.util.Objects;
 import org.springframework.lang.Nullable;
 
-/** ReportNameStandardLink */
+/** 报告名称↔标准关联行（role 区分检测/判定依据） */
+@Schema(name = "ReportNameStandardLink", description = "报告名称↔标准关联行（role 区分检测/判定依据）")
 @Generated(
     value = "org.openapitools.codegen.languages.SpringCodegen",
     comments = "Generator version: 7.24.0")
@@ -43,12 +44,15 @@ public class ReportNameStandardLink {
   }
 
   /**
-   * Get reportNameCode
+   * 报告名称 code
    *
    * @return reportNameCode
    */
   @NotNull
-  @Schema(name = "reportNameCode", requiredMode = Schema.RequiredMode.REQUIRED)
+  @Schema(
+      name = "reportNameCode",
+      description = "报告名称 code",
+      requiredMode = Schema.RequiredMode.REQUIRED)
   @JsonProperty("reportNameCode")
   public String getReportNameCode() {
     return reportNameCode;
@@ -65,12 +69,15 @@ public class ReportNameStandardLink {
   }
 
   /**
-   * Get inspectionStandardCode
+   * 检测标准 code
    *
    * @return inspectionStandardCode
    */
   @NotNull
-  @Schema(name = "inspectionStandardCode", requiredMode = Schema.RequiredMode.REQUIRED)
+  @Schema(
+      name = "inspectionStandardCode",
+      description = "检测标准 code",
+      requiredMode = Schema.RequiredMode.REQUIRED)
   @JsonProperty("inspectionStandardCode")
   public String getInspectionStandardCode() {
     return inspectionStandardCode;
@@ -87,13 +94,13 @@ public class ReportNameStandardLink {
   }
 
   /**
-   * Get role
+   * 标准角色
    *
    * @return role
    */
   @NotNull
   @Valid
-  @Schema(name = "role", requiredMode = Schema.RequiredMode.REQUIRED)
+  @Schema(name = "role", description = "标准角色", requiredMode = Schema.RequiredMode.REQUIRED)
   @JsonProperty("role")
   public InspectionStandardRole getRole() {
     return role;
@@ -110,11 +117,11 @@ public class ReportNameStandardLink {
   }
 
   /**
-   * Get remark
+   * 备注
    *
    * @return remark
    */
-  @Schema(name = "remark", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @Schema(name = "remark", description = "备注", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
   @JsonProperty("remark")
   public @Nullable String getRemark() {
     return remark;

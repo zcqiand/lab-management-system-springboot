@@ -11,7 +11,8 @@ import java.util.Map;
 import java.util.Objects;
 import org.springframework.lang.Nullable;
 
-/** TestRecord */
+/** 检测记录（样品 × 检测参数一条实测记录，动态表单采集原值落 ext） */
+@Schema(name = "TestRecord", description = "检测记录（样品 × 检测参数一条实测记录，动态表单采集原值落 ext）")
 @Generated(
     value = "org.openapitools.codegen.languages.SpringCodegen",
     comments = "Generator version: 7.24.0")
@@ -73,12 +74,12 @@ public class TestRecord {
   }
 
   /**
-   * Get id
+   * 记录 ID
    *
    * @return id
    */
   @NotNull
-  @Schema(name = "id", requiredMode = Schema.RequiredMode.REQUIRED)
+  @Schema(name = "id", description = "记录 ID", requiredMode = Schema.RequiredMode.REQUIRED)
   @JsonProperty("id")
   public String getId() {
     return id;
@@ -95,12 +96,12 @@ public class TestRecord {
   }
 
   /**
-   * Get tenantId
+   * 租户 ID
    *
    * @return tenantId
    */
   @NotNull
-  @Schema(name = "tenantId", requiredMode = Schema.RequiredMode.REQUIRED)
+  @Schema(name = "tenantId", description = "租户 ID", requiredMode = Schema.RequiredMode.REQUIRED)
   @JsonProperty("tenantId")
   public String getTenantId() {
     return tenantId;
@@ -117,12 +118,15 @@ public class TestRecord {
   }
 
   /**
-   * Get sampleId
+   * 所属样品 ID（逻辑 FK → samples）
    *
    * @return sampleId
    */
   @NotNull
-  @Schema(name = "sampleId", requiredMode = Schema.RequiredMode.REQUIRED)
+  @Schema(
+      name = "sampleId",
+      description = "所属样品 ID（逻辑 FK → samples）",
+      requiredMode = Schema.RequiredMode.REQUIRED)
   @JsonProperty("sampleId")
   public String getSampleId() {
     return sampleId;
@@ -139,12 +143,15 @@ public class TestRecord {
   }
 
   /**
-   * Get parameterCode
+   * 检测参数 code（逻辑引用 M06，不强制）
    *
    * @return parameterCode
    */
   @NotNull
-  @Schema(name = "parameterCode", requiredMode = Schema.RequiredMode.REQUIRED)
+  @Schema(
+      name = "parameterCode",
+      description = "检测参数 code（逻辑引用 M06，不强制）",
+      requiredMode = Schema.RequiredMode.REQUIRED)
   @JsonProperty("parameterCode")
   public String getParameterCode() {
     return parameterCode;
@@ -161,11 +168,14 @@ public class TestRecord {
   }
 
   /**
-   * Get standardCode
+   * 检测依据标准 code（逻辑引用 M06，不强制）
    *
    * @return standardCode
    */
-  @Schema(name = "standardCode", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @Schema(
+      name = "standardCode",
+      description = "检测依据标准 code（逻辑引用 M06，不强制）",
+      requiredMode = Schema.RequiredMode.NOT_REQUIRED)
   @JsonProperty("standardCode")
   public @Nullable String getStandardCode() {
     return standardCode;
@@ -215,12 +225,15 @@ public class TestRecord {
   }
 
   /**
-   * Get requirement
+   * 技术要求快照（录入时点的要求文案，报告/列表直读）
    *
    * @return requirement
    */
   @NotNull
-  @Schema(name = "requirement", requiredMode = Schema.RequiredMode.REQUIRED)
+  @Schema(
+      name = "requirement",
+      description = "技术要求快照（录入时点的要求文案，报告/列表直读）",
+      requiredMode = Schema.RequiredMode.REQUIRED)
   @JsonProperty("requirement")
   public String getRequirement() {
     return requirement;
@@ -237,12 +250,12 @@ public class TestRecord {
   }
 
   /**
-   * Get result
+   * 实测结果快照
    *
    * @return result
    */
   @NotNull
-  @Schema(name = "result", requiredMode = Schema.RequiredMode.REQUIRED)
+  @Schema(name = "result", description = "实测结果快照", requiredMode = Schema.RequiredMode.REQUIRED)
   @JsonProperty("result")
   public String getResult() {
     return result;
@@ -259,11 +272,14 @@ public class TestRecord {
   }
 
   /**
-   * Get verdict
+   * 判定结论快照（自动/人工判定产物）
    *
    * @return verdict
    */
-  @Schema(name = "verdict", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @Schema(
+      name = "verdict",
+      description = "判定结论快照（自动/人工判定产物）",
+      requiredMode = Schema.RequiredMode.NOT_REQUIRED)
   @JsonProperty("verdict")
   public @Nullable String getVerdict() {
     return verdict;
@@ -280,12 +296,12 @@ public class TestRecord {
   }
 
   /**
-   * Get createdAt
+   * 创建时间
    *
    * @return createdAt
    */
   @NotNull
-  @Schema(name = "createdAt", requiredMode = Schema.RequiredMode.REQUIRED)
+  @Schema(name = "createdAt", description = "创建时间", requiredMode = Schema.RequiredMode.REQUIRED)
   @JsonProperty("createdAt")
   public String getCreatedAt() {
     return createdAt;
@@ -302,12 +318,12 @@ public class TestRecord {
   }
 
   /**
-   * Get updatedAt
+   * 更新时间
    *
    * @return updatedAt
    */
   @NotNull
-  @Schema(name = "updatedAt", requiredMode = Schema.RequiredMode.REQUIRED)
+  @Schema(name = "updatedAt", description = "更新时间", requiredMode = Schema.RequiredMode.REQUIRED)
   @JsonProperty("updatedAt")
   public String getUpdatedAt() {
     return updatedAt;

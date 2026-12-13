@@ -12,7 +12,10 @@ import java.util.List;
 import java.util.Objects;
 import org.springframework.lang.Nullable;
 
-/** CreateSampleReceiptRequest */
+/** 创建接样单请求（字段语义同 SampleReceipt 实体；流程状态由服务端初始化） */
+@Schema(
+    name = "CreateSampleReceiptRequest",
+    description = "创建接样单请求（字段语义同 SampleReceipt 实体；流程状态由服务端初始化）")
 @Generated(
     value = "org.openapitools.codegen.languages.SpringCodegen",
     comments = "Generator version: 7.24.0")

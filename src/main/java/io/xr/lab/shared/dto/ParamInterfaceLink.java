@@ -9,7 +9,8 @@ import java.util.*;
 import java.util.Objects;
 import org.springframework.lang.Nullable;
 
-/** ParamInterfaceLink */
+/** 参数↔界面关联行（可选挂报告名称与检测依据） */
+@Schema(name = "ParamInterfaceLink", description = "参数↔界面关联行（可选挂报告名称与检测依据）")
 @Generated(
     value = "org.openapitools.codegen.languages.SpringCodegen",
     comments = "Generator version: 7.24.0")
@@ -41,12 +42,15 @@ public class ParamInterfaceLink {
   }
 
   /**
-   * Get inspectionParameterCode
+   * 检测参数 code
    *
    * @return inspectionParameterCode
    */
   @NotNull
-  @Schema(name = "inspectionParameterCode", requiredMode = Schema.RequiredMode.REQUIRED)
+  @Schema(
+      name = "inspectionParameterCode",
+      description = "检测参数 code",
+      requiredMode = Schema.RequiredMode.REQUIRED)
   @JsonProperty("inspectionParameterCode")
   public String getInspectionParameterCode() {
     return inspectionParameterCode;
@@ -63,12 +67,15 @@ public class ParamInterfaceLink {
   }
 
   /**
-   * Get paramInterfaceCode
+   * 参数界面 code
    *
    * @return paramInterfaceCode
    */
   @NotNull
-  @Schema(name = "paramInterfaceCode", requiredMode = Schema.RequiredMode.REQUIRED)
+  @Schema(
+      name = "paramInterfaceCode",
+      description = "参数界面 code",
+      requiredMode = Schema.RequiredMode.REQUIRED)
   @JsonProperty("paramInterfaceCode")
   public String getParamInterfaceCode() {
     return paramInterfaceCode;
@@ -85,11 +92,14 @@ public class ParamInterfaceLink {
   }
 
   /**
-   * Get reportNameCode
+   * 关联报告名称 code（可空）
    *
    * @return reportNameCode
    */
-  @Schema(name = "reportNameCode", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @Schema(
+      name = "reportNameCode",
+      description = "关联报告名称 code（可空）",
+      requiredMode = Schema.RequiredMode.NOT_REQUIRED)
   @JsonProperty("reportNameCode")
   public @Nullable String getReportNameCode() {
     return reportNameCode;

@@ -11,7 +11,8 @@ import java.util.Map;
 import java.util.Objects;
 import org.springframework.lang.Nullable;
 
-/** CreateTestRecordRequest */
+/** 创建检测记录请求（字段语义同 TestRecord 实体） */
+@Schema(name = "CreateTestRecordRequest", description = "创建检测记录请求（字段语义同 TestRecord 实体）")
 @Generated(
     value = "org.openapitools.codegen.languages.SpringCodegen",
     comments = "Generator version: 7.24.0")

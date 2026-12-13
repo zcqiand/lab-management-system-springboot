@@ -11,7 +11,8 @@ import java.util.Map;
 import java.util.Objects;
 import org.springframework.lang.Nullable;
 
-/** UpdateReportNameInterfaceRequest */
+/** 更新报告名称界面请求（仅传字段更新；code 主键不可改） */
+@Schema(name = "UpdateReportNameInterfaceRequest", description = "更新报告名称界面请求（仅传字段更新；code 主键不可改）")
 @Generated(
     value = "org.openapitools.codegen.languages.SpringCodegen",
     comments = "Generator version: 7.24.0")

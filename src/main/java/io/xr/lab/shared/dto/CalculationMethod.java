@@ -10,7 +10,10 @@ import java.util.*;
 import java.util.Objects;
 import org.springframework.lang.Nullable;
 
-/** CalculationMethod */
+/** 检测对象 × 检测参数的计算方法（复合主键 inspectionObjectCode + inspectionParameterCode） */
+@Schema(
+    name = "CalculationMethod",
+    description = "检测对象 × 检测参数的计算方法（复合主键 inspectionObjectCode + inspectionParameterCode）")
 @Generated(
     value = "org.openapitools.codegen.languages.SpringCodegen",
     comments = "Generator version: 7.24.0")
@@ -69,12 +72,15 @@ public class CalculationMethod {
   }
 
   /**
-   * Get inspectionObjectCode
+   * 检测对象 code（复合主键之一）
    *
    * @return inspectionObjectCode
    */
   @NotNull
-  @Schema(name = "inspectionObjectCode", requiredMode = Schema.RequiredMode.REQUIRED)
+  @Schema(
+      name = "inspectionObjectCode",
+      description = "检测对象 code（复合主键之一）",
+      requiredMode = Schema.RequiredMode.REQUIRED)
   @JsonProperty("inspectionObjectCode")
   public String getInspectionObjectCode() {
     return inspectionObjectCode;
@@ -91,12 +97,15 @@ public class CalculationMethod {
   }
 
   /**
-   * Get inspectionParameterCode
+   * 检测参数 code（复合主键之一）
    *
    * @return inspectionParameterCode
    */
   @NotNull
-  @Schema(name = "inspectionParameterCode", requiredMode = Schema.RequiredMode.REQUIRED)
+  @Schema(
+      name = "inspectionParameterCode",
+      description = "检测参数 code（复合主键之一）",
+      requiredMode = Schema.RequiredMode.REQUIRED)
   @JsonProperty("inspectionParameterCode")
   public String getInspectionParameterCode() {
     return inspectionParameterCode;
@@ -113,11 +122,14 @@ public class CalculationMethod {
   }
 
   /**
-   * Get testingStandardCode
+   * 检测依据标准 code（选行键之一，可空）
    *
    * @return testingStandardCode
    */
-  @Schema(name = "testingStandardCode", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @Schema(
+      name = "testingStandardCode",
+      description = "检测依据标准 code（选行键之一，可空）",
+      requiredMode = Schema.RequiredMode.NOT_REQUIRED)
   @JsonProperty("testingStandardCode")
   public @Nullable String getTestingStandardCode() {
     return testingStandardCode;
@@ -134,13 +146,13 @@ public class CalculationMethod {
   }
 
   /**
-   * Get algorithmType
+   * 算法类型
    *
    * @return algorithmType
    */
   @NotNull
   @Valid
-  @Schema(name = "algorithmType", requiredMode = Schema.RequiredMode.REQUIRED)
+  @Schema(name = "algorithmType", description = "算法类型", requiredMode = Schema.RequiredMode.REQUIRED)
   @JsonProperty("algorithmType")
   public CalculationAlgorithmType getAlgorithmType() {
     return algorithmType;
@@ -157,11 +169,14 @@ public class CalculationMethod {
   }
 
   /**
-   * Get formula
+   * 公式表达式（algorithmType=formula 时使用）
    *
    * @return formula
    */
-  @Schema(name = "formula", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @Schema(
+      name = "formula",
+      description = "公式表达式（algorithmType=formula 时使用）",
+      requiredMode = Schema.RequiredMode.NOT_REQUIRED)
   @JsonProperty("formula")
   public @Nullable String getFormula() {
     return formula;
@@ -178,11 +193,14 @@ public class CalculationMethod {
   }
 
   /**
-   * Get conditions
+   * 适用条件（判定该计算方法是否命中的守卫表达式）
    *
    * @return conditions
    */
-  @Schema(name = "conditions", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @Schema(
+      name = "conditions",
+      description = "适用条件（判定该计算方法是否命中的守卫表达式）",
+      requiredMode = Schema.RequiredMode.NOT_REQUIRED)
   @JsonProperty("conditions")
   public @Nullable String getConditions() {
     return conditions;
@@ -199,11 +217,14 @@ public class CalculationMethod {
   }
 
   /**
-   * Get roundingRule
+   * 修约规则（展示/判定前的数值修约口径）
    *
    * @return roundingRule
    */
-  @Schema(name = "roundingRule", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @Schema(
+      name = "roundingRule",
+      description = "修约规则（展示/判定前的数值修约口径）",
+      requiredMode = Schema.RequiredMode.NOT_REQUIRED)
   @JsonProperty("roundingRule")
   public @Nullable String getRoundingRule() {
     return roundingRule;
@@ -220,11 +241,11 @@ public class CalculationMethod {
   }
 
   /**
-   * Get remark
+   * 备注
    *
    * @return remark
    */
-  @Schema(name = "remark", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @Schema(name = "remark", description = "备注", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
   @JsonProperty("remark")
   public @Nullable String getRemark() {
     return remark;
@@ -241,12 +262,12 @@ public class CalculationMethod {
   }
 
   /**
-   * Get sortOrder
+   * 排序号
    *
    * @return sortOrder
    */
   @NotNull
-  @Schema(name = "sortOrder", requiredMode = Schema.RequiredMode.REQUIRED)
+  @Schema(name = "sortOrder", description = "排序号", requiredMode = Schema.RequiredMode.REQUIRED)
   @JsonProperty("sortOrder")
   public Integer getSortOrder() {
     return sortOrder;
@@ -263,12 +284,12 @@ public class CalculationMethod {
   }
 
   /**
-   * Get createdAt
+   * 创建时间
    *
    * @return createdAt
    */
   @NotNull
-  @Schema(name = "createdAt", requiredMode = Schema.RequiredMode.REQUIRED)
+  @Schema(name = "createdAt", description = "创建时间", requiredMode = Schema.RequiredMode.REQUIRED)
   @JsonProperty("createdAt")
   public String getCreatedAt() {
     return createdAt;
@@ -285,12 +306,12 @@ public class CalculationMethod {
   }
 
   /**
-   * Get updatedAt
+   * 更新时间
    *
    * @return updatedAt
    */
   @NotNull
-  @Schema(name = "updatedAt", requiredMode = Schema.RequiredMode.REQUIRED)
+  @Schema(name = "updatedAt", description = "更新时间", requiredMode = Schema.RequiredMode.REQUIRED)
   @JsonProperty("updatedAt")
   public String getUpdatedAt() {
     return updatedAt;

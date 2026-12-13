@@ -10,7 +10,8 @@ import java.util.*;
 import java.util.Objects;
 import org.springframework.lang.Nullable;
 
-/** FlowHistoryEntry */
+/** 流程历史条目（flow_history jsonb 数组元素，append-only） */
+@Schema(name = "FlowHistoryEntry", description = "流程历史条目（flow_history jsonb 数组元素，append-only）")
 @Generated(
     value = "org.openapitools.codegen.languages.SpringCodegen",
     comments = "Generator version: 7.24.0")
@@ -49,13 +50,13 @@ public class FlowHistoryEntry {
   }
 
   /**
-   * Get action
+   * 动作类型
    *
    * @return action
    */
   @NotNull
   @Valid
-  @Schema(name = "action", requiredMode = Schema.RequiredMode.REQUIRED)
+  @Schema(name = "action", description = "动作类型", requiredMode = Schema.RequiredMode.REQUIRED)
   @JsonProperty("action")
   public FlowAction getAction() {
     return action;
@@ -72,13 +73,13 @@ public class FlowHistoryEntry {
   }
 
   /**
-   * Get from
+   * 动作前阶段
    *
    * @return from
    */
   @NotNull
   @Valid
-  @Schema(name = "from", requiredMode = Schema.RequiredMode.REQUIRED)
+  @Schema(name = "from", description = "动作前阶段", requiredMode = Schema.RequiredMode.REQUIRED)
   @JsonProperty("from")
   public FlowStatus getFrom() {
     return from;
@@ -95,13 +96,13 @@ public class FlowHistoryEntry {
   }
 
   /**
-   * Get to
+   * 动作后阶段
    *
    * @return to
    */
   @NotNull
   @Valid
-  @Schema(name = "to", requiredMode = Schema.RequiredMode.REQUIRED)
+  @Schema(name = "to", description = "动作后阶段", requiredMode = Schema.RequiredMode.REQUIRED)
   @JsonProperty("to")
   public FlowStatus getTo() {
     return to;
@@ -118,12 +119,12 @@ public class FlowHistoryEntry {
   }
 
   /**
-   * Get operator
+   * 操作人
    *
    * @return operator
    */
   @NotNull
-  @Schema(name = "operator", requiredMode = Schema.RequiredMode.REQUIRED)
+  @Schema(name = "operator", description = "操作人", requiredMode = Schema.RequiredMode.REQUIRED)
   @JsonProperty("operator")
   public String getOperator() {
     return operator;
@@ -140,12 +141,12 @@ public class FlowHistoryEntry {
   }
 
   /**
-   * Get at
+   * 动作时间
    *
    * @return at
    */
   @NotNull
-  @Schema(name = "at", requiredMode = Schema.RequiredMode.REQUIRED)
+  @Schema(name = "at", description = "动作时间", requiredMode = Schema.RequiredMode.REQUIRED)
   @JsonProperty("at")
   public String getAt() {
     return at;
@@ -162,11 +163,11 @@ public class FlowHistoryEntry {
   }
 
   /**
-   * Get reason
+   * 退回/撤回原因
    *
    * @return reason
    */
-  @Schema(name = "reason", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @Schema(name = "reason", description = "退回/撤回原因", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
   @JsonProperty("reason")
   public @Nullable String getReason() {
     return reason;

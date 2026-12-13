@@ -10,7 +10,8 @@ import java.util.*;
 import java.util.Objects;
 import org.springframework.lang.Nullable;
 
-/** UpdateInspectionParameterRequest */
+/** 更新检测参数请求（仅传字段更新；code 主键不可改） */
+@Schema(name = "UpdateInspectionParameterRequest", description = "更新检测参数请求（仅传字段更新；code 主键不可改）")
 @Generated(
     value = "org.openapitools.codegen.languages.SpringCodegen",
     comments = "Generator version: 7.24.0")

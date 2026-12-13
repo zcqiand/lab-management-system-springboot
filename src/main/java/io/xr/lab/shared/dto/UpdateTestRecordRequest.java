@@ -11,7 +11,8 @@ import java.util.Map;
 import java.util.Objects;
 import org.springframework.lang.Nullable;
 
-/** UpdateTestRecordRequest */
+/** 更新检测记录请求（仅传字段更新，未传字段保持不变） */
+@Schema(name = "UpdateTestRecordRequest", description = "更新检测记录请求（仅传字段更新，未传字段保持不变）")
 @Generated(
     value = "org.openapitools.codegen.languages.SpringCodegen",
     comments = "Generator version: 7.24.0")

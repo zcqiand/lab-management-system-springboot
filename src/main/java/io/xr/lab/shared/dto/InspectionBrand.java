@@ -9,15 +9,14 @@ import java.util.*;
 import java.util.Objects;
 import org.springframework.lang.Nullable;
 
-/** InspectionBrand */
+/** 品牌码表（M04 四码表之一） */
+@Schema(name = "InspectionBrand", description = "品牌码表（M04 四码表之一）")
 @Generated(
     value = "org.openapitools.codegen.languages.SpringCodegen",
     comments = "Generator version: 7.24.0")
 public class InspectionBrand {
 
   private String code;
-
-  private String tenantId;
 
   @JsonInclude(JsonInclude.Include.NON_NULL)
   private @Nullable String inspectionObjectCode;
@@ -39,14 +38,8 @@ public class InspectionBrand {
 
   /** Constructor with only required parameters */
   public InspectionBrand(
-      String code,
-      String tenantId,
-      String name,
-      Integer sortOrder,
-      String createdAt,
-      String updatedAt) {
+      String code, String name, Integer sortOrder, String createdAt, String updatedAt) {
     this.code = code;
-    this.tenantId = tenantId;
     this.name = name;
     this.sortOrder = sortOrder;
     this.createdAt = createdAt;
@@ -59,12 +52,12 @@ public class InspectionBrand {
   }
 
   /**
-   * Get code
+   * 品牌 code（主键）
    *
    * @return code
    */
   @NotNull
-  @Schema(name = "code", requiredMode = Schema.RequiredMode.REQUIRED)
+  @Schema(name = "code", description = "品牌 code（主键）", requiredMode = Schema.RequiredMode.REQUIRED)
   @JsonProperty("code")
   public String getCode() {
     return code;
@@ -75,39 +68,20 @@ public class InspectionBrand {
     this.code = code;
   }
 
-  public InspectionBrand tenantId(String tenantId) {
-    this.tenantId = tenantId;
-    return this;
-  }
-
-  /**
-   * Get tenantId
-   *
-   * @return tenantId
-   */
-  @NotNull
-  @Schema(name = "tenantId", requiredMode = Schema.RequiredMode.REQUIRED)
-  @JsonProperty("tenantId")
-  public String getTenantId() {
-    return tenantId;
-  }
-
-  @JsonProperty("tenantId")
-  public void setTenantId(String tenantId) {
-    this.tenantId = tenantId;
-  }
-
   public InspectionBrand inspectionObjectCode(@Nullable String inspectionObjectCode) {
     this.inspectionObjectCode = inspectionObjectCode;
     return this;
   }
 
   /**
-   * Get inspectionObjectCode
+   * 归属检测对象 code（逻辑 FK → inspection_objects，不强制）
    *
    * @return inspectionObjectCode
    */
-  @Schema(name = "inspectionObjectCode", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @Schema(
+      name = "inspectionObjectCode",
+      description = "归属检测对象 code（逻辑 FK → inspection_objects，不强制）",
+      requiredMode = Schema.RequiredMode.NOT_REQUIRED)
   @JsonProperty("inspectionObjectCode")
   public @Nullable String getInspectionObjectCode() {
     return inspectionObjectCode;
@@ -124,12 +98,12 @@ public class InspectionBrand {
   }
 
   /**
-   * Get name
+   * 品牌名称
    *
    * @return name
    */
   @NotNull
-  @Schema(name = "name", requiredMode = Schema.RequiredMode.REQUIRED)
+  @Schema(name = "name", description = "品牌名称", requiredMode = Schema.RequiredMode.REQUIRED)
   @JsonProperty("name")
   public String getName() {
     return name;
@@ -146,11 +120,11 @@ public class InspectionBrand {
   }
 
   /**
-   * Get remark
+   * 备注
    *
    * @return remark
    */
-  @Schema(name = "remark", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @Schema(name = "remark", description = "备注", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
   @JsonProperty("remark")
   public @Nullable String getRemark() {
     return remark;
@@ -167,12 +141,12 @@ public class InspectionBrand {
   }
 
   /**
-   * Get sortOrder
+   * 排序号
    *
    * @return sortOrder
    */
   @NotNull
-  @Schema(name = "sortOrder", requiredMode = Schema.RequiredMode.REQUIRED)
+  @Schema(name = "sortOrder", description = "排序号", requiredMode = Schema.RequiredMode.REQUIRED)
   @JsonProperty("sortOrder")
   public Integer getSortOrder() {
     return sortOrder;
@@ -189,12 +163,12 @@ public class InspectionBrand {
   }
 
   /**
-   * Get createdAt
+   * 创建时间
    *
    * @return createdAt
    */
   @NotNull
-  @Schema(name = "createdAt", requiredMode = Schema.RequiredMode.REQUIRED)
+  @Schema(name = "createdAt", description = "创建时间", requiredMode = Schema.RequiredMode.REQUIRED)
   @JsonProperty("createdAt")
   public String getCreatedAt() {
     return createdAt;
@@ -211,12 +185,12 @@ public class InspectionBrand {
   }
 
   /**
-   * Get updatedAt
+   * 更新时间
    *
    * @return updatedAt
    */
   @NotNull
-  @Schema(name = "updatedAt", requiredMode = Schema.RequiredMode.REQUIRED)
+  @Schema(name = "updatedAt", description = "更新时间", requiredMode = Schema.RequiredMode.REQUIRED)
   @JsonProperty("updatedAt")
   public String getUpdatedAt() {
     return updatedAt;
@@ -237,7 +211,6 @@ public class InspectionBrand {
     }
     InspectionBrand inspectionBrand = (InspectionBrand) o;
     return Objects.equals(this.code, inspectionBrand.code)
-        && Objects.equals(this.tenantId, inspectionBrand.tenantId)
         && Objects.equals(this.inspectionObjectCode, inspectionBrand.inspectionObjectCode)
         && Objects.equals(this.name, inspectionBrand.name)
         && Objects.equals(this.remark, inspectionBrand.remark)
@@ -248,8 +221,7 @@ public class InspectionBrand {
 
   @Override
   public int hashCode() {
-    return Objects.hash(
-        code, tenantId, inspectionObjectCode, name, remark, sortOrder, createdAt, updatedAt);
+    return Objects.hash(code, inspectionObjectCode, name, remark, sortOrder, createdAt, updatedAt);
   }
 
   @Override
@@ -257,7 +229,6 @@ public class InspectionBrand {
     StringBuilder sb = new StringBuilder();
     sb.append("class InspectionBrand {\n");
     sb.append("    code: ").append(toIndentedString(code)).append("\n");
-    sb.append("    tenantId: ").append(toIndentedString(tenantId)).append("\n");
     sb.append("    inspectionObjectCode: ")
         .append(toIndentedString(inspectionObjectCode))
         .append("\n");

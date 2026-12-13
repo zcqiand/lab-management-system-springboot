@@ -12,7 +12,8 @@ import java.util.List;
 import java.util.Objects;
 import org.springframework.lang.Nullable;
 
-/** SampleReceipt */
+/** 接样单（M03 流程主实体，试验流程 8 阶段状态机 + 报告字段并入） */
+@Schema(name = "SampleReceipt", description = "接样单（M03 流程主实体，试验流程 8 阶段状态机 + 报告字段并入）")
 @Generated(
     value = "org.openapitools.codegen.languages.SpringCodegen",
     comments = "Generator version: 7.24.0")
@@ -183,12 +184,12 @@ public class SampleReceipt {
   }
 
   /**
-   * Get id
+   * 接样单 ID
    *
    * @return id
    */
   @NotNull
-  @Schema(name = "id", requiredMode = Schema.RequiredMode.REQUIRED)
+  @Schema(name = "id", description = "接样单 ID", requiredMode = Schema.RequiredMode.REQUIRED)
   @JsonProperty("id")
   public String getId() {
     return id;
@@ -205,12 +206,12 @@ public class SampleReceipt {
   }
 
   /**
-   * Get tenantId
+   * 租户 ID
    *
    * @return tenantId
    */
   @NotNull
-  @Schema(name = "tenantId", requiredMode = Schema.RequiredMode.REQUIRED)
+  @Schema(name = "tenantId", description = "租户 ID", requiredMode = Schema.RequiredMode.REQUIRED)
   @JsonProperty("tenantId")
   public String getTenantId() {
     return tenantId;
@@ -227,12 +228,15 @@ public class SampleReceipt {
   }
 
   /**
-   * Get contractId
+   * 所属合同 ID（逻辑 FK → contracts）
    *
    * @return contractId
    */
   @NotNull
-  @Schema(name = "contractId", requiredMode = Schema.RequiredMode.REQUIRED)
+  @Schema(
+      name = "contractId",
+      description = "所属合同 ID（逻辑 FK → contracts）",
+      requiredMode = Schema.RequiredMode.REQUIRED)
   @JsonProperty("contractId")
   public String getContractId() {
     return contractId;
@@ -249,12 +253,15 @@ public class SampleReceipt {
   }
 
   /**
-   * Get commissionCode
+   * 委托编号
    *
    * @return commissionCode
    */
   @NotNull
-  @Schema(name = "commissionCode", requiredMode = Schema.RequiredMode.REQUIRED)
+  @Schema(
+      name = "commissionCode",
+      description = "委托编号",
+      requiredMode = Schema.RequiredMode.REQUIRED)
   @JsonProperty("commissionCode")
   public String getCommissionCode() {
     return commissionCode;
@@ -271,12 +278,15 @@ public class SampleReceipt {
   }
 
   /**
-   * Get commissionDate
+   * 委托日期
    *
    * @return commissionDate
    */
   @NotNull
-  @Schema(name = "commissionDate", requiredMode = Schema.RequiredMode.REQUIRED)
+  @Schema(
+      name = "commissionDate",
+      description = "委托日期",
+      requiredMode = Schema.RequiredMode.REQUIRED)
   @JsonProperty("commissionDate")
   public String getCommissionDate() {
     return commissionDate;
@@ -293,11 +303,14 @@ public class SampleReceipt {
   }
 
   /**
-   * Get commissionRegisterCode
+   * 委托登记编号
    *
    * @return commissionRegisterCode
    */
-  @Schema(name = "commissionRegisterCode", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @Schema(
+      name = "commissionRegisterCode",
+      description = "委托登记编号",
+      requiredMode = Schema.RequiredMode.NOT_REQUIRED)
   @JsonProperty("commissionRegisterCode")
   public @Nullable String getCommissionRegisterCode() {
     return commissionRegisterCode;
@@ -314,11 +327,14 @@ public class SampleReceipt {
   }
 
   /**
-   * Get commissionRegisterDate
+   * 委托登记日期
    *
    * @return commissionRegisterDate
    */
-  @Schema(name = "commissionRegisterDate", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @Schema(
+      name = "commissionRegisterDate",
+      description = "委托登记日期",
+      requiredMode = Schema.RequiredMode.NOT_REQUIRED)
   @JsonProperty("commissionRegisterDate")
   public @Nullable String getCommissionRegisterDate() {
     return commissionRegisterDate;
@@ -335,12 +351,15 @@ public class SampleReceipt {
   }
 
   /**
-   * Get categoryCode
+   * 检测类别 code（逻辑引用 M06 报告名称，不强制）
    *
    * @return categoryCode
    */
   @NotNull
-  @Schema(name = "categoryCode", requiredMode = Schema.RequiredMode.REQUIRED)
+  @Schema(
+      name = "categoryCode",
+      description = "检测类别 code（逻辑引用 M06 报告名称，不强制）",
+      requiredMode = Schema.RequiredMode.REQUIRED)
   @JsonProperty("categoryCode")
   public String getCategoryCode() {
     return categoryCode;
@@ -357,11 +376,14 @@ public class SampleReceipt {
   }
 
   /**
-   * Get projectName
+   * 工程名称
    *
    * @return projectName
    */
-  @Schema(name = "projectName", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @Schema(
+      name = "projectName",
+      description = "工程名称",
+      requiredMode = Schema.RequiredMode.NOT_REQUIRED)
   @JsonProperty("projectName")
   public @Nullable String getProjectName() {
     return projectName;
@@ -378,11 +400,14 @@ public class SampleReceipt {
   }
 
   /**
-   * Get clientUnit
+   * 委托单位
    *
    * @return clientUnit
    */
-  @Schema(name = "clientUnit", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @Schema(
+      name = "clientUnit",
+      description = "委托单位",
+      requiredMode = Schema.RequiredMode.NOT_REQUIRED)
   @JsonProperty("clientUnit")
   public @Nullable String getClientUnit() {
     return clientUnit;
@@ -399,11 +424,14 @@ public class SampleReceipt {
   }
 
   /**
-   * Get buildingUnit
+   * 建设单位
    *
    * @return buildingUnit
    */
-  @Schema(name = "buildingUnit", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @Schema(
+      name = "buildingUnit",
+      description = "建设单位",
+      requiredMode = Schema.RequiredMode.NOT_REQUIRED)
   @JsonProperty("buildingUnit")
   public @Nullable String getBuildingUnit() {
     return buildingUnit;
@@ -420,11 +448,14 @@ public class SampleReceipt {
   }
 
   /**
-   * Get supervisorUnit
+   * 监理单位
    *
    * @return supervisorUnit
    */
-  @Schema(name = "supervisorUnit", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @Schema(
+      name = "supervisorUnit",
+      description = "监理单位",
+      requiredMode = Schema.RequiredMode.NOT_REQUIRED)
   @JsonProperty("supervisorUnit")
   public @Nullable String getSupervisorUnit() {
     return supervisorUnit;
@@ -441,11 +472,14 @@ public class SampleReceipt {
   }
 
   /**
-   * Get constructionUnit
+   * 施工单位
    *
    * @return constructionUnit
    */
-  @Schema(name = "constructionUnit", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @Schema(
+      name = "constructionUnit",
+      description = "施工单位",
+      requiredMode = Schema.RequiredMode.NOT_REQUIRED)
   @JsonProperty("constructionUnit")
   public @Nullable String getConstructionUnit() {
     return constructionUnit;
@@ -462,11 +496,14 @@ public class SampleReceipt {
   }
 
   /**
-   * Get witnessUnit
+   * 见证单位
    *
    * @return witnessUnit
    */
-  @Schema(name = "witnessUnit", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @Schema(
+      name = "witnessUnit",
+      description = "见证单位",
+      requiredMode = Schema.RequiredMode.NOT_REQUIRED)
   @JsonProperty("witnessUnit")
   public @Nullable String getWitnessUnit() {
     return witnessUnit;
@@ -483,11 +520,14 @@ public class SampleReceipt {
   }
 
   /**
-   * Get samplingLocation
+   * 取样地点
    *
    * @return samplingLocation
    */
-  @Schema(name = "samplingLocation", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @Schema(
+      name = "samplingLocation",
+      description = "取样地点",
+      requiredMode = Schema.RequiredMode.NOT_REQUIRED)
   @JsonProperty("samplingLocation")
   public @Nullable String getSamplingLocation() {
     return samplingLocation;
@@ -504,11 +544,11 @@ public class SampleReceipt {
   }
 
   /**
-   * Get witness
+   * 见证人
    *
    * @return witness
    */
-  @Schema(name = "witness", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @Schema(name = "witness", description = "见证人", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
   @JsonProperty("witness")
   public @Nullable String getWitness() {
     return witness;
@@ -525,11 +565,14 @@ public class SampleReceipt {
   }
 
   /**
-   * Get witnessPhone
+   * 见证人电话
    *
    * @return witnessPhone
    */
-  @Schema(name = "witnessPhone", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @Schema(
+      name = "witnessPhone",
+      description = "见证人电话",
+      requiredMode = Schema.RequiredMode.NOT_REQUIRED)
   @JsonProperty("witnessPhone")
   public @Nullable String getWitnessPhone() {
     return witnessPhone;
@@ -546,11 +589,11 @@ public class SampleReceipt {
   }
 
   /**
-   * Get inspector
+   * 取样人
    *
    * @return inspector
    */
-  @Schema(name = "inspector", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @Schema(name = "inspector", description = "取样人", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
   @JsonProperty("inspector")
   public @Nullable String getInspector() {
     return inspector;
@@ -567,11 +610,14 @@ public class SampleReceipt {
   }
 
   /**
-   * Get inspectorPhone
+   * 取样人电话
    *
    * @return inspectorPhone
    */
-  @Schema(name = "inspectorPhone", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @Schema(
+      name = "inspectorPhone",
+      description = "取样人电话",
+      requiredMode = Schema.RequiredMode.NOT_REQUIRED)
   @JsonProperty("inspectorPhone")
   public @Nullable String getInspectorPhone() {
     return inspectorPhone;
@@ -588,12 +634,12 @@ public class SampleReceipt {
   }
 
   /**
-   * Get receivedBy
+   * 接样人
    *
    * @return receivedBy
    */
   @NotNull
-  @Schema(name = "receivedBy", requiredMode = Schema.RequiredMode.REQUIRED)
+  @Schema(name = "receivedBy", description = "接样人", requiredMode = Schema.RequiredMode.REQUIRED)
   @JsonProperty("receivedBy")
   public String getReceivedBy() {
     return receivedBy;
@@ -610,12 +656,12 @@ public class SampleReceipt {
   }
 
   /**
-   * Get sampleSource
+   * 样品来源
    *
    * @return sampleSource
    */
   @NotNull
-  @Schema(name = "sampleSource", requiredMode = Schema.RequiredMode.REQUIRED)
+  @Schema(name = "sampleSource", description = "样品来源", requiredMode = Schema.RequiredMode.REQUIRED)
   @JsonProperty("sampleSource")
   public String getSampleSource() {
     return sampleSource;
@@ -632,12 +678,15 @@ public class SampleReceipt {
   }
 
   /**
-   * Get testCategory
+   * 检测类别（业务分类文案）
    *
    * @return testCategory
    */
   @NotNull
-  @Schema(name = "testCategory", requiredMode = Schema.RequiredMode.REQUIRED)
+  @Schema(
+      name = "testCategory",
+      description = "检测类别（业务分类文案）",
+      requiredMode = Schema.RequiredMode.REQUIRED)
   @JsonProperty("testCategory")
   public String getTestCategory() {
     return testCategory;
@@ -654,11 +703,14 @@ public class SampleReceipt {
   }
 
   /**
-   * Get testEnvironment
+   * 检测环境
    *
    * @return testEnvironment
    */
-  @Schema(name = "testEnvironment", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @Schema(
+      name = "testEnvironment",
+      description = "检测环境",
+      requiredMode = Schema.RequiredMode.NOT_REQUIRED)
   @JsonProperty("testEnvironment")
   public @Nullable String getTestEnvironment() {
     return testEnvironment;
@@ -675,11 +727,14 @@ public class SampleReceipt {
   }
 
   /**
-   * Get mainEquipment
+   * 主要设备
    *
    * @return mainEquipment
    */
-  @Schema(name = "mainEquipment", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @Schema(
+      name = "mainEquipment",
+      description = "主要设备",
+      requiredMode = Schema.RequiredMode.NOT_REQUIRED)
   @JsonProperty("mainEquipment")
   public @Nullable String getMainEquipment() {
     return mainEquipment;
@@ -696,11 +751,14 @@ public class SampleReceipt {
   }
 
   /**
-   * Get testOperator
+   * 检测人员
    *
    * @return testOperator
    */
-  @Schema(name = "testOperator", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @Schema(
+      name = "testOperator",
+      description = "检测人员",
+      requiredMode = Schema.RequiredMode.NOT_REQUIRED)
   @JsonProperty("testOperator")
   public @Nullable String getTestOperator() {
     return testOperator;
@@ -717,11 +775,14 @@ public class SampleReceipt {
   }
 
   /**
-   * Get testStartDate
+   * 检测开始日期
    *
    * @return testStartDate
    */
-  @Schema(name = "testStartDate", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @Schema(
+      name = "testStartDate",
+      description = "检测开始日期",
+      requiredMode = Schema.RequiredMode.NOT_REQUIRED)
   @JsonProperty("testStartDate")
   public @Nullable String getTestStartDate() {
     return testStartDate;
@@ -738,11 +799,14 @@ public class SampleReceipt {
   }
 
   /**
-   * Get testEndDate
+   * 检测结束日期
    *
    * @return testEndDate
    */
-  @Schema(name = "testEndDate", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @Schema(
+      name = "testEndDate",
+      description = "检测结束日期",
+      requiredMode = Schema.RequiredMode.NOT_REQUIRED)
   @JsonProperty("testEndDate")
   public @Nullable String getTestEndDate() {
     return testEndDate;
@@ -759,11 +823,14 @@ public class SampleReceipt {
   }
 
   /**
-   * Get originalRecordNo
+   * 原始记录编号
    *
    * @return originalRecordNo
    */
-  @Schema(name = "originalRecordNo", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @Schema(
+      name = "originalRecordNo",
+      description = "原始记录编号",
+      requiredMode = Schema.RequiredMode.NOT_REQUIRED)
   @JsonProperty("originalRecordNo")
   public @Nullable String getOriginalRecordNo() {
     return originalRecordNo;
@@ -780,12 +847,15 @@ public class SampleReceipt {
   }
 
   /**
-   * Get retestMode
+   * 复验方式
    *
    * @return retestMode
    */
   @Valid
-  @Schema(name = "retestMode", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @Schema(
+      name = "retestMode",
+      description = "复验方式",
+      requiredMode = Schema.RequiredMode.NOT_REQUIRED)
   @JsonProperty("retestMode")
   public @Nullable RetestMode getRetestMode() {
     return retestMode;
@@ -802,11 +872,11 @@ public class SampleReceipt {
   }
 
   /**
-   * Get remark
+   * 备注
    *
    * @return remark
    */
-  @Schema(name = "remark", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @Schema(name = "remark", description = "备注", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
   @JsonProperty("remark")
   public @Nullable String getRemark() {
     return remark;
@@ -831,11 +901,14 @@ public class SampleReceipt {
   }
 
   /**
-   * Get judgmentBasis
+   * 判定依据标准 code 数组
    *
    * @return judgmentBasis
    */
-  @Schema(name = "judgmentBasis", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @Schema(
+      name = "judgmentBasis",
+      description = "判定依据标准 code 数组",
+      requiredMode = Schema.RequiredMode.NOT_REQUIRED)
   @JsonProperty("judgmentBasis")
   public List<String> getJudgmentBasis() {
     return judgmentBasis;
@@ -860,11 +933,14 @@ public class SampleReceipt {
   }
 
   /**
-   * Get testingBasis
+   * 检测依据标准 code 数组
    *
    * @return testingBasis
    */
-  @Schema(name = "testingBasis", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @Schema(
+      name = "testingBasis",
+      description = "检测依据标准 code 数组",
+      requiredMode = Schema.RequiredMode.NOT_REQUIRED)
   @JsonProperty("testingBasis")
   public List<String> getTestingBasis() {
     return testingBasis;
@@ -889,11 +965,14 @@ public class SampleReceipt {
   }
 
   /**
-   * Get testParameters
+   * 检测参数 code 数组
    *
    * @return testParameters
    */
-  @Schema(name = "testParameters", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @Schema(
+      name = "testParameters",
+      description = "检测参数 code 数组",
+      requiredMode = Schema.RequiredMode.NOT_REQUIRED)
   @JsonProperty("testParameters")
   public List<String> getTestParameters() {
     return testParameters;
@@ -910,13 +989,16 @@ public class SampleReceipt {
   }
 
   /**
-   * Get flowStatus
+   * 试验流程状态（8 阶段状态机）
    *
    * @return flowStatus
    */
   @NotNull
   @Valid
-  @Schema(name = "flowStatus", requiredMode = Schema.RequiredMode.REQUIRED)
+  @Schema(
+      name = "flowStatus",
+      description = "试验流程状态（8 阶段状态机）",
+      requiredMode = Schema.RequiredMode.REQUIRED)
   @JsonProperty("flowStatus")
   public FlowStatus getFlowStatus() {
     return flowStatus;
@@ -941,13 +1023,16 @@ public class SampleReceipt {
   }
 
   /**
-   * Get flowHistory
+   * 流程历史（动作流水，append-only）
    *
    * @return flowHistory
    */
   @NotNull
   @Valid
-  @Schema(name = "flowHistory", requiredMode = Schema.RequiredMode.REQUIRED)
+  @Schema(
+      name = "flowHistory",
+      description = "流程历史（动作流水，append-only）",
+      requiredMode = Schema.RequiredMode.REQUIRED)
   @JsonProperty("flowHistory")
   public List<@Valid FlowHistoryEntry> getFlowHistory() {
     return flowHistory;
@@ -964,11 +1049,14 @@ public class SampleReceipt {
   }
 
   /**
-   * Get lastSubmittedBy
+   * 最近一次提交人
    *
    * @return lastSubmittedBy
    */
-  @Schema(name = "lastSubmittedBy", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @Schema(
+      name = "lastSubmittedBy",
+      description = "最近一次提交人",
+      requiredMode = Schema.RequiredMode.NOT_REQUIRED)
   @JsonProperty("lastSubmittedBy")
   public @Nullable String getLastSubmittedBy() {
     return lastSubmittedBy;
@@ -985,11 +1073,14 @@ public class SampleReceipt {
   }
 
   /**
-   * Get assigneeId
+   * 检测任务负责人 ID
    *
    * @return assigneeId
    */
-  @Schema(name = "assigneeId", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @Schema(
+      name = "assigneeId",
+      description = "检测任务负责人 ID",
+      requiredMode = Schema.RequiredMode.NOT_REQUIRED)
   @JsonProperty("assigneeId")
   public @Nullable String getAssigneeId() {
     return assigneeId;
@@ -1006,11 +1097,14 @@ public class SampleReceipt {
   }
 
   /**
-   * Get assigneeName
+   * 检测任务负责人姓名
    *
    * @return assigneeName
    */
-  @Schema(name = "assigneeName", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @Schema(
+      name = "assigneeName",
+      description = "检测任务负责人姓名",
+      requiredMode = Schema.RequiredMode.NOT_REQUIRED)
   @JsonProperty("assigneeName")
   public @Nullable String getAssigneeName() {
     return assigneeName;
@@ -1027,11 +1121,14 @@ public class SampleReceipt {
   }
 
   /**
-   * Get plannedTestDate
+   * 计划检测日期
    *
    * @return plannedTestDate
    */
-  @Schema(name = "plannedTestDate", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @Schema(
+      name = "plannedTestDate",
+      description = "计划检测日期",
+      requiredMode = Schema.RequiredMode.NOT_REQUIRED)
   @JsonProperty("plannedTestDate")
   public @Nullable String getPlannedTestDate() {
     return plannedTestDate;
@@ -1048,11 +1145,14 @@ public class SampleReceipt {
   }
 
   /**
-   * Get reportCode
+   * 报告编号
    *
    * @return reportCode
    */
-  @Schema(name = "reportCode", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @Schema(
+      name = "reportCode",
+      description = "报告编号",
+      requiredMode = Schema.RequiredMode.NOT_REQUIRED)
   @JsonProperty("reportCode")
   public @Nullable String getReportCode() {
     return reportCode;
@@ -1069,11 +1169,14 @@ public class SampleReceipt {
   }
 
   /**
-   * Get reportDate
+   * 报告日期
    *
    * @return reportDate
    */
-  @Schema(name = "reportDate", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @Schema(
+      name = "reportDate",
+      description = "报告日期",
+      requiredMode = Schema.RequiredMode.NOT_REQUIRED)
   @JsonProperty("reportDate")
   public @Nullable String getReportDate() {
     return reportDate;
@@ -1090,11 +1193,14 @@ public class SampleReceipt {
   }
 
   /**
-   * Get conclusion
+   * 报告结论
    *
    * @return conclusion
    */
-  @Schema(name = "conclusion", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @Schema(
+      name = "conclusion",
+      description = "报告结论",
+      requiredMode = Schema.RequiredMode.NOT_REQUIRED)
   @JsonProperty("conclusion")
   public @Nullable String getConclusion() {
     return conclusion;
@@ -1111,12 +1217,15 @@ public class SampleReceipt {
   }
 
   /**
-   * Get result
+   * 检测结果（通过/不通过/未评定）
    *
    * @return result
    */
   @Valid
-  @Schema(name = "result", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @Schema(
+      name = "result",
+      description = "检测结果（通过/不通过/未评定）",
+      requiredMode = Schema.RequiredMode.NOT_REQUIRED)
   @JsonProperty("result")
   public @Nullable ReceiptResult getResult() {
     return result;
@@ -1133,11 +1242,14 @@ public class SampleReceipt {
   }
 
   /**
-   * Get issuedAt
+   * 报告签发时间
    *
    * @return issuedAt
    */
-  @Schema(name = "issuedAt", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @Schema(
+      name = "issuedAt",
+      description = "报告签发时间",
+      requiredMode = Schema.RequiredMode.NOT_REQUIRED)
   @JsonProperty("issuedAt")
   public @Nullable String getIssuedAt() {
     return issuedAt;
@@ -1154,12 +1266,12 @@ public class SampleReceipt {
   }
 
   /**
-   * Get createdAt
+   * 创建时间
    *
    * @return createdAt
    */
   @NotNull
-  @Schema(name = "createdAt", requiredMode = Schema.RequiredMode.REQUIRED)
+  @Schema(name = "createdAt", description = "创建时间", requiredMode = Schema.RequiredMode.REQUIRED)
   @JsonProperty("createdAt")
   public String getCreatedAt() {
     return createdAt;
@@ -1176,12 +1288,12 @@ public class SampleReceipt {
   }
 
   /**
-   * Get updatedAt
+   * 更新时间
    *
    * @return updatedAt
    */
   @NotNull
-  @Schema(name = "updatedAt", requiredMode = Schema.RequiredMode.REQUIRED)
+  @Schema(name = "updatedAt", description = "更新时间", requiredMode = Schema.RequiredMode.REQUIRED)
   @JsonProperty("updatedAt")
   public String getUpdatedAt() {
     return updatedAt;

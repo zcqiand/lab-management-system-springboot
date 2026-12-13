@@ -10,7 +10,8 @@ import java.util.*;
 import java.util.Objects;
 import org.springframework.lang.Nullable;
 
-/** CreateContractRequest */
+/** 创建合同请求（字段语义同 Contract 实体） */
+@Schema(name = "CreateContractRequest", description = "创建合同请求（字段语义同 Contract 实体）")
 @Generated(
     value = "org.openapitools.codegen.languages.SpringCodegen",
     comments = "Generator version: 7.24.0")

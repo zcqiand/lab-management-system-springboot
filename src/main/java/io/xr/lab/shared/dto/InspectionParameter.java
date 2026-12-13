@@ -10,7 +10,8 @@ import java.util.*;
 import java.util.Objects;
 import org.springframework.lang.Nullable;
 
-/** InspectionParameter */
+/** 检测参数（最小检测粒度，计算方法/技术要求/检测记录的挂靠点） */
+@Schema(name = "InspectionParameter", description = "检测参数（最小检测粒度，计算方法/技术要求/检测记录的挂靠点）")
 @Generated(
     value = "org.openapitools.codegen.languages.SpringCodegen",
     comments = "Generator version: 7.24.0")
@@ -57,12 +58,12 @@ public class InspectionParameter {
   }
 
   /**
-   * Get code
+   * 参数 code（主键）
    *
    * @return code
    */
   @NotNull
-  @Schema(name = "code", requiredMode = Schema.RequiredMode.REQUIRED)
+  @Schema(name = "code", description = "参数 code（主键）", requiredMode = Schema.RequiredMode.REQUIRED)
   @JsonProperty("code")
   public String getCode() {
     return code;
@@ -79,12 +80,12 @@ public class InspectionParameter {
   }
 
   /**
-   * Get name
+   * 参数名称
    *
    * @return name
    */
   @NotNull
-  @Schema(name = "name", requiredMode = Schema.RequiredMode.REQUIRED)
+  @Schema(name = "name", description = "参数名称", requiredMode = Schema.RequiredMode.REQUIRED)
   @JsonProperty("name")
   public String getName() {
     return name;
@@ -101,11 +102,11 @@ public class InspectionParameter {
   }
 
   /**
-   * Get unit
+   * 计量单位
    *
    * @return unit
    */
-  @Schema(name = "unit", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @Schema(name = "unit", description = "计量单位", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
   @JsonProperty("unit")
   public @Nullable String getUnit() {
     return unit;
@@ -122,13 +123,16 @@ public class InspectionParameter {
   }
 
   /**
-   * Get sourceType
+   * 来源类型（官方/自建）
    *
    * @return sourceType
    */
   @NotNull
   @Valid
-  @Schema(name = "sourceType", requiredMode = Schema.RequiredMode.REQUIRED)
+  @Schema(
+      name = "sourceType",
+      description = "来源类型（官方/自建）",
+      requiredMode = Schema.RequiredMode.REQUIRED)
   @JsonProperty("sourceType")
   public InspectionParameterSourceType getSourceType() {
     return sourceType;
@@ -145,12 +149,12 @@ public class InspectionParameter {
   }
 
   /**
-   * Get sortOrder
+   * 排序号
    *
    * @return sortOrder
    */
   @NotNull
-  @Schema(name = "sortOrder", requiredMode = Schema.RequiredMode.REQUIRED)
+  @Schema(name = "sortOrder", description = "排序号", requiredMode = Schema.RequiredMode.REQUIRED)
   @JsonProperty("sortOrder")
   public Integer getSortOrder() {
     return sortOrder;
@@ -167,12 +171,12 @@ public class InspectionParameter {
   }
 
   /**
-   * Get createdAt
+   * 创建时间
    *
    * @return createdAt
    */
   @NotNull
-  @Schema(name = "createdAt", requiredMode = Schema.RequiredMode.REQUIRED)
+  @Schema(name = "createdAt", description = "创建时间", requiredMode = Schema.RequiredMode.REQUIRED)
   @JsonProperty("createdAt")
   public String getCreatedAt() {
     return createdAt;
@@ -189,12 +193,12 @@ public class InspectionParameter {
   }
 
   /**
-   * Get updatedAt
+   * 更新时间
    *
    * @return updatedAt
    */
   @NotNull
-  @Schema(name = "updatedAt", requiredMode = Schema.RequiredMode.REQUIRED)
+  @Schema(name = "updatedAt", description = "更新时间", requiredMode = Schema.RequiredMode.REQUIRED)
   @JsonProperty("updatedAt")
   public String getUpdatedAt() {
     return updatedAt;

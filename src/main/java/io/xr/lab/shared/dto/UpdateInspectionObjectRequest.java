@@ -9,7 +9,8 @@ import java.util.*;
 import java.util.Objects;
 import org.springframework.lang.Nullable;
 
-/** UpdateInspectionObjectRequest */
+/** 更新检测项目请求（仅传字段更新；code 主键不可改） */
+@Schema(name = "UpdateInspectionObjectRequest", description = "更新检测项目请求（仅传字段更新；code 主键不可改）")
 @Generated(
     value = "org.openapitools.codegen.languages.SpringCodegen",
     comments = "Generator version: 7.24.0")

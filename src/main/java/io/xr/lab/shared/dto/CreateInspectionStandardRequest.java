@@ -10,7 +10,10 @@ import java.util.*;
 import java.util.Objects;
 import org.springframework.lang.Nullable;
 
-/** CreateInspectionStandardRequest */
+/** 创建检测标准请求（字段语义同 InspectionStandard 实体） */
+@Schema(
+    name = "CreateInspectionStandardRequest",
+    description = "创建检测标准请求（字段语义同 InspectionStandard 实体）")
 @Generated(
     value = "org.openapitools.codegen.languages.SpringCodegen",
     comments = "Generator version: 7.24.0")

@@ -10,7 +10,8 @@ import java.util.*;
 import java.util.Objects;
 import org.springframework.lang.Nullable;
 
-/** InspectionStandard */
+/** 检测标准（试验方法/判定依据的标准条目，语料导入与手工维护双入口） */
+@Schema(name = "InspectionStandard", description = "检测标准（试验方法/判定依据的标准条目，语料导入与手工维护双入口）")
 @Generated(
     value = "org.openapitools.codegen.languages.SpringCodegen",
     comments = "Generator version: 7.24.0")
@@ -63,12 +64,12 @@ public class InspectionStandard {
   }
 
   /**
-   * Get code
+   * 标准 code（主键）
    *
    * @return code
    */
   @NotNull
-  @Schema(name = "code", requiredMode = Schema.RequiredMode.REQUIRED)
+  @Schema(name = "code", description = "标准 code（主键）", requiredMode = Schema.RequiredMode.REQUIRED)
   @JsonProperty("code")
   public String getCode() {
     return code;
@@ -85,12 +86,15 @@ public class InspectionStandard {
   }
 
   /**
-   * Get name
+   * 标准名称（含编号，如 GB/T 50081-2019）
    *
    * @return name
    */
   @NotNull
-  @Schema(name = "name", requiredMode = Schema.RequiredMode.REQUIRED)
+  @Schema(
+      name = "name",
+      description = "标准名称（含编号，如 GB/T 50081-2019）",
+      requiredMode = Schema.RequiredMode.REQUIRED)
   @JsonProperty("name")
   public String getName() {
     return name;
@@ -107,11 +111,11 @@ public class InspectionStandard {
   }
 
   /**
-   * Get version
+   * 版本号
    *
    * @return version
    */
-  @Schema(name = "version", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @Schema(name = "version", description = "版本号", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
   @JsonProperty("version")
   public @Nullable String getVersion() {
     return version;
@@ -128,13 +132,13 @@ public class InspectionStandard {
   }
 
   /**
-   * Get status
+   * 标准状态
    *
    * @return status
    */
   @NotNull
   @Valid
-  @Schema(name = "status", requiredMode = Schema.RequiredMode.REQUIRED)
+  @Schema(name = "status", description = "标准状态", requiredMode = Schema.RequiredMode.REQUIRED)
   @JsonProperty("status")
   public InspectionStandardStatus getStatus() {
     return status;
@@ -151,11 +155,14 @@ public class InspectionStandard {
   }
 
   /**
-   * Get sourceDocumentId
+   * 来源语料文档 ID（语料导入溯源；手工建为空）
    *
    * @return sourceDocumentId
    */
-  @Schema(name = "sourceDocumentId", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @Schema(
+      name = "sourceDocumentId",
+      description = "来源语料文档 ID（语料导入溯源；手工建为空）",
+      requiredMode = Schema.RequiredMode.NOT_REQUIRED)
   @JsonProperty("sourceDocumentId")
   public @Nullable String getSourceDocumentId() {
     return sourceDocumentId;
@@ -172,11 +179,14 @@ public class InspectionStandard {
   }
 
   /**
-   * Get sourceHash
+   * 来源语料哈希（导入版本比对）
    *
    * @return sourceHash
    */
-  @Schema(name = "sourceHash", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @Schema(
+      name = "sourceHash",
+      description = "来源语料哈希（导入版本比对）",
+      requiredMode = Schema.RequiredMode.NOT_REQUIRED)
   @JsonProperty("sourceHash")
   public @Nullable String getSourceHash() {
     return sourceHash;
@@ -193,12 +203,12 @@ public class InspectionStandard {
   }
 
   /**
-   * Get sortOrder
+   * 排序号
    *
    * @return sortOrder
    */
   @NotNull
-  @Schema(name = "sortOrder", requiredMode = Schema.RequiredMode.REQUIRED)
+  @Schema(name = "sortOrder", description = "排序号", requiredMode = Schema.RequiredMode.REQUIRED)
   @JsonProperty("sortOrder")
   public Integer getSortOrder() {
     return sortOrder;
@@ -215,12 +225,12 @@ public class InspectionStandard {
   }
 
   /**
-   * Get createdAt
+   * 创建时间
    *
    * @return createdAt
    */
   @NotNull
-  @Schema(name = "createdAt", requiredMode = Schema.RequiredMode.REQUIRED)
+  @Schema(name = "createdAt", description = "创建时间", requiredMode = Schema.RequiredMode.REQUIRED)
   @JsonProperty("createdAt")
   public String getCreatedAt() {
     return createdAt;
@@ -237,12 +247,12 @@ public class InspectionStandard {
   }
 
   /**
-   * Get updatedAt
+   * 更新时间
    *
    * @return updatedAt
    */
   @NotNull
-  @Schema(name = "updatedAt", requiredMode = Schema.RequiredMode.REQUIRED)
+  @Schema(name = "updatedAt", description = "更新时间", requiredMode = Schema.RequiredMode.REQUIRED)
   @JsonProperty("updatedAt")
   public String getUpdatedAt() {
     return updatedAt;

@@ -8,7 +8,8 @@ import java.util.*;
 import java.util.Objects;
 import org.springframework.lang.Nullable;
 
-/** InspectionObject */
+/** 检测项目（挂在专项下，来源标准原文的项目条目） */
+@Schema(name = "InspectionObject", description = "检测项目（挂在专项下，来源标准原文的项目条目）")
 @Generated(
     value = "org.openapitools.codegen.languages.SpringCodegen",
     comments = "Generator version: 7.24.0")
@@ -72,12 +73,12 @@ public class InspectionObject {
   }
 
   /**
-   * Get code
+   * 项目 code（主键）
    *
    * @return code
    */
   @NotNull
-  @Schema(name = "code", requiredMode = Schema.RequiredMode.REQUIRED)
+  @Schema(name = "code", description = "项目 code（主键）", requiredMode = Schema.RequiredMode.REQUIRED)
   @JsonProperty("code")
   public String getCode() {
     return code;
@@ -94,12 +95,15 @@ public class InspectionObject {
   }
 
   /**
-   * Get inspectionSpecialtyCode
+   * 所属检测专项 code（逻辑 FK → inspection_specialties）
    *
    * @return inspectionSpecialtyCode
    */
   @NotNull
-  @Schema(name = "inspectionSpecialtyCode", requiredMode = Schema.RequiredMode.REQUIRED)
+  @Schema(
+      name = "inspectionSpecialtyCode",
+      description = "所属检测专项 code（逻辑 FK → inspection_specialties）",
+      requiredMode = Schema.RequiredMode.REQUIRED)
   @JsonProperty("inspectionSpecialtyCode")
   public String getInspectionSpecialtyCode() {
     return inspectionSpecialtyCode;
@@ -116,12 +120,15 @@ public class InspectionObject {
   }
 
   /**
-   * Get sourceProjectNo
+   * 来源项目编号（标准原文条目号）
    *
    * @return sourceProjectNo
    */
   @NotNull
-  @Schema(name = "sourceProjectNo", requiredMode = Schema.RequiredMode.REQUIRED)
+  @Schema(
+      name = "sourceProjectNo",
+      description = "来源项目编号（标准原文条目号）",
+      requiredMode = Schema.RequiredMode.REQUIRED)
   @JsonProperty("sourceProjectNo")
   public String getSourceProjectNo() {
     return sourceProjectNo;
@@ -138,12 +145,15 @@ public class InspectionObject {
   }
 
   /**
-   * Get sourceProjectName
+   * 来源项目名称（标准原文条目名）
    *
    * @return sourceProjectName
    */
   @NotNull
-  @Schema(name = "sourceProjectName", requiredMode = Schema.RequiredMode.REQUIRED)
+  @Schema(
+      name = "sourceProjectName",
+      description = "来源项目名称（标准原文条目名）",
+      requiredMode = Schema.RequiredMode.REQUIRED)
   @JsonProperty("sourceProjectName")
   public String getSourceProjectName() {
     return sourceProjectName;
@@ -160,12 +170,12 @@ public class InspectionObject {
   }
 
   /**
-   * Get name
+   * 项目名称
    *
    * @return name
    */
   @NotNull
-  @Schema(name = "name", requiredMode = Schema.RequiredMode.REQUIRED)
+  @Schema(name = "name", description = "项目名称", requiredMode = Schema.RequiredMode.REQUIRED)
   @JsonProperty("name")
   public String getName() {
     return name;
@@ -182,12 +192,15 @@ public class InspectionObject {
   }
 
   /**
-   * Get isOptionalForQualification
+   * 是否资质可选项目
    *
    * @return isOptionalForQualification
    */
   @NotNull
-  @Schema(name = "isOptionalForQualification", requiredMode = Schema.RequiredMode.REQUIRED)
+  @Schema(
+      name = "isOptionalForQualification",
+      description = "是否资质可选项目",
+      requiredMode = Schema.RequiredMode.REQUIRED)
   @JsonProperty("isOptionalForQualification")
   public Boolean getIsOptionalForQualification() {
     return isOptionalForQualification;
@@ -204,12 +217,12 @@ public class InspectionObject {
   }
 
   /**
-   * Get isOfficial
+   * 是否官方项目
    *
    * @return isOfficial
    */
   @NotNull
-  @Schema(name = "isOfficial", requiredMode = Schema.RequiredMode.REQUIRED)
+  @Schema(name = "isOfficial", description = "是否官方项目", requiredMode = Schema.RequiredMode.REQUIRED)
   @JsonProperty("isOfficial")
   public Boolean getIsOfficial() {
     return isOfficial;
@@ -226,12 +239,12 @@ public class InspectionObject {
   }
 
   /**
-   * Get enabled
+   * 是否启用
    *
    * @return enabled
    */
   @NotNull
-  @Schema(name = "enabled", requiredMode = Schema.RequiredMode.REQUIRED)
+  @Schema(name = "enabled", description = "是否启用", requiredMode = Schema.RequiredMode.REQUIRED)
   @JsonProperty("enabled")
   public Boolean getEnabled() {
     return enabled;
@@ -248,12 +261,12 @@ public class InspectionObject {
   }
 
   /**
-   * Get sortOrder
+   * 排序号
    *
    * @return sortOrder
    */
   @NotNull
-  @Schema(name = "sortOrder", requiredMode = Schema.RequiredMode.REQUIRED)
+  @Schema(name = "sortOrder", description = "排序号", requiredMode = Schema.RequiredMode.REQUIRED)
   @JsonProperty("sortOrder")
   public Integer getSortOrder() {
     return sortOrder;
@@ -270,12 +283,12 @@ public class InspectionObject {
   }
 
   /**
-   * Get createdAt
+   * 创建时间
    *
    * @return createdAt
    */
   @NotNull
-  @Schema(name = "createdAt", requiredMode = Schema.RequiredMode.REQUIRED)
+  @Schema(name = "createdAt", description = "创建时间", requiredMode = Schema.RequiredMode.REQUIRED)
   @JsonProperty("createdAt")
   public String getCreatedAt() {
     return createdAt;
@@ -292,12 +305,12 @@ public class InspectionObject {
   }
 
   /**
-   * Get updatedAt
+   * 更新时间
    *
    * @return updatedAt
    */
   @NotNull
-  @Schema(name = "updatedAt", requiredMode = Schema.RequiredMode.REQUIRED)
+  @Schema(name = "updatedAt", description = "更新时间", requiredMode = Schema.RequiredMode.REQUIRED)
   @JsonProperty("updatedAt")
   public String getUpdatedAt() {
     return updatedAt;

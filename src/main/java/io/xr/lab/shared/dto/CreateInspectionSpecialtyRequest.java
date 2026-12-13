@@ -9,7 +9,10 @@ import java.util.*;
 import java.util.Objects;
 import org.springframework.lang.Nullable;
 
-/** CreateInspectionSpecialtyRequest */
+/** 创建检测专项请求（字段语义同 InspectionSpecialty 实体） */
+@Schema(
+    name = "CreateInspectionSpecialtyRequest",
+    description = "创建检测专项请求（字段语义同 InspectionSpecialty 实体）")
 @Generated(
     value = "org.openapitools.codegen.languages.SpringCodegen",
     comments = "Generator version: 7.24.0")

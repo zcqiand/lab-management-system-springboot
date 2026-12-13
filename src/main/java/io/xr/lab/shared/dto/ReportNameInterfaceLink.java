@@ -8,7 +8,8 @@ import java.util.*;
 import java.util.Objects;
 import org.springframework.lang.Nullable;
 
-/** ReportNameInterfaceLink */
+/** 报告名称↔界面关联行 */
+@Schema(name = "ReportNameInterfaceLink", description = "报告名称↔界面关联行")
 @Generated(
     value = "org.openapitools.codegen.languages.SpringCodegen",
     comments = "Generator version: 7.24.0")
@@ -34,12 +35,15 @@ public class ReportNameInterfaceLink {
   }
 
   /**
-   * Get reportNameCode
+   * 报告名称 code
    *
    * @return reportNameCode
    */
   @NotNull
-  @Schema(name = "reportNameCode", requiredMode = Schema.RequiredMode.REQUIRED)
+  @Schema(
+      name = "reportNameCode",
+      description = "报告名称 code",
+      requiredMode = Schema.RequiredMode.REQUIRED)
   @JsonProperty("reportNameCode")
   public String getReportNameCode() {
     return reportNameCode;
@@ -56,12 +60,15 @@ public class ReportNameInterfaceLink {
   }
 
   /**
-   * Get reportNameInterfaceCode
+   * 报告名称界面 code
    *
    * @return reportNameInterfaceCode
    */
   @NotNull
-  @Schema(name = "reportNameInterfaceCode", requiredMode = Schema.RequiredMode.REQUIRED)
+  @Schema(
+      name = "reportNameInterfaceCode",
+      description = "报告名称界面 code",
+      requiredMode = Schema.RequiredMode.REQUIRED)
   @JsonProperty("reportNameInterfaceCode")
   public String getReportNameInterfaceCode() {
     return reportNameInterfaceCode;

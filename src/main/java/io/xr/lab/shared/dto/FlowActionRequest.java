@@ -12,7 +12,8 @@ import java.util.List;
 import java.util.Objects;
 import org.springframework.lang.Nullable;
 
-/** FlowActionRequest */
+/** 流程批量动作请求（提交/退回/撤回，对 ids 逐单生效） */
+@Schema(name = "FlowActionRequest", description = "流程批量动作请求（提交/退回/撤回，对 ids 逐单生效）")
 @Generated(
     value = "org.openapitools.codegen.languages.SpringCodegen",
     comments = "Generator version: 7.24.0")
@@ -52,12 +53,12 @@ public class FlowActionRequest {
   }
 
   /**
-   * Get ids
+   * 接样单 ID 列表
    *
    * @return ids
    */
   @NotNull
-  @Schema(name = "ids", requiredMode = Schema.RequiredMode.REQUIRED)
+  @Schema(name = "ids", description = "接样单 ID 列表", requiredMode = Schema.RequiredMode.REQUIRED)
   @JsonProperty("ids")
   public List<String> getIds() {
     return ids;
@@ -74,13 +75,13 @@ public class FlowActionRequest {
   }
 
   /**
-   * Get action
+   * 流程动作
    *
    * @return action
    */
   @NotNull
   @Valid
-  @Schema(name = "action", requiredMode = Schema.RequiredMode.REQUIRED)
+  @Schema(name = "action", description = "流程动作", requiredMode = Schema.RequiredMode.REQUIRED)
   @JsonProperty("action")
   public FlowAction getAction() {
     return action;
@@ -97,12 +98,15 @@ public class FlowActionRequest {
   }
 
   /**
-   * Get operator
+   * 操作人（写入流程历史）
    *
    * @return operator
    */
   @NotNull
-  @Schema(name = "operator", requiredMode = Schema.RequiredMode.REQUIRED)
+  @Schema(
+      name = "operator",
+      description = "操作人（写入流程历史）",
+      requiredMode = Schema.RequiredMode.REQUIRED)
   @JsonProperty("operator")
   public String getOperator() {
     return operator;
@@ -119,11 +123,11 @@ public class FlowActionRequest {
   }
 
   /**
-   * Get reason
+   * 退回/撤回原因
    *
    * @return reason
    */
-  @Schema(name = "reason", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @Schema(name = "reason", description = "退回/撤回原因", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
   @JsonProperty("reason")
   public @Nullable String getReason() {
     return reason;

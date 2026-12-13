@@ -6,11 +6,13 @@ import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.annotation.Generated;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.*;
+import java.math.BigDecimal;
 import java.util.*;
 import java.util.Objects;
 import org.springframework.lang.Nullable;
 
-/** TechnicalRequirement */
+/** 技术要求（检测对象×参数×判定标准三元组的限值定义，复合主键） */
+@Schema(name = "TechnicalRequirement", description = "技术要求（检测对象×参数×判定标准三元组的限值定义，复合主键）")
 @Generated(
     value = "org.openapitools.codegen.languages.SpringCodegen",
     comments = "Generator version: 7.24.0")
@@ -28,10 +30,10 @@ public class TechnicalRequirement {
   private RequirementValueType valueType;
 
   @JsonInclude(JsonInclude.Include.NON_NULL)
-  private @Nullable Integer minValue;
+  private @Nullable BigDecimal minValue;
 
   @JsonInclude(JsonInclude.Include.NON_NULL)
-  private @Nullable Integer maxValue;
+  private @Nullable BigDecimal maxValue;
 
   @JsonInclude(JsonInclude.Include.NON_NULL)
   private @Nullable String targetValue;
@@ -115,12 +117,15 @@ public class TechnicalRequirement {
   }
 
   /**
-   * Get inspectionObjectCode
+   * 检测对象 code（复合主键之一）
    *
    * @return inspectionObjectCode
    */
   @NotNull
-  @Schema(name = "inspectionObjectCode", requiredMode = Schema.RequiredMode.REQUIRED)
+  @Schema(
+      name = "inspectionObjectCode",
+      description = "检测对象 code（复合主键之一）",
+      requiredMode = Schema.RequiredMode.REQUIRED)
   @JsonProperty("inspectionObjectCode")
   public String getInspectionObjectCode() {
     return inspectionObjectCode;
@@ -137,12 +142,15 @@ public class TechnicalRequirement {
   }
 
   /**
-   * Get inspectionParameterCode
+   * 检测参数 code（复合主键之一）
    *
    * @return inspectionParameterCode
    */
   @NotNull
-  @Schema(name = "inspectionParameterCode", requiredMode = Schema.RequiredMode.REQUIRED)
+  @Schema(
+      name = "inspectionParameterCode",
+      description = "检测参数 code（复合主键之一）",
+      requiredMode = Schema.RequiredMode.REQUIRED)
   @JsonProperty("inspectionParameterCode")
   public String getInspectionParameterCode() {
     return inspectionParameterCode;
@@ -159,12 +167,15 @@ public class TechnicalRequirement {
   }
 
   /**
-   * Get judgmentStandardCode
+   * 判定依据标准 code（复合主键之一）
    *
    * @return judgmentStandardCode
    */
   @NotNull
-  @Schema(name = "judgmentStandardCode", requiredMode = Schema.RequiredMode.REQUIRED)
+  @Schema(
+      name = "judgmentStandardCode",
+      description = "判定依据标准 code（复合主键之一）",
+      requiredMode = Schema.RequiredMode.REQUIRED)
   @JsonProperty("judgmentStandardCode")
   public String getJudgmentStandardCode() {
     return judgmentStandardCode;
@@ -181,11 +192,14 @@ public class TechnicalRequirement {
   }
 
   /**
-   * Get conditions
+   * 适用条件（条件表达式，命中才适用本要求）
    *
    * @return conditions
    */
-  @Schema(name = "conditions", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @Schema(
+      name = "conditions",
+      description = "适用条件（条件表达式，命中才适用本要求）",
+      requiredMode = Schema.RequiredMode.NOT_REQUIRED)
   @JsonProperty("conditions")
   public @Nullable String getConditions() {
     return conditions;
@@ -202,13 +216,13 @@ public class TechnicalRequirement {
   }
 
   /**
-   * Get valueType
+   * 值类型
    *
    * @return valueType
    */
   @NotNull
   @Valid
-  @Schema(name = "valueType", requiredMode = Schema.RequiredMode.REQUIRED)
+  @Schema(name = "valueType", description = "值类型", requiredMode = Schema.RequiredMode.REQUIRED)
   @JsonProperty("valueType")
   public RequirementValueType getValueType() {
     return valueType;
@@ -219,45 +233,53 @@ public class TechnicalRequirement {
     this.valueType = valueType;
   }
 
-  public TechnicalRequirement minValue(@Nullable Integer minValue) {
+  public TechnicalRequirement minValue(@Nullable BigDecimal minValue) {
     this.minValue = minValue;
     return this;
   }
 
   /**
-   * Get minValue
+   * 限值下界（numeric/range 用；小数精度见 DB 列定义）
    *
    * @return minValue
    */
-  @Schema(name = "minValue", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @Valid
+  @Schema(
+      name = "minValue",
+      description = "限值下界（numeric/range 用；小数精度见 DB 列定义）",
+      requiredMode = Schema.RequiredMode.NOT_REQUIRED)
   @JsonProperty("minValue")
-  public @Nullable Integer getMinValue() {
+  public @Nullable BigDecimal getMinValue() {
     return minValue;
   }
 
   @JsonProperty("minValue")
-  public void setMinValue(@Nullable Integer minValue) {
+  public void setMinValue(@Nullable BigDecimal minValue) {
     this.minValue = minValue;
   }
 
-  public TechnicalRequirement maxValue(@Nullable Integer maxValue) {
+  public TechnicalRequirement maxValue(@Nullable BigDecimal maxValue) {
     this.maxValue = maxValue;
     return this;
   }
 
   /**
-   * Get maxValue
+   * 限值上界（numeric/range 用）
    *
    * @return maxValue
    */
-  @Schema(name = "maxValue", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @Valid
+  @Schema(
+      name = "maxValue",
+      description = "限值上界（numeric/range 用）",
+      requiredMode = Schema.RequiredMode.NOT_REQUIRED)
   @JsonProperty("maxValue")
-  public @Nullable Integer getMaxValue() {
+  public @Nullable BigDecimal getMaxValue() {
     return maxValue;
   }
 
   @JsonProperty("maxValue")
-  public void setMaxValue(@Nullable Integer maxValue) {
+  public void setMaxValue(@Nullable BigDecimal maxValue) {
     this.maxValue = maxValue;
   }
 
@@ -267,11 +289,14 @@ public class TechnicalRequirement {
   }
 
   /**
-   * Get targetValue
+   * 目标值（string 型要求的目标文案）
    *
    * @return targetValue
    */
-  @Schema(name = "targetValue", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @Schema(
+      name = "targetValue",
+      description = "目标值（string 型要求的目标文案）",
+      requiredMode = Schema.RequiredMode.NOT_REQUIRED)
   @JsonProperty("targetValue")
   public @Nullable String getTargetValue() {
     return targetValue;
@@ -288,11 +313,14 @@ public class TechnicalRequirement {
   }
 
   /**
-   * Get expression
+   * 求值表达式（formula 型）
    *
    * @return expression
    */
-  @Schema(name = "expression", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @Schema(
+      name = "expression",
+      description = "求值表达式（formula 型）",
+      requiredMode = Schema.RequiredMode.NOT_REQUIRED)
   @JsonProperty("expression")
   public @Nullable String getExpression() {
     return expression;
@@ -309,11 +337,11 @@ public class TechnicalRequirement {
   }
 
   /**
-   * Get unit
+   * 计量单位
    *
    * @return unit
    */
-  @Schema(name = "unit", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @Schema(name = "unit", description = "计量单位", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
   @JsonProperty("unit")
   public @Nullable String getUnit() {
     return unit;
@@ -330,13 +358,13 @@ public class TechnicalRequirement {
   }
 
   /**
-   * Get comparison
+   * 判定比较符
    *
    * @return comparison
    */
   @NotNull
   @Valid
-  @Schema(name = "comparison", requiredMode = Schema.RequiredMode.REQUIRED)
+  @Schema(name = "comparison", description = "判定比较符", requiredMode = Schema.RequiredMode.REQUIRED)
   @JsonProperty("comparison")
   public RequirementComparison getComparison() {
     return comparison;
@@ -353,13 +381,13 @@ public class TechnicalRequirement {
   }
 
   /**
-   * Get judgmentMode
+   * 判定模式
    *
    * @return judgmentMode
    */
   @NotNull
   @Valid
-  @Schema(name = "judgmentMode", requiredMode = Schema.RequiredMode.REQUIRED)
+  @Schema(name = "judgmentMode", description = "判定模式", requiredMode = Schema.RequiredMode.REQUIRED)
   @JsonProperty("judgmentMode")
   public RequirementJudgmentMode getJudgmentMode() {
     return judgmentMode;
@@ -376,13 +404,16 @@ public class TechnicalRequirement {
   }
 
   /**
-   * Get verificationStatus
+   * 核验状态
    *
    * @return verificationStatus
    */
   @NotNull
   @Valid
-  @Schema(name = "verificationStatus", requiredMode = Schema.RequiredMode.REQUIRED)
+  @Schema(
+      name = "verificationStatus",
+      description = "核验状态",
+      requiredMode = Schema.RequiredMode.REQUIRED)
   @JsonProperty("verificationStatus")
   public RequirementVerificationStatus getVerificationStatus() {
     return verificationStatus;
@@ -399,11 +430,14 @@ public class TechnicalRequirement {
   }
 
   /**
-   * Get clause
+   * 标准原文条款号（溯源）
    *
    * @return clause
    */
-  @Schema(name = "clause", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @Schema(
+      name = "clause",
+      description = "标准原文条款号（溯源）",
+      requiredMode = Schema.RequiredMode.NOT_REQUIRED)
   @JsonProperty("clause")
   public @Nullable String getClause() {
     return clause;
@@ -420,11 +454,14 @@ public class TechnicalRequirement {
   }
 
   /**
-   * Get sourcePage
+   * 标准原文出处页码（溯源）
    *
    * @return sourcePage
    */
-  @Schema(name = "sourcePage", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @Schema(
+      name = "sourcePage",
+      description = "标准原文出处页码（溯源）",
+      requiredMode = Schema.RequiredMode.NOT_REQUIRED)
   @JsonProperty("sourcePage")
   public @Nullable Integer getSourcePage() {
     return sourcePage;
@@ -441,11 +478,14 @@ public class TechnicalRequirement {
   }
 
   /**
-   * Get sourceHash
+   * 来源语料哈希（导入版本比对）
    *
    * @return sourceHash
    */
-  @Schema(name = "sourceHash", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @Schema(
+      name = "sourceHash",
+      description = "来源语料哈希（导入版本比对）",
+      requiredMode = Schema.RequiredMode.NOT_REQUIRED)
   @JsonProperty("sourceHash")
   public @Nullable String getSourceHash() {
     return sourceHash;
@@ -462,11 +502,14 @@ public class TechnicalRequirement {
   }
 
   /**
-   * Get brand
+   * 适用品牌（逻辑引用 M04 品牌码表；空=不限）
    *
    * @return brand
    */
-  @Schema(name = "brand", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @Schema(
+      name = "brand",
+      description = "适用品牌（逻辑引用 M04 品牌码表；空=不限）",
+      requiredMode = Schema.RequiredMode.NOT_REQUIRED)
   @JsonProperty("brand")
   public @Nullable String getBrand() {
     return brand;
@@ -483,11 +526,14 @@ public class TechnicalRequirement {
   }
 
   /**
-   * Get model
+   * 适用型号（逻辑引用 M04 型号码表；空=不限）
    *
    * @return model
    */
-  @Schema(name = "model", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @Schema(
+      name = "model",
+      description = "适用型号（逻辑引用 M04 型号码表；空=不限）",
+      requiredMode = Schema.RequiredMode.NOT_REQUIRED)
   @JsonProperty("model")
   public @Nullable String getModel() {
     return model;
@@ -504,11 +550,14 @@ public class TechnicalRequirement {
   }
 
   /**
-   * Get grade
+   * 适用等级（逻辑引用 M04 等级码表；空=不限）
    *
    * @return grade
    */
-  @Schema(name = "grade", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @Schema(
+      name = "grade",
+      description = "适用等级（逻辑引用 M04 等级码表；空=不限）",
+      requiredMode = Schema.RequiredMode.NOT_REQUIRED)
   @JsonProperty("grade")
   public @Nullable String getGrade() {
     return grade;
@@ -525,11 +574,14 @@ public class TechnicalRequirement {
   }
 
   /**
-   * Get spec
+   * 适用规格（逻辑引用 M04 规格码表；空=不限）
    *
    * @return spec
    */
-  @Schema(name = "spec", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @Schema(
+      name = "spec",
+      description = "适用规格（逻辑引用 M04 规格码表；空=不限）",
+      requiredMode = Schema.RequiredMode.NOT_REQUIRED)
   @JsonProperty("spec")
   public @Nullable String getSpec() {
     return spec;
@@ -546,11 +598,14 @@ public class TechnicalRequirement {
   }
 
   /**
-   * Get sieve
+   * 筛孔/筛径等附加维度（如砂筛析）
    *
    * @return sieve
    */
-  @Schema(name = "sieve", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @Schema(
+      name = "sieve",
+      description = "筛孔/筛径等附加维度（如砂筛析）",
+      requiredMode = Schema.RequiredMode.NOT_REQUIRED)
   @JsonProperty("sieve")
   public @Nullable String getSieve() {
     return sieve;
@@ -567,11 +622,11 @@ public class TechnicalRequirement {
   }
 
   /**
-   * Get remark
+   * 备注
    *
    * @return remark
    */
-  @Schema(name = "remark", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @Schema(name = "remark", description = "备注", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
   @JsonProperty("remark")
   public @Nullable String getRemark() {
     return remark;
@@ -588,12 +643,12 @@ public class TechnicalRequirement {
   }
 
   /**
-   * Get sortOrder
+   * 排序号
    *
    * @return sortOrder
    */
   @NotNull
-  @Schema(name = "sortOrder", requiredMode = Schema.RequiredMode.REQUIRED)
+  @Schema(name = "sortOrder", description = "排序号", requiredMode = Schema.RequiredMode.REQUIRED)
   @JsonProperty("sortOrder")
   public Integer getSortOrder() {
     return sortOrder;
@@ -610,12 +665,12 @@ public class TechnicalRequirement {
   }
 
   /**
-   * Get createdAt
+   * 创建时间
    *
    * @return createdAt
    */
   @NotNull
-  @Schema(name = "createdAt", requiredMode = Schema.RequiredMode.REQUIRED)
+  @Schema(name = "createdAt", description = "创建时间", requiredMode = Schema.RequiredMode.REQUIRED)
   @JsonProperty("createdAt")
   public String getCreatedAt() {
     return createdAt;
@@ -632,12 +687,12 @@ public class TechnicalRequirement {
   }
 
   /**
-   * Get updatedAt
+   * 更新时间
    *
    * @return updatedAt
    */
   @NotNull
-  @Schema(name = "updatedAt", requiredMode = Schema.RequiredMode.REQUIRED)
+  @Schema(name = "updatedAt", description = "更新时间", requiredMode = Schema.RequiredMode.REQUIRED)
   @JsonProperty("updatedAt")
   public String getUpdatedAt() {
     return updatedAt;

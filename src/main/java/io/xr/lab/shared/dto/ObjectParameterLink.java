@@ -10,7 +10,8 @@ import java.util.*;
 import java.util.Objects;
 import org.springframework.lang.Nullable;
 
-/** ObjectParameterLink */
+/** 项目↔参数关联行（携带资质等级与出处页码） */
+@Schema(name = "ObjectParameterLink", description = "项目↔参数关联行（携带资质等级与出处页码）")
 @Generated(
     value = "org.openapitools.codegen.languages.SpringCodegen",
     comments = "Generator version: 7.24.0")
@@ -48,12 +49,15 @@ public class ObjectParameterLink {
   }
 
   /**
-   * Get inspectionObjectCode
+   * 检测项目 code
    *
    * @return inspectionObjectCode
    */
   @NotNull
-  @Schema(name = "inspectionObjectCode", requiredMode = Schema.RequiredMode.REQUIRED)
+  @Schema(
+      name = "inspectionObjectCode",
+      description = "检测项目 code",
+      requiredMode = Schema.RequiredMode.REQUIRED)
   @JsonProperty("inspectionObjectCode")
   public String getInspectionObjectCode() {
     return inspectionObjectCode;
@@ -70,12 +74,15 @@ public class ObjectParameterLink {
   }
 
   /**
-   * Get inspectionParameterCode
+   * 检测参数 code
    *
    * @return inspectionParameterCode
    */
   @NotNull
-  @Schema(name = "inspectionParameterCode", requiredMode = Schema.RequiredMode.REQUIRED)
+  @Schema(
+      name = "inspectionParameterCode",
+      description = "检测参数 code",
+      requiredMode = Schema.RequiredMode.REQUIRED)
   @JsonProperty("inspectionParameterCode")
   public String getInspectionParameterCode() {
     return inspectionParameterCode;
@@ -92,13 +99,16 @@ public class ObjectParameterLink {
   }
 
   /**
-   * Get qualificationLevel
+   * 资质能力等级
    *
    * @return qualificationLevel
    */
   @NotNull
   @Valid
-  @Schema(name = "qualificationLevel", requiredMode = Schema.RequiredMode.REQUIRED)
+  @Schema(
+      name = "qualificationLevel",
+      description = "资质能力等级",
+      requiredMode = Schema.RequiredMode.REQUIRED)
   @JsonProperty("qualificationLevel")
   public QualificationLevel getQualificationLevel() {
     return qualificationLevel;
@@ -115,11 +125,14 @@ public class ObjectParameterLink {
   }
 
   /**
-   * Get sourcePage
+   * 标准原文出处页码
    *
    * @return sourcePage
    */
-  @Schema(name = "sourcePage", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @Schema(
+      name = "sourcePage",
+      description = "标准原文出处页码",
+      requiredMode = Schema.RequiredMode.NOT_REQUIRED)
   @JsonProperty("sourcePage")
   public @Nullable Integer getSourcePage() {
     return sourcePage;
@@ -136,11 +149,11 @@ public class ObjectParameterLink {
   }
 
   /**
-   * Get remark
+   * 备注
    *
    * @return remark
    */
-  @Schema(name = "remark", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @Schema(name = "remark", description = "备注", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
   @JsonProperty("remark")
   public @Nullable String getRemark() {
     return remark;
