@@ -5,6 +5,23 @@
 
 ## [Unreleased]
 
+- feat(contract)!: **REQ-2026-044 批②（ADR-0061 人裁 2026-12-13）：M06/M04 接口面摘除——检测能力/基础数据全域收敛 rules 仓**——
+  shared openapi 摘面随批，openapi-generator regen（shared dto 层 Inspection*/CalculationMethod*/
+  ParamInterface*/TechnicalRequirement* 全消退）。本仓删除 M06/M04 全层：
+  shared/api 8 件（InspectionDictionary/CalculationMethods/TechnicalRequirements/ReportNames/
+  ParamInterfaces/ReportNameInterfaces/InspectionCatalog/Calc Api）+ controller 7 件（六域 +
+  CalculationMethodPayloads）+ service 7 件 + mapper 6 件 + repository 19 件 +
+  entity 手写 21 件 + enums 15 件（key/ converter 族）+ entity/Generated 33 件
+  （Contracts/SampleReceipts/Samples/TestRecords 保留）+ service 测试 7 件。
+  **B3 窄读保留**：InspectionReportNameEntity + InspectionReportNameRepository 不删
+  （SummaryService 材料映射唯一残读面，RepositoryPgTest fixture seeder 同源）——
+  镜像 aspnetcore ReportNameRow 窄读裁定。
+  **跨域 helper 拆挂**：TenantContexts（currentTenantIdOrDefaultStatic / currentClaims
+  verbatim 自 InspectionCatalogController 拆出），B3 五 controller 33 处引用同批重接线；
+  EnumConvertersConfig QUERY_ENUMS 摘两枚 Inspection 枚举（随 DTO 消退）。
+  门 L0-L5 exit 0。镜像废弃提案已 stage（72 行，待人工 --approve；本仓树含
+  M06.F01.I07/F02.I09-10/F03.I08，与 aspnetcore 68 行差异=镜像子集差异）。
+  **兄弟仓同步清单**：rails / fastapi / kotlin / laravel / go / django 六仓同批。
 - chore(shared): 同步契约镜像——四码表 tenantId 摘键 + models 中文 @doc 补齐（shared 8546aa6..4d42191 随批）；
   随跳段带入 techreq decimal DTO 镜像（minValue/maxValue Integer→BigDecimal，entity 侧已先行），
   `TechnicalRequirementMapper` 拆 Integer 换算桥（toEntityDecimal/toDtoInt）改直传

@@ -46,7 +46,7 @@ public class SampleReceiptController implements ReceiptsApi {
       String contractId,
       FlowStatus flowStatus,
       String filter) {
-    String tenant = InspectionCatalogController.currentTenantIdOrDefaultStatic(directory);
+    String tenant = TenantContexts.currentTenantIdOrDefaultStatic(directory);
     List<SampleReceipt> list = service.list(tenant, contractId, flowStatus, keyword, filter);
     // 2026-09-16 T11 live 实证：list envelope 缺省 page=1 / pageSize=20 对齐 nextjs oracle。
     return ResponseEntity.ok(
@@ -60,7 +60,7 @@ public class SampleReceiptController implements ReceiptsApi {
   @Override
   public ResponseEntity<SampleReceipt> receiptsGetReceipt(String id) {
     return ResponseEntity.ok(
-        service.get(InspectionCatalogController.currentTenantIdOrDefaultStatic(directory), id));
+        service.get(TenantContexts.currentTenantIdOrDefaultStatic(directory), id));
   }
 
   @Override
@@ -68,8 +68,7 @@ public class SampleReceiptController implements ReceiptsApi {
       CreateSampleReceiptRequest createSampleReceiptRequest) {
     return ResponseEntity.ok(
         service.create(
-            InspectionCatalogController.currentTenantIdOrDefaultStatic(directory),
-            createSampleReceiptRequest));
+            TenantContexts.currentTenantIdOrDefaultStatic(directory), createSampleReceiptRequest));
   }
 
   @Override
@@ -77,21 +76,21 @@ public class SampleReceiptController implements ReceiptsApi {
       String id, UpdateSampleReceiptRequest updateSampleReceiptRequest) {
     return ResponseEntity.ok(
         service.update(
-            InspectionCatalogController.currentTenantIdOrDefaultStatic(directory),
+            TenantContexts.currentTenantIdOrDefaultStatic(directory),
             id,
             updateSampleReceiptRequest));
   }
 
   @Override
   public ResponseEntity<Void> receiptsDeleteReceipt(String id) {
-    service.delete(InspectionCatalogController.currentTenantIdOrDefaultStatic(directory), id);
+    service.delete(TenantContexts.currentTenantIdOrDefaultStatic(directory), id);
     return ResponseEntity.noContent().build();
   }
 
   @Override
   public ResponseEntity<List<FlowHistoryEntry>> receiptsGetReceiptHistory(String id) {
     return ResponseEntity.ok(
-        service.history(InspectionCatalogController.currentTenantIdOrDefaultStatic(directory), id));
+        service.history(TenantContexts.currentTenantIdOrDefaultStatic(directory), id));
   }
 
   @Override
@@ -99,9 +98,7 @@ public class SampleReceiptController implements ReceiptsApi {
       String id, AssignTaskRequest assignTaskRequest) {
     return ResponseEntity.ok(
         service.assignTask(
-            InspectionCatalogController.currentTenantIdOrDefaultStatic(directory),
-            id,
-            assignTaskRequest));
+            TenantContexts.currentTenantIdOrDefaultStatic(directory), id, assignTaskRequest));
   }
 
   // ============================================================
@@ -112,7 +109,7 @@ public class SampleReceiptController implements ReceiptsApi {
   @Override
   public ResponseEntity<List<FlowActionResult>> receiptsActFlowReceiving(
       FlowActionRequest flowActionRequest) {
-    String tenant = InspectionCatalogController.currentTenantIdOrDefaultStatic(directory);
+    String tenant = TenantContexts.currentTenantIdOrDefaultStatic(directory);
     return ResponseEntity.ok(flowService.actReceiving(tenant, flowActionRequest));
   }
 
@@ -120,7 +117,7 @@ public class SampleReceiptController implements ReceiptsApi {
   @Override
   public ResponseEntity<List<FlowActionResult>> receiptsActFlowAssigning(
       FlowActionRequest flowActionRequest) {
-    String tenant = InspectionCatalogController.currentTenantIdOrDefaultStatic(directory);
+    String tenant = TenantContexts.currentTenantIdOrDefaultStatic(directory);
     return ResponseEntity.ok(flowService.actAssigning(tenant, flowActionRequest));
   }
 
@@ -128,7 +125,7 @@ public class SampleReceiptController implements ReceiptsApi {
   @Override
   public ResponseEntity<List<FlowActionResult>> receiptsActFlowDataEntry(
       FlowActionRequest flowActionRequest) {
-    String tenant = InspectionCatalogController.currentTenantIdOrDefaultStatic(directory);
+    String tenant = TenantContexts.currentTenantIdOrDefaultStatic(directory);
     return ResponseEntity.ok(flowService.actDataEntry(tenant, flowActionRequest));
   }
 
@@ -136,7 +133,7 @@ public class SampleReceiptController implements ReceiptsApi {
   @Override
   public ResponseEntity<List<FlowActionResult>> receiptsActFlowReview(
       FlowActionRequest flowActionRequest) {
-    String tenant = InspectionCatalogController.currentTenantIdOrDefaultStatic(directory);
+    String tenant = TenantContexts.currentTenantIdOrDefaultStatic(directory);
     return ResponseEntity.ok(flowService.actReview(tenant, flowActionRequest));
   }
 
@@ -144,7 +141,7 @@ public class SampleReceiptController implements ReceiptsApi {
   @Override
   public ResponseEntity<List<FlowActionResult>> receiptsActFlowApprove(
       FlowActionRequest flowActionRequest) {
-    String tenant = InspectionCatalogController.currentTenantIdOrDefaultStatic(directory);
+    String tenant = TenantContexts.currentTenantIdOrDefaultStatic(directory);
     return ResponseEntity.ok(flowService.actApprove(tenant, flowActionRequest));
   }
 
@@ -152,7 +149,7 @@ public class SampleReceiptController implements ReceiptsApi {
   @Override
   public ResponseEntity<List<FlowActionResult>> receiptsActFlowIssuance(
       FlowActionRequest flowActionRequest) {
-    String tenant = InspectionCatalogController.currentTenantIdOrDefaultStatic(directory);
+    String tenant = TenantContexts.currentTenantIdOrDefaultStatic(directory);
     return ResponseEntity.ok(flowService.actIssuance(tenant, flowActionRequest));
   }
 
@@ -160,7 +157,7 @@ public class SampleReceiptController implements ReceiptsApi {
   @Override
   public ResponseEntity<List<FlowActionResult>> receiptsActFlowArchived(
       FlowActionRequest flowActionRequest) {
-    String tenant = InspectionCatalogController.currentTenantIdOrDefaultStatic(directory);
+    String tenant = TenantContexts.currentTenantIdOrDefaultStatic(directory);
     return ResponseEntity.ok(flowService.actArchived(tenant, flowActionRequest));
   }
 }

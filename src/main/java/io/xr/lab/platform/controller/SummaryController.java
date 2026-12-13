@@ -30,7 +30,7 @@ public class SummaryController implements SummaryApi {
       String categoryCode, String dateFrom, String dateTo) {
     return ResponseEntity.ok(
         service.getReportSummary(
-            InspectionCatalogController.currentTenantIdOrDefaultStatic(directory),
+            TenantContexts.currentTenantIdOrDefaultStatic(directory),
             categoryCode,
             dateFrom,
             dateTo));
@@ -39,7 +39,6 @@ public class SummaryController implements SummaryApi {
   @Override
   public ResponseEntity<DashboardStats> summaryGetDashboardStats() {
     return ResponseEntity.ok(
-        service.getDashboardStats(
-            InspectionCatalogController.currentTenantIdOrDefaultStatic(directory)));
+        service.getDashboardStats(TenantContexts.currentTenantIdOrDefaultStatic(directory)));
   }
 }

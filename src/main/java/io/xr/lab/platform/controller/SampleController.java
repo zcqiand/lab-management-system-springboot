@@ -27,7 +27,7 @@ public class SampleController implements SamplesApi {
   @Override
   public ResponseEntity<SamplesListSamples200Response> samplesListSamples(
       Integer page, Integer pageSize, String receiptId, String keyword) {
-    String tenant = InspectionCatalogController.currentTenantIdOrDefaultStatic(directory);
+    String tenant = TenantContexts.currentTenantIdOrDefaultStatic(directory);
     List<Sample> list = service.list(tenant, receiptId, keyword);
     // 2026-09-16 T11 live 实证：list envelope 缺省 page=1 / pageSize=20 对齐 nextjs oracle。
     return ResponseEntity.ok(
@@ -41,15 +41,14 @@ public class SampleController implements SamplesApi {
   @Override
   public ResponseEntity<Sample> samplesGetSample(String id) {
     return ResponseEntity.ok(
-        service.get(InspectionCatalogController.currentTenantIdOrDefaultStatic(directory), id));
+        service.get(TenantContexts.currentTenantIdOrDefaultStatic(directory), id));
   }
 
   @Override
   public ResponseEntity<Sample> samplesCreateSample(CreateSampleRequest createSampleRequest) {
     return ResponseEntity.ok(
         service.create(
-            InspectionCatalogController.currentTenantIdOrDefaultStatic(directory),
-            createSampleRequest));
+            TenantContexts.currentTenantIdOrDefaultStatic(directory), createSampleRequest));
   }
 
   @Override
@@ -57,9 +56,7 @@ public class SampleController implements SamplesApi {
       String id, UpdateSampleRequest updateSampleRequest) {
     return ResponseEntity.ok(
         service.update(
-            InspectionCatalogController.currentTenantIdOrDefaultStatic(directory),
-            id,
-            updateSampleRequest));
+            TenantContexts.currentTenantIdOrDefaultStatic(directory), id, updateSampleRequest));
   }
 
   @Override
@@ -67,14 +64,12 @@ public class SampleController implements SamplesApi {
       String id, UpdateSampleExtRequest updateSampleExtRequest) {
     return ResponseEntity.ok(
         service.updateExt(
-            InspectionCatalogController.currentTenantIdOrDefaultStatic(directory),
-            id,
-            updateSampleExtRequest));
+            TenantContexts.currentTenantIdOrDefaultStatic(directory), id, updateSampleExtRequest));
   }
 
   @Override
   public ResponseEntity<Void> samplesDeleteSample(String id) {
-    service.delete(InspectionCatalogController.currentTenantIdOrDefaultStatic(directory), id);
+    service.delete(TenantContexts.currentTenantIdOrDefaultStatic(directory), id);
     return ResponseEntity.noContent().build();
   }
 }

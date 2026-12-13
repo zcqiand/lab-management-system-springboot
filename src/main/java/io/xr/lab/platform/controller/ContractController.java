@@ -27,7 +27,7 @@ public class ContractController implements ContractsApi {
   @Override
   public ResponseEntity<ContractsListContracts200Response> contractsListContracts(
       Integer page, Integer pageSize, String keyword, ContractStatus status) {
-    String tenant = InspectionCatalogController.currentTenantIdOrDefaultStatic(directory);
+    String tenant = TenantContexts.currentTenantIdOrDefaultStatic(directory);
     List<Contract> list = service.list(tenant, keyword, status);
     // 2026-09-16 Phase 2 测试切真（T11 live 实证）：list envelope 缺省值对齐家族约定
     // page=1 / pageSize=20（nextjs oracle pageOf 默认；此前不设 → null，normalize 视为缺失）。
@@ -42,7 +42,7 @@ public class ContractController implements ContractsApi {
   @Override
   public ResponseEntity<Contract> contractsGetContract(String id) {
     return ResponseEntity.ok(
-        service.get(InspectionCatalogController.currentTenantIdOrDefaultStatic(directory), id));
+        service.get(TenantContexts.currentTenantIdOrDefaultStatic(directory), id));
   }
 
   @Override
@@ -50,8 +50,7 @@ public class ContractController implements ContractsApi {
       CreateContractRequest createContractRequest) {
     return ResponseEntity.ok(
         service.create(
-            InspectionCatalogController.currentTenantIdOrDefaultStatic(directory),
-            createContractRequest));
+            TenantContexts.currentTenantIdOrDefaultStatic(directory), createContractRequest));
   }
 
   @Override
@@ -59,14 +58,12 @@ public class ContractController implements ContractsApi {
       String id, UpdateContractRequest updateContractRequest) {
     return ResponseEntity.ok(
         service.update(
-            InspectionCatalogController.currentTenantIdOrDefaultStatic(directory),
-            id,
-            updateContractRequest));
+            TenantContexts.currentTenantIdOrDefaultStatic(directory), id, updateContractRequest));
   }
 
   @Override
   public ResponseEntity<Void> contractsDeleteContract(String id) {
-    service.delete(InspectionCatalogController.currentTenantIdOrDefaultStatic(directory), id);
+    service.delete(TenantContexts.currentTenantIdOrDefaultStatic(directory), id);
     return ResponseEntity.noContent().build();
   }
 }

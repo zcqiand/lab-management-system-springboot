@@ -2,8 +2,6 @@ package io.xr.lab.platform.config;
 
 import io.xr.lab.shared.dto.ContractStatus;
 import io.xr.lab.shared.dto.FlowStatus;
-import io.xr.lab.shared.dto.InspectionParameterSourceType;
-import io.xr.lab.shared.dto.InspectionStandardStatus;
 import io.xr.lab.shared.dto.OAuthGrantType;
 import io.xr.lab.shared.dto.OAuthResponseType;
 import java.beans.PropertyEditorSupport;
@@ -31,12 +29,9 @@ public class EnumConvertersConfig {
 
   /** 出现在 API 接口 query 参数位置的 codegen enum（全量，新增照加）。 */
   private static final Class<?>[] QUERY_ENUMS = {
-    OAuthResponseType.class,
-    OAuthGrantType.class,
-    ContractStatus.class,
-    FlowStatus.class,
-    InspectionParameterSourceType.class,
-    InspectionStandardStatus.class,
+    OAuthResponseType.class, OAuthGrantType.class, ContractStatus.class, FlowStatus.class,
+    // REQ-2026-044 批②（ADR-0061）：InspectionParameterSourceType / InspectionStandardStatus
+    // 随 M06/M04 摘面退役（query 面=Catalog filter 专用）
   };
 
   /** 反射取 codegen enum 的 getValue() 做契约值匹配。 */

@@ -28,27 +28,26 @@ public class TestRecordController implements TestRecordsApi {
   @Override
   public ResponseEntity<TestRecord> testRecordsCreateTestRecord(CreateTestRecordRequest body) {
     return ResponseEntity.ok(
-        service.create(
-            InspectionCatalogController.currentTenantIdOrDefaultStatic(directory), body));
+        service.create(TenantContexts.currentTenantIdOrDefaultStatic(directory), body));
   }
 
   @Override
   public ResponseEntity<Void> testRecordsDeleteTestRecord(String id) {
-    service.delete(InspectionCatalogController.currentTenantIdOrDefaultStatic(directory), id);
+    service.delete(TenantContexts.currentTenantIdOrDefaultStatic(directory), id);
     return ResponseEntity.noContent().build();
   }
 
   @Override
   public ResponseEntity<TestRecord> testRecordsGetTestRecord(String id) {
     return ResponseEntity.ok(
-        service.get(InspectionCatalogController.currentTenantIdOrDefaultStatic(directory), id));
+        service.get(TenantContexts.currentTenantIdOrDefaultStatic(directory), id));
   }
 
   @Override
   public ResponseEntity<TestRecordsListTestRecords200Response> testRecordsListTestRecords(
       Integer page, Integer pageSize, String sampleId, String parameterCode) {
     // @entry M03.F03.I01
-    String tenantId = InspectionCatalogController.currentTenantIdOrDefaultStatic(directory);
+    String tenantId = TenantContexts.currentTenantIdOrDefaultStatic(directory);
     var items = service.list(tenantId, sampleId);
     var body = new TestRecordsListTestRecords200Response();
     body.setItems(items);
@@ -64,7 +63,7 @@ public class TestRecordController implements TestRecordsApi {
       String id, TestRecordsSetVerdictRequest body) {
     return ResponseEntity.ok(
         service.setVerdict(
-            InspectionCatalogController.currentTenantIdOrDefaultStatic(directory),
+            TenantContexts.currentTenantIdOrDefaultStatic(directory),
             id,
             body == null ? null : body.getVerdict()));
   }
@@ -73,7 +72,6 @@ public class TestRecordController implements TestRecordsApi {
   public ResponseEntity<TestRecord> testRecordsUpdateTestRecord(
       String id, UpdateTestRecordRequest body) {
     return ResponseEntity.ok(
-        service.update(
-            InspectionCatalogController.currentTenantIdOrDefaultStatic(directory), id, body));
+        service.update(TenantContexts.currentTenantIdOrDefaultStatic(directory), id, body));
   }
 }
