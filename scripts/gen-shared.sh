@@ -20,6 +20,13 @@ if [ ! -f "$OPENAPI" ]; then
   exit 1
 fi
 
+# REQ-2026-044 批④（ADR-0062）：gen 面经 drop 过滤维持批②摘面形状（家族单一 filter）
+M06_TAGS="calc,calculation-methods,inspection-catalog,inspection-dictionary,report-name-interfaces,param-interfaces,report-names,technical-requirements"
+FILTERED="$ROOT/_work/gen/openapi.yaml"
+mkdir -p "$ROOT/_work/gen"
+python "$SHARED_DIR/scripts/codegen/filter-openapi.py" \
+  "$OPENAPI" "$FILTERED" --drop-tags "$M06_TAGS"
+
 echo "[gen-shared] step 2/2 — springboot: openapi-generator → src/main/java/..."
 
 # npx 解析 @openapitools/openapi-generator-cli（与 shared 仓同一工具链）。
@@ -30,7 +37,7 @@ echo "[gen-shared] step 2/2 — springboot: openapi-generator → src/main/java/
 # 生成的注解缩为 @Generated(value=..., comments="Generator version: ...")，语义不变。
 npx --yes @openapitools/openapi-generator-cli generate \
   -g spring \
-  -i "$OPENAPI" \
+  -i "$FILTERED" \
   -o "$ROOT/.openapi-tmp/java" \
   --library spring-boot \
   --model-package io.xr.lab.shared.dto \
