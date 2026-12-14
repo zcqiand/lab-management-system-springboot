@@ -1,8 +1,10 @@
 {
   "schema": 1,
   "project": "lab-management-system-springboot",
-  "current_task": "evaluate 查找式批 T5 实体同步收官（2026-11-24 人批，spec 2026-11-24-calc-evaluate-lookup-design.md）",
+  "current_task": "REQ-2026-044 批② 树镜像 descope 落盘收口",
+  "updated_at": "2026-12-14",
   "done": [
+    "批② 树镜像 descope 72 行落盘（byte-equal 验讫）",
     "T5：gen-shared 刷新（marker → shared d3e9489，CalcEvaluateRequest 新形状/CalcSampleContext 首入/CalcTechReqRef 退役）+ scaffold-entities 整库镜像重生成（calc-methods 删 reportNameCode）+ 手写面删行（CalculationMethodEntity + Mapper 三处），commit f69d9b3",
     "指纹收口：scaffold-entities.mjs PG_TYPE_MAP 补 numeric→BigDecimal（ADR-0055 起 min/max_value numeric(12,4)，2026-09-13 后重跑必炸的潜在缺陷）",
     "gate L0-L5 exit 0（L4 mvn test 全绿）+ scaffold 漂移守卫 zero-diff"
