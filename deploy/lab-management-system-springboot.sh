@@ -114,6 +114,30 @@ if ! grep -q '^JWT_SIGNING_KEY=' "$BASE/springboot.env"; then
   exit 1
 fi
 
+# 【JWT_SIGNING_KEY 双源 reconcile（2026-12-17 prod rules 401 事故扩散面收口）】
+# 家族契约：JWT 签名密钥全家族单值，真源 = nextjs lab.env（rules v0.1.6 / print
+# 首航同款 by-construction）。本仓是 lab-react prod 的登录签发方（.env.production
+# VITE_API_BASE_URL=https://lab-springboot.xiangru.uk），签发密钥若与家族真源
+# 不同值，react 持本仓 token 浏览器直连 rules（REQ-2026-044 批②）验签必 401
+# —— rules 2026-12-16 已修为跟随 nextjs lab.env，但跟漏了本仓这个真签发方。
+# 修法（rules 同款）：每次 deploy 强制读 nextjs lab.env 真值改写本仓 env-file
+# （容器随后重建即生效；改值后本仓签发的历史 token 全失效，用户重登一次）。
+# nextjs lab.env 缺失 = fail fast，禁猜测兜底（ADR-0019）。
+NEXTJS_LAB_ENV=/home/deploy/lab-management-system-nextjs/lab.env
+if [ ! -f "$NEXTJS_LAB_ENV" ] || ! grep -q '^LAB_JWT_SECRET=..*' "$NEXTJS_LAB_ENV"; then
+  echo "ERROR: $NEXTJS_LAB_ENV missing or has no LAB_JWT_SECRET line (家族签发真源; reconcile 禁兜底)" >&2
+  exit 1
+fi
+NEXTJS_JWT_SECRET=$(grep '^LAB_JWT_SECRET=' "$NEXTJS_LAB_ENV" | head -1 | cut -d= -f2-)
+LOCAL_JWT_SECRET=$(grep '^JWT_SIGNING_KEY=' "$BASE/springboot.env" | head -1 | cut -d= -f2-)
+if [ "$LOCAL_JWT_SECRET" != "$NEXTJS_JWT_SECRET" ]; then
+  echo "→ reconcile JWT_SIGNING_KEY: springboot.env → nextjs lab.env 真值（签发/验签同源 by construction）"
+  umask 077
+  sed -i "s#^JWT_SIGNING_KEY=.*#JWT_SIGNING_KEY=${NEXTJS_JWT_SECRET}#" "$BASE/springboot.env"
+else
+  echo "→ JWT_SIGNING_KEY 已与 nextjs lab.env 同值（reconcile no-op）"
+fi
+
 # nginx vhost 重渲染（每次 deploy 都跑,ADR-0018:容器端口变了 vhost 必须跟）:
 # 模板从 master 拉,渲染后写入 sites-available,symlink sites-enabled,再 sudo nginx -t + reload。
 # diff 检测:内容未变跳过 reload (nginx -t 也省)。
