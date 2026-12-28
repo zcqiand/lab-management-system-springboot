@@ -51,4 +51,31 @@ class AuthControllerTest {
       org.springframework.web.context.request.RequestContextHolder.resetRequestAttributes();
     }
   }
+
+  /** B 案镜像（2026-12-29）：Accept-Language 首主子标签 → appCodeForLocale 挑键（en 头 → en 孪生键）。 */
+  @Test
+  void authGetMenus_appCodeFromAcceptLanguageHeader_en() {
+    AuthService service = mock(AuthService.class);
+    org.springframework.mock.web.MockHttpServletRequest servletRequest =
+        new org.springframework.mock.web.MockHttpServletRequest();
+    servletRequest.addHeader("Accept-Language", "en-US,en;q=0.9");
+    org.springframework.web.context.request.RequestContextHolder.setRequestAttributes(
+        new org.springframework.web.context.request.ServletRequestAttributes(servletRequest));
+    when(service.menus(java.util.Map.of(), "lab-management-en")).thenReturn(java.util.List.of());
+    try {
+      new AuthController(service).authGetMenus();
+      verify(service).menus(java.util.Map.of(), "lab-management-en");
+    } finally {
+      org.springframework.web.context.request.RequestContextHolder.resetRequestAttributes();
+    }
+  }
+
+  /** B 案镜像：无 Accept-Language 头 → base 键（zh 全兼容，响应形状不变）。 */
+  @Test
+  void authGetMenus_noHeader_fallsBackToBaseAppCode() {
+    AuthService service = mock(AuthService.class);
+    when(service.menus(java.util.Map.of(), "lab-management")).thenReturn(java.util.List.of());
+    new AuthController(service).authGetMenus();
+    verify(service).menus(java.util.Map.of(), "lab-management");
+  }
 }

@@ -396,16 +396,16 @@ public class AuthService {
   // === M01.F04.I01 动态菜单 / I02 权限集 ===
 
   /**
-   * 动态菜单：SSO/refresh/密码登录时缓存的 saas 快照。miss（快照过期/拉取失败/重启）抛
-   * MenusUnavailableException（GlobalExceptionHandler 映射 503）—— 2026-08-27 起 demo 兜底删除， 假树不再下发；前端
+   * 动态菜单：SSO/refresh/密码登录时缓存的 saas 快照（B 案双树，按 appCode 挑键）。 miss（快照过期/拉取失败/重启/键缺失）抛
+   * MenusUnavailableException（GlobalExceptionHandler 映射 503）—— 2026-08-27 起 demo 兜底删除，假树不再下发；前端
    * useBackendMenus 失败回退静态菜单。
    */
-  public List<MenuNode> menus(Map<String, Object> claims) {
+  public List<MenuNode> menus(Map<String, Object> claims, String appCode) {
     String sub = claims == null ? null : (String) claims.get("sub");
     // 2026-08-27 起 demo 兜底删除：miss 抛 503（MenusUnavailableException），
     // 前端 useBackendMenus 失败回退静态菜单（FALLBACK_NAV / MENU_TREE）
     return menuCache
-        .get(sub)
+        .get(sub, appCode)
         .orElseThrow(
             () ->
                 new MenusUnavailableException(
@@ -421,16 +421,21 @@ public class AuthService {
       return;
     }
     try {
-      List<SaasMeClient.SaasMenuNode> snapshot = saasMe.listMyMenus(saasAccessToken, LAB_APP_CODE);
-      menuCache.put(userId, menuMapper.map(snapshot));
+      // B 案镜像（2026-12-29，正典=lab-nextjs menu-snapshot.ts）：一次拉整 Map，
+      // base + en 孪生双键都落存；saas 缺的键如实存空树（不跨键 fallback——
+      // 语言租户用户没有 base 菜单是合法形态，键缺失才是 miss）。
+      Map<String, List<SaasMeClient.SaasMenuNode>> full = saasMe.listMyMenusMap(saasAccessToken);
+      Map<String, List<MenuNode>> menusByAppCode = new java.util.LinkedHashMap<>();
+      for (String key :
+          java.util.Set.of(MenuSnapshotCache.LAB_APP_CODE, MenuSnapshotCache.LAB_APP_CODE_EN)) {
+        menusByAppCode.put(key, menuMapper.map(full.getOrDefault(key, List.of())));
+      }
+      menuCache.put(userId, menusByAppCode);
     } catch (RuntimeException e) {
       // SaasAuthException 也是 RuntimeException 子类；菜单失败不阻塞登录（见 javadoc）
       log.warn("menu snapshot fetch failed for user {}: {}", userId, e.getMessage());
     }
   }
-
-  /** lab 家族在 saas 注册的 appCode（seeds apps.json）。 */
-  static final String LAB_APP_CODE = "lab-management";
 
   /**
    * 密码登录路径的菜单快照：dev 用户无 saas 身份，用服务账号（lab.sso.service-user/password， dev 默认 alice/dev123456）登 saas

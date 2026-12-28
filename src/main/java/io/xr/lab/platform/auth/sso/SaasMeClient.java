@@ -97,6 +97,15 @@ public class SaasMeClient {
    * （一次性返回该用户在所有 app 下的有效菜单）。本方法拉整张 Map 后按 appCode 取子树。
    */
   public List<SaasMenuNode> listMyMenus(String saasAccessToken, String appCode) {
+    List<SaasMenuNode> tree = listMyMenusMap(saasAccessToken).get(appCode);
+    return tree == null ? List.of() : tree;
+  }
+
+  /**
+   * B 案镜像（2026-12-29）：拉整张 Map<appCode, 树>（cacheMenus 双键落存用——base + en 孪生键一次取齐，避免两次 HTTP）。null 响应归空
+   * Map。
+   */
+  public java.util.Map<String, List<SaasMenuNode>> listMyMenusMap(String saasAccessToken) {
     try {
       java.util.Map<String, List<SaasMenuNode>> map =
           http.get()
@@ -104,11 +113,7 @@ public class SaasMeClient {
               .header(HttpHeaders.AUTHORIZATION, "Bearer " + saasAccessToken)
               .retrieve()
               .body(MENUS_MAP_TYPE);
-      if (map == null) {
-        return List.of();
-      }
-      List<SaasMenuNode> tree = map.get(appCode);
-      return tree == null ? List.of() : tree;
+      return map == null ? java.util.Map.of() : map;
     } catch (HttpClientErrorException e) {
       throw new SaasAuthException.InvalidGrant(
           "saas /me/menus " + e.getStatusCode() + " " + truncate(e.getResponseBodyAsString(), 200));

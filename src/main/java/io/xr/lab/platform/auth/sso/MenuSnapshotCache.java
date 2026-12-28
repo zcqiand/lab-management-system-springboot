@@ -22,8 +22,8 @@ import org.springframework.stereotype.Component;
 @Component
 public class MenuSnapshotCache {
 
-  /** 快照记录：菜单树 + 过期时刻。 */
-  record MenuSnapshot(List<MenuNode> menus, Instant expiresAt) {}
+  /** 快照记录：菜单双树（B 案 Record<appCode, 树>）+ 过期时刻。 */
+  record MenuSnapshot(Map<String, List<MenuNode>> menusByAppCode, Instant expiresAt) {}
 
   private final ConcurrentHashMap<String, MenuSnapshot> store = new ConcurrentHashMap<>();
   private final Clock clock;
@@ -39,16 +39,35 @@ public class MenuSnapshotCache {
     this.ttl = ttl;
   }
 
-  /** 写入/覆盖某用户的菜单快照。 */
-  public void put(String userId, List<MenuNode> menus) {
-    if (userId == null || menus == null) {
-      return;
+  /**
+   * B 案选键（2026-12-29 镜像波，正典=lab-nextjs menu-snapshot.ts）：locale → 菜单 appCode 键映射。en/en- 前缀（大小写不敏感）→
+   * {@code lab-management-en} 孪生键；其余（含 null/空串/乱值）→ base 键。分工：语言租户孪生行管「有没有」（saas 侧数据），
+   * Accept-Language 头管「取哪份」（本侧选键）——两通道互补，任一侧缺失都是如实空。
+   */
+  public static String appCodeForLocale(String locale) {
+    String norm = locale == null ? null : locale.trim().toLowerCase(java.util.Locale.ROOT);
+    if (norm != null && !norm.isEmpty() && (norm.equals("en") || norm.startsWith("en-"))) {
+      return LAB_APP_CODE_EN;
     }
-    store.put(userId, new MenuSnapshot(List.copyOf(menus), clock.instant().plus(ttl)));
+    return LAB_APP_CODE;
   }
 
-  /** 读某用户的未过期快照；miss/过期返回 empty（调用方回退 demo 菜单）。 */
-  public Optional<List<MenuNode>> get(String userId) {
+  /** lab 家族在 saas 注册的 appCode（seeds apps.json）。 */
+  public static final String LAB_APP_CODE = "lab-management";
+
+  /** B 案 en 孪生键（saas 语言租户 per-locale client）。 */
+  public static final String LAB_APP_CODE_EN = "lab-management-en";
+
+  /** 写入/覆盖某用户的菜单快照（B 案双树 Map；调用方对 saas 缺键落空树，不跨键 fallback）。 */
+  public void put(String userId, Map<String, List<MenuNode>> menusByAppCode) {
+    if (userId == null || menusByAppCode == null) {
+      return;
+    }
+    store.put(userId, new MenuSnapshot(Map.copyOf(menusByAppCode), clock.instant().plus(ttl)));
+  }
+
+  /** 读某用户的未过期快照按 appCode 取树；miss/过期/键缺失返回 empty（调用方回退静态菜单）。 */
+  public Optional<List<MenuNode>> get(String userId, String appCode) {
     if (userId == null) {
       return Optional.empty();
     }
@@ -60,7 +79,8 @@ public class MenuSnapshotCache {
       store.remove(userId);
       return Optional.empty();
     }
-    return Optional.of(snap.menus());
+    List<MenuNode> tree = snap.menusByAppCode().get(appCode);
+    return tree == null ? Optional.empty() : Optional.of(tree);
   }
 
   /** 当前缓存条目数（监控/测试用）。 */

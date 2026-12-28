@@ -4,6 +4,17 @@
 
 
 ## [Unreleased]
+- feat(menus): 菜单 i18n B 案镜像波——快照双树 + appCodeForLocale + Accept-Language 选键（2026-12-29，承
+  2026-12-28 收尾批 Task 3 挂账，正典=lab-nextjs menu-snapshot.ts/menus route）。MenuSnapshotCache 存
+  Record<appCode, 树>（put(Map)/get(userId, appCode)）+ 静态 appCodeForLocale（en/en- 前缀大小写不敏感
+  → lab-management-en，其余含 null/空串/乱值 → lab-management）；SaasMeClient 新增 listMyMenusMap 整
+  Map 通道（listMyMenus 委派，行为不变）；AuthService.cacheMenus 一次拉整 Map 双键落存（saas 缺键如实
+  存空树，不跨键 fallback——键缺失才是 miss 503）；AuthController menus 端点读 Accept-Language 首主子
+  标签（逗号切首段→分号截→trim→按 - 截）→ appCodeForLocale，响应形状不变。TDD：红证 L3 编译红
+  2026-12-29T00:28（找不到符号）→ phase 出红 → 实现。新测 7 例（MenuSnapshotCacheTest 5 + AuthService
+  双树/缺键 503/双键落存 3 + controller 头解析 2，既有 menus 钉值随签名镜像更新）。L0-L5 全绿。
+  同步清单：aspnetcore/rails/fastapi/laravel/django/kotlin/go 七后端镜像（本波 Task 2-8）+ lab 三前端
+  Accept-Language 透传。
 - chore(gen-shared): marker 刷至 shared 16d9ee3（2026-12-28 CT SSOT §3 staleness 收账）——本批 shared i18n 种子 B 案推进的机械连带，gen 复跑生成物零 diff，仅补 marker 同步账。
 - chore(gen-shared): marker 刷至 shared ec07ab2（2026-12-22 CT SSOT §3 staleness 零 diff 收账批）——落后 1 commit（ec07ab2=门禁状态落账非契约），gen 复跑生成物零 diff（openapi-generator 全链复跑），仅补 marker 同步账。本仓门 2026-12-22 收工 --all run3 轮 rc=0（树字节不变）。
 

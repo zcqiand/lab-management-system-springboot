@@ -101,6 +101,12 @@ final class NoopSaasClients {
     }
 
     @Override
+    public java.util.Map<String, List<SaasMenuNode>> listMyMenusMap(String saasAccessToken) {
+      // B 案镜像：cacheMenus 双键落存的整 Map 通道；noop 恒空 Map → 双键都落空树
+      return java.util.Map.of();
+    }
+
+    @Override
     public List<SaasPlatformTenant> listPlatformTenants(String saasAccessToken) {
       // 2026-09-15 租户显示名：与 saas_dev 种子同值（id -001 = ACME Corp / acme），
       // 演练 name/tenantKey 注入而非 UUID 充名。

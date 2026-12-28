@@ -1,5 +1,6 @@
 package io.xr.lab.platform.controller;
 
+import io.xr.lab.platform.auth.sso.MenuSnapshotCache;
 import io.xr.lab.platform.service.AuthService;
 import io.xr.lab.shared.api.AuthApi;
 import io.xr.lab.shared.dto.AuthLogoutRequest;
@@ -48,7 +49,9 @@ public class AuthController implements AuthApi {
 
   @Override
   public ResponseEntity<List<MenuNode>> authGetMenus() {
-    return ResponseEntity.ok(service.menus(currentClaims()));
+    // B 案镜像（2026-12-29，正典=lab-nextjs menus route）：Accept-Language 首主子标签
+    // → appCodeForLocale 挑键；无头/乱值回退 base 键。响应形状不变。
+    return ResponseEntity.ok(service.menus(currentClaims(), menusAppCode()));
   }
 
   @Override
@@ -115,9 +118,28 @@ public class AuthController implements AuthApi {
 
   /** 1.B⑯②：Authorization 原值头（保留链链 1 源头；无请求上下文返回 null）。 */
   private static String currentAuthzHeader() {
+    return currentHeader("Authorization");
+  }
+
+  /** 指名读请求头（无请求上下文返回 null）。 */
+  private static String currentHeader(String name) {
     if (RequestContextHolder.getRequestAttributes() instanceof ServletRequestAttributes attrs) {
-      return attrs.getRequest().getHeader("Authorization");
+      return attrs.getRequest().getHeader(name);
     }
     return null;
+  }
+
+  /**
+   * B 案 menus 选键：Accept-Language 首主子标签（逗号切首段 → 分号截 → trim → 按 - 截 主子标签）→ {@link
+   * MenuSnapshotCache#appCodeForLocale}；无头/乱值回退 base 键。
+   */
+  private static String menusAppCode() {
+    String header = currentHeader("Accept-Language");
+    if (header == null || header.isBlank()) {
+      return MenuSnapshotCache.appCodeForLocale(null);
+    }
+    String head = header.split(",")[0].split(";")[0].trim();
+    String primary = head.split("-")[0];
+    return MenuSnapshotCache.appCodeForLocale(primary);
   }
 }

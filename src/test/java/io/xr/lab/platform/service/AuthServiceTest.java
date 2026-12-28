@@ -300,7 +300,9 @@ class AuthServiceTest {
   void menus_cacheMiss_throwsMenusUnavailable() {
     // 2026-08-27 起 demo 兜底删除：无 saas 快照（快照过期/拉取失败/重启）→
     // MenusUnavailableException（GlobalExceptionHandler 映射 503），前端回退静态菜单
-    assertThrows(MenusUnavailableException.class, () -> service.menus(Map.of("sub", "USER-A")));
+    assertThrows(
+        MenusUnavailableException.class,
+        () -> service.menus(Map.of("sub", "USER-A"), "lab-management"));
   }
 
   @Test
@@ -310,9 +312,11 @@ class AuthServiceTest {
     MenuSnapshotCache cache = new MenuSnapshotCache();
     cache.put(
         "USER-A",
-        java.util.List.of(
-            new MenuNode().id("m-lab-dash").label("总览").path("/dashboard"),
-            new MenuNode().id("grp-res").label("资源管理").icon("resource")));
+        java.util.Map.of(
+            "lab-management",
+            java.util.List.of(
+                new MenuNode().id("m-lab-dash").label("总览").path("/dashboard"),
+                new MenuNode().id("grp-res").label("资源管理").icon("resource"))));
     AuthService ssoService =
         new AuthService(
             new ConfigUserDirectory(),
@@ -322,7 +326,7 @@ class AuthServiceTest {
             labConfig,
             cache,
             new SaasMenuMapper());
-    java.util.List<MenuNode> menus = ssoService.menus(Map.of("sub", "USER-A"));
+    java.util.List<MenuNode> menus = ssoService.menus(Map.of("sub", "USER-A"), "lab-management");
     assertEquals(2, menus.size());
     assertEquals("总览", menus.get(0).getLabel());
     assertEquals("资源管理", menus.get(1).getLabel());
@@ -330,9 +334,98 @@ class AuthServiceTest {
 
   @Test
   @Fn({"M01.F04.I01"})
+  void menus_appCodeEn_returnsEnSubtree() {
+    // B 案镜像（2026-12-29）：快照双树按 appCode 挑键；en 键返回 en 树
+    MenuSnapshotCache cache = new MenuSnapshotCache();
+    cache.put(
+        "USER-A",
+        java.util.Map.of(
+            "lab-management",
+            java.util.List.of(new MenuNode().id("m-lab-dash").label("总览").path("/dashboard")),
+            "lab-management-en",
+            java.util.List.of(
+                new MenuNode().id("m-lab-dash").label("Dashboard").path("/dashboard"))));
+    AuthService ssoService =
+        new AuthService(
+            new ConfigUserDirectory(),
+            jwt,
+            saasAuth,
+            saasMe,
+            labConfig,
+            cache,
+            new SaasMenuMapper());
+    assertEquals(
+        "Dashboard",
+        ssoService.menus(Map.of("sub", "USER-A"), "lab-management-en").get(0).getLabel());
+  }
+
+  @Test
+  @Fn({"M01.F04.I01"})
+  void menus_appCodeMissingInSnapshot_throws503_notCrossKeyFallback() {
+    // B 案：快照存在但键缺失（en 孪生未灌）→ 如实 503，绝不回退 base 树
+    MenuSnapshotCache cache = new MenuSnapshotCache();
+    cache.put(
+        "USER-A",
+        java.util.Map.of(
+            "lab-management", java.util.List.of(new MenuNode().id("m-lab-dash").label("总览"))));
+    AuthService ssoService =
+        new AuthService(
+            new ConfigUserDirectory(),
+            jwt,
+            saasAuth,
+            saasMe,
+            labConfig,
+            cache,
+            new SaasMenuMapper());
+    assertThrows(
+        MenusUnavailableException.class,
+        () -> ssoService.menus(Map.of("sub", "USER-A"), "lab-management-en"));
+  }
+
+  @Test
+  @Fn({"M01.F04.I01"})
+  void cacheMenus_fillsBothAppCodeKeys_missingKeyStaysEmpty() {
+    // B 案镜像：cacheMenus 一次拉整 Map 双键落存；saas 缺的键如实存空树（不跨键 fallback）
+    SaasMeClient mapFake =
+        new NoopSaasClients.NoopSaasMeClient() {
+          @Override
+          public java.util.Map<String, java.util.List<SaasMeClient.SaasMenuNode>> listMyMenusMap(
+              String saasAccessToken) {
+            SaasMeClient.SaasMenuNode zh = new SaasMeClient.SaasMenuNode();
+            zh.setId("m1");
+            zh.setName("总览");
+            SaasMeClient.SaasMenuNode en = new SaasMeClient.SaasMenuNode();
+            en.setId("m1");
+            en.setName("Dashboard");
+            return java.util.Map.of(
+                "lab-management",
+                java.util.List.of(zh),
+                "lab-management-en",
+                java.util.List.of(en));
+          }
+        };
+    MenuSnapshotCache cache = new MenuSnapshotCache();
+    AuthService ssoService =
+        new AuthService(
+            new ConfigUserDirectory(),
+            jwt,
+            saasAuth,
+            mapFake,
+            labConfig,
+            cache,
+            new SaasMenuMapper());
+    // 密码登录走服务账号链 cacheMenus → 双键落存
+    ssoService.login(new LoginRequest().username("alice").password("dev123456"));
+    assertEquals("总览", cache.get("USER-A", "lab-management").orElseThrow().get(0).getLabel());
+    assertEquals(
+        "Dashboard", cache.get("USER-A", "lab-management-en").orElseThrow().get(0).getLabel());
+  }
+
+  @Test
+  @Fn({"M01.F04.I01"})
   void menus_nullClaims_throwsMenusUnavailable() {
     // controller 层 currentClaims() 对非 JWT 上下文返回 Map.of() → 同样 503
-    assertThrows(MenusUnavailableException.class, () -> service.menus(Map.of()));
+    assertThrows(MenusUnavailableException.class, () -> service.menus(Map.of(), "lab-management"));
   }
 
   @Test
@@ -355,7 +448,7 @@ class AuthServiceTest {
     // login 副作用：快照已写入（noop listMyMenus 返回 List.of() → 空树也算命中）
     assertEquals(1, cache.size());
     // menus() 不再抛 MenusUnavailable（快照命中，即便空树）
-    pwdService.menus(Map.of("sub", "USER-A"));
+    pwdService.menus(Map.of("sub", "USER-A"), "lab-management");
   }
 
   @Test
