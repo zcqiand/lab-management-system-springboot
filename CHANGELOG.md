@@ -4,6 +4,7 @@
 
 
 ## [Unreleased]
+- chore(gen-shared): marker 刷至 shared 16d9ee3（2026-12-28 CT SSOT §3 staleness 收账）——本批 shared i18n 种子 B 案推进的机械连带，gen 复跑生成物零 diff，仅补 marker 同步账。
 - chore(gen-shared): marker 刷至 shared ec07ab2（2026-12-22 CT SSOT §3 staleness 零 diff 收账批）——落后 1 commit（ec07ab2=门禁状态落账非契约），gen 复跑生成物零 diff（openapi-generator 全链复跑），仅补 marker 同步账。本仓门 2026-12-22 收工 --all run3 轮 rc=0（树字节不变）。
 
 - chore(env): **LAB_CORS_ALLOWED_ORIGINS dev 白名单补 `http://localhost:5212`（lab-angular dev origin）**——截图审核批① CORS 家族同步波：lab-nextjs 3fb29d2 前置件先行，本笔按 L0.5 家族 synced key 同值契约回放六后端仓（example+local）；production 侧 `https://lab-angular.xiangru.uk` 早已在列，本笔仅 dev 面。兄弟仓同步清单：fastapi/go/kotlin/rails/springboot 同批（nextjs 已先行）。
