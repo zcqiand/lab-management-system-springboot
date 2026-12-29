@@ -13,6 +13,8 @@ public final class TestRecordMapper {
   public static TestRecord toDto(TestRecordEntity e) {
     return new TestRecord()
         .id(e.getId())
+        // refdata-i18n ①数据孪生 passthrough（列 null ⇒ 字段 null ⇒ 省键，禁空 map 兜底）
+        .requirementI18n(RefdataI18n.parseStringMap(e.getRequirementI18n()))
         .tenantId(e.getTenantId())
         .sampleId(e.getSampleId())
         .parameterCode(e.getParameterCode())

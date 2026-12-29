@@ -252,4 +252,90 @@ public class SampleEntity {
   public void setUpdatedAt(String v) {
     this.updatedAt = v;
   }
+
+  // === refdata-i18n ①数据孪生（shared drizzle/0002）——nullable 无默认，passthrough ===
+
+  @JdbcTypeCode(SqlTypes.JSON)
+  @Column(name = "sample_name_i18n", columnDefinition = "jsonb")
+  private String sampleNameI18n;
+
+  @JdbcTypeCode(SqlTypes.JSON)
+  @Column(name = "specification_i18n", columnDefinition = "jsonb")
+  private String specificationI18n;
+
+  @JdbcTypeCode(SqlTypes.JSON)
+  @Column(name = "manufacturer_i18n", columnDefinition = "jsonb")
+  private String manufacturerI18n;
+
+  @JdbcTypeCode(SqlTypes.JSON)
+  @Column(name = "structural_part_i18n", columnDefinition = "jsonb")
+  private String structuralPartI18n;
+
+  @JdbcTypeCode(SqlTypes.JSON)
+  @Column(name = "represent_quantity_i18n", columnDefinition = "jsonb")
+  private String representQuantityI18n;
+
+  @JdbcTypeCode(SqlTypes.JSON)
+  @Column(name = "sample_quantity_i18n", columnDefinition = "jsonb")
+  private String sampleQuantityI18n;
+
+  @JdbcTypeCode(SqlTypes.JSON)
+  @Column(name = "supply_unit_i18n", columnDefinition = "jsonb")
+  private String supplyUnitI18n;
+
+  public String getSampleNameI18n() {
+    return sampleNameI18n;
+  }
+
+  public void setSampleNameI18n(String v) {
+    this.sampleNameI18n = v;
+  }
+
+  public String getSpecificationI18n() {
+    return specificationI18n;
+  }
+
+  public void setSpecificationI18n(String v) {
+    this.specificationI18n = v;
+  }
+
+  public String getManufacturerI18n() {
+    return manufacturerI18n;
+  }
+
+  public void setManufacturerI18n(String v) {
+    this.manufacturerI18n = v;
+  }
+
+  public String getStructuralPartI18n() {
+    return structuralPartI18n;
+  }
+
+  public void setStructuralPartI18n(String v) {
+    this.structuralPartI18n = v;
+  }
+
+  public String getRepresentQuantityI18n() {
+    return representQuantityI18n;
+  }
+
+  public void setRepresentQuantityI18n(String v) {
+    this.representQuantityI18n = v;
+  }
+
+  public String getSampleQuantityI18n() {
+    return sampleQuantityI18n;
+  }
+
+  public void setSampleQuantityI18n(String v) {
+    this.sampleQuantityI18n = v;
+  }
+
+  public String getSupplyUnitI18n() {
+    return supplyUnitI18n;
+  }
+
+  public void setSupplyUnitI18n(String v) {
+    this.supplyUnitI18n = v;
+  }
 }

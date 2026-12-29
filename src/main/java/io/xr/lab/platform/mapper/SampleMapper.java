@@ -32,6 +32,14 @@ public final class SampleMapper {
         .samplingDate(e.getSamplingDate())
         .ext(e.getExt())
         .remark(e.getRemark())
+        // refdata-i18n ①数据孪生 passthrough（列 null ⇒ 字段 null ⇒ 省键，禁空 map 兜底）
+        .sampleNameI18n(RefdataI18n.parseStringMap(e.getSampleNameI18n()))
+        .specificationI18n(RefdataI18n.parseStringMap(e.getSpecificationI18n()))
+        .manufacturerI18n(RefdataI18n.parseStringMap(e.getManufacturerI18n()))
+        .structuralPartI18n(RefdataI18n.parseStringMap(e.getStructuralPartI18n()))
+        .representQuantityI18n(RefdataI18n.parseStringMap(e.getRepresentQuantityI18n()))
+        .sampleQuantityI18n(RefdataI18n.parseStringMap(e.getSampleQuantityI18n()))
+        .supplyUnitI18n(RefdataI18n.parseStringMap(e.getSupplyUnitI18n()))
         .tenantId(e.getTenantId())
         .createdAt(e.getCreatedAt())
         .updatedAt(e.getUpdatedAt());

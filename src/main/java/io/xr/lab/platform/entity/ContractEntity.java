@@ -9,6 +9,8 @@ import jakarta.persistence.Convert;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.type.SqlTypes;
 
 /**
  * V001__init_contracts.sql — 合同/委托（M02.F01）。id 为应用层 uuid 字符串。 status PG enum（contract_status）走
@@ -251,5 +253,127 @@ public class ContractEntity {
 
   public void setUpdatedAt(String v) {
     this.updatedAt = v;
+  }
+
+  // === refdata-i18n ①数据孪生（shared drizzle/0002，2026-12-29）——nullable 无默认，passthrough ===
+
+  @JdbcTypeCode(SqlTypes.JSON)
+  @Column(name = "client_unit_i18n", columnDefinition = "jsonb")
+  private String clientUnitI18n;
+
+  @JdbcTypeCode(SqlTypes.JSON)
+  @Column(name = "project_name_i18n", columnDefinition = "jsonb")
+  private String projectNameI18n;
+
+  @JdbcTypeCode(SqlTypes.JSON)
+  @Column(name = "project_location_i18n", columnDefinition = "jsonb")
+  private String projectLocationI18n;
+
+  @JdbcTypeCode(SqlTypes.JSON)
+  @Column(name = "construction_unit_i18n", columnDefinition = "jsonb")
+  private String constructionUnitI18n;
+
+  @JdbcTypeCode(SqlTypes.JSON)
+  @Column(name = "building_unit_i18n", columnDefinition = "jsonb")
+  private String buildingUnitI18n;
+
+  @JdbcTypeCode(SqlTypes.JSON)
+  @Column(name = "supervisor_unit_i18n", columnDefinition = "jsonb")
+  private String supervisorUnitI18n;
+
+  @JdbcTypeCode(SqlTypes.JSON)
+  @Column(name = "inspection_person_i18n", columnDefinition = "jsonb")
+  private String inspectionPersonI18n;
+
+  @JdbcTypeCode(SqlTypes.JSON)
+  @Column(name = "witness_unit_i18n", columnDefinition = "jsonb")
+  private String witnessUnitI18n;
+
+  @JdbcTypeCode(SqlTypes.JSON)
+  @Column(name = "witness_i18n", columnDefinition = "jsonb")
+  private String witnessI18n;
+
+  @JdbcTypeCode(SqlTypes.JSON)
+  @Column(name = "contact_person_i18n", columnDefinition = "jsonb")
+  private String contactPersonI18n;
+
+  public String getClientUnitI18n() {
+    return clientUnitI18n;
+  }
+
+  public void setClientUnitI18n(String v) {
+    this.clientUnitI18n = v;
+  }
+
+  public String getProjectNameI18n() {
+    return projectNameI18n;
+  }
+
+  public void setProjectNameI18n(String v) {
+    this.projectNameI18n = v;
+  }
+
+  public String getProjectLocationI18n() {
+    return projectLocationI18n;
+  }
+
+  public void setProjectLocationI18n(String v) {
+    this.projectLocationI18n = v;
+  }
+
+  public String getConstructionUnitI18n() {
+    return constructionUnitI18n;
+  }
+
+  public void setConstructionUnitI18n(String v) {
+    this.constructionUnitI18n = v;
+  }
+
+  public String getBuildingUnitI18n() {
+    return buildingUnitI18n;
+  }
+
+  public void setBuildingUnitI18n(String v) {
+    this.buildingUnitI18n = v;
+  }
+
+  public String getSupervisorUnitI18n() {
+    return supervisorUnitI18n;
+  }
+
+  public void setSupervisorUnitI18n(String v) {
+    this.supervisorUnitI18n = v;
+  }
+
+  public String getInspectionPersonI18n() {
+    return inspectionPersonI18n;
+  }
+
+  public void setInspectionPersonI18n(String v) {
+    this.inspectionPersonI18n = v;
+  }
+
+  public String getWitnessUnitI18n() {
+    return witnessUnitI18n;
+  }
+
+  public void setWitnessUnitI18n(String v) {
+    this.witnessUnitI18n = v;
+  }
+
+  public String getWitnessI18n() {
+    return witnessI18n;
+  }
+
+  public void setWitnessI18n(String v) {
+    this.witnessI18n = v;
+  }
+
+  public String getContactPersonI18n() {
+    return contactPersonI18n;
+  }
+
+  public void setContactPersonI18n(String v) {
+    this.contactPersonI18n = v;
   }
 }

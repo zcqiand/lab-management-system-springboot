@@ -525,4 +525,234 @@ public class SampleReceiptEntity {
   public void setUpdatedAt(String v) {
     this.updatedAt = v;
   }
+
+  // === refdata-i18n ①数据孪生（shared drizzle/0002）——nullable 无默认，passthrough ===
+
+  @JdbcTypeCode(SqlTypes.JSON)
+  @Column(name = "project_name_i18n", columnDefinition = "jsonb")
+  private String projectNameI18n;
+
+  @JdbcTypeCode(SqlTypes.JSON)
+  @Column(name = "client_unit_i18n", columnDefinition = "jsonb")
+  private String clientUnitI18n;
+
+  @JdbcTypeCode(SqlTypes.JSON)
+  @Column(name = "building_unit_i18n", columnDefinition = "jsonb")
+  private String buildingUnitI18n;
+
+  @JdbcTypeCode(SqlTypes.JSON)
+  @Column(name = "supervisor_unit_i18n", columnDefinition = "jsonb")
+  private String supervisorUnitI18n;
+
+  @JdbcTypeCode(SqlTypes.JSON)
+  @Column(name = "construction_unit_i18n", columnDefinition = "jsonb")
+  private String constructionUnitI18n;
+
+  @JdbcTypeCode(SqlTypes.JSON)
+  @Column(name = "witness_unit_i18n", columnDefinition = "jsonb")
+  private String witnessUnitI18n;
+
+  @JdbcTypeCode(SqlTypes.JSON)
+  @Column(name = "sampling_location_i18n", columnDefinition = "jsonb")
+  private String samplingLocationI18n;
+
+  @JdbcTypeCode(SqlTypes.JSON)
+  @Column(name = "witness_i18n", columnDefinition = "jsonb")
+  private String witnessI18n;
+
+  @JdbcTypeCode(SqlTypes.JSON)
+  @Column(name = "inspector_i18n", columnDefinition = "jsonb")
+  private String inspectorI18n;
+
+  @JdbcTypeCode(SqlTypes.JSON)
+  @Column(name = "received_by_i18n", columnDefinition = "jsonb")
+  private String receivedByI18n;
+
+  @JdbcTypeCode(SqlTypes.JSON)
+  @Column(name = "sample_source_i18n", columnDefinition = "jsonb")
+  private String sampleSourceI18n;
+
+  @JdbcTypeCode(SqlTypes.JSON)
+  @Column(name = "test_category_i18n", columnDefinition = "jsonb")
+  private String testCategoryI18n;
+
+  @JdbcTypeCode(SqlTypes.JSON)
+  @Column(name = "test_environment_i18n", columnDefinition = "jsonb")
+  private String testEnvironmentI18n;
+
+  @JdbcTypeCode(SqlTypes.JSON)
+  @Column(name = "main_equipment_i18n", columnDefinition = "jsonb")
+  private String mainEquipmentI18n;
+
+  @JdbcTypeCode(SqlTypes.JSON)
+  @Column(name = "test_operator_i18n", columnDefinition = "jsonb")
+  private String testOperatorI18n;
+
+  @JdbcTypeCode(SqlTypes.JSON)
+  @Column(name = "remark_i18n", columnDefinition = "jsonb")
+  private String remarkI18n;
+
+  @JdbcTypeCode(SqlTypes.JSON)
+  @Column(name = "last_submitted_by_i18n", columnDefinition = "jsonb")
+  private String lastSubmittedByI18n;
+
+  @JdbcTypeCode(SqlTypes.JSON)
+  @Column(name = "assignee_name_i18n", columnDefinition = "jsonb")
+  private String assigneeNameI18n;
+
+  @JdbcTypeCode(SqlTypes.JSON)
+  @Column(name = "conclusion_i18n", columnDefinition = "jsonb")
+  private String conclusionI18n;
+
+  public String getProjectNameI18n() {
+    return projectNameI18n;
+  }
+
+  public void setProjectNameI18n(String v) {
+    this.projectNameI18n = v;
+  }
+
+  public String getClientUnitI18n() {
+    return clientUnitI18n;
+  }
+
+  public void setClientUnitI18n(String v) {
+    this.clientUnitI18n = v;
+  }
+
+  public String getBuildingUnitI18n() {
+    return buildingUnitI18n;
+  }
+
+  public void setBuildingUnitI18n(String v) {
+    this.buildingUnitI18n = v;
+  }
+
+  public String getSupervisorUnitI18n() {
+    return supervisorUnitI18n;
+  }
+
+  public void setSupervisorUnitI18n(String v) {
+    this.supervisorUnitI18n = v;
+  }
+
+  public String getConstructionUnitI18n() {
+    return constructionUnitI18n;
+  }
+
+  public void setConstructionUnitI18n(String v) {
+    this.constructionUnitI18n = v;
+  }
+
+  public String getWitnessUnitI18n() {
+    return witnessUnitI18n;
+  }
+
+  public void setWitnessUnitI18n(String v) {
+    this.witnessUnitI18n = v;
+  }
+
+  public String getSamplingLocationI18n() {
+    return samplingLocationI18n;
+  }
+
+  public void setSamplingLocationI18n(String v) {
+    this.samplingLocationI18n = v;
+  }
+
+  public String getWitnessI18n() {
+    return witnessI18n;
+  }
+
+  public void setWitnessI18n(String v) {
+    this.witnessI18n = v;
+  }
+
+  public String getInspectorI18n() {
+    return inspectorI18n;
+  }
+
+  public void setInspectorI18n(String v) {
+    this.inspectorI18n = v;
+  }
+
+  public String getReceivedByI18n() {
+    return receivedByI18n;
+  }
+
+  public void setReceivedByI18n(String v) {
+    this.receivedByI18n = v;
+  }
+
+  public String getSampleSourceI18n() {
+    return sampleSourceI18n;
+  }
+
+  public void setSampleSourceI18n(String v) {
+    this.sampleSourceI18n = v;
+  }
+
+  public String getTestCategoryI18n() {
+    return testCategoryI18n;
+  }
+
+  public void setTestCategoryI18n(String v) {
+    this.testCategoryI18n = v;
+  }
+
+  public String getTestEnvironmentI18n() {
+    return testEnvironmentI18n;
+  }
+
+  public void setTestEnvironmentI18n(String v) {
+    this.testEnvironmentI18n = v;
+  }
+
+  public String getMainEquipmentI18n() {
+    return mainEquipmentI18n;
+  }
+
+  public void setMainEquipmentI18n(String v) {
+    this.mainEquipmentI18n = v;
+  }
+
+  public String getTestOperatorI18n() {
+    return testOperatorI18n;
+  }
+
+  public void setTestOperatorI18n(String v) {
+    this.testOperatorI18n = v;
+  }
+
+  public String getRemarkI18n() {
+    return remarkI18n;
+  }
+
+  public void setRemarkI18n(String v) {
+    this.remarkI18n = v;
+  }
+
+  public String getLastSubmittedByI18n() {
+    return lastSubmittedByI18n;
+  }
+
+  public void setLastSubmittedByI18n(String v) {
+    this.lastSubmittedByI18n = v;
+  }
+
+  public String getAssigneeNameI18n() {
+    return assigneeNameI18n;
+  }
+
+  public void setAssigneeNameI18n(String v) {
+    this.assigneeNameI18n = v;
+  }
+
+  public String getConclusionI18n() {
+    return conclusionI18n;
+  }
+
+  public void setConclusionI18n(String v) {
+    this.conclusionI18n = v;
+  }
 }

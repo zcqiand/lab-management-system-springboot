@@ -4,6 +4,7 @@
 
 
 ## [Unreleased]
+- fix(mapper): **\*I18n 孪生出参行映射接线——`{}` 兜底透出修复（2026-12-29，refdata-i18n ①数据孪生 Task 7 满档收敛 CT live 实付）**——shared 契约 *I18n 孪生出参进 openapi-generator DTO 后，DTO 字段初始化 `new HashMap<>()` 且 mapper 未接线 ⇒ 无值行透出 `"buildingUnitI18n": {}` ⇒ CT 四方比对 body 分叉（M96.F02.I02，nextjs oracle 缺省省键 vs springboot `{}`）。修复=passthrough 语义对齐 nextjs：四实体 +36 `@JdbcTypeCode(SqlTypes.JSON) columnDefinition="jsonb"` String 字段（shared drizzle/0002 列 nullable 无默认）+ 新 helper `RefdataI18n.parseStringMap`（null/blank→null，禁空 map 兜底，ADR-0019 同族）+ 四 mapper toDto 接线。TDD：红证 RefdataI18nMapperTest 编译红（gate L4 FAIL 2026-12-29T20:21）→ 出红区 → 实现 → 6/6 绿 + 整门 L4 全绿。
 - chore(gen-shared): **参考数据五语孪生契约扩面 regen（2026-12-29，refdata-i18n ①数据孪生 Task 7）**——shared 契约 66 处 `*I18n?: Record<string,string>` 孪生出参（十域：dictionary/catalog/report-name/param-interface/calculation-method/technical-requirement/contract/sample/sample-receipt/test-record），gen-shared regen DTO 生成区 5 文件 +1429（openapi-generator 含 I18n 孪生），drift self-check build 过，marker 刷至 shared 0776e35。兄弟仓同步清单：aspnetcore（同批同形状 NSwag）/kotlin/android/harmonyos/swift/flutter codegen 先行同批/react/vue/angular/react-native/nextjs 前端同批。
 - feat(menus): 菜单 i18n B 案镜像波——快照双树 + appCodeForLocale + Accept-Language 选键（2026-12-29，承
   2026-12-28 收尾批 Task 3 挂账，正典=lab-nextjs menu-snapshot.ts/menus route）。MenuSnapshotCache 存
