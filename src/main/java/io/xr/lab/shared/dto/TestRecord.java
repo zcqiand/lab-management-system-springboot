@@ -33,6 +33,9 @@ public class TestRecord {
 
   private String requirement;
 
+  @JsonInclude(JsonInclude.Include.NON_NULL)
+  private Map<String, String> requirementI18n = new HashMap<>();
+
   private String result;
 
   @JsonInclude(JsonInclude.Include.NON_NULL)
@@ -244,6 +247,38 @@ public class TestRecord {
     this.requirement = requirement;
   }
 
+  public TestRecord requirementI18n(Map<String, String> requirementI18n) {
+    this.requirementI18n = requirementI18n;
+    return this;
+  }
+
+  public TestRecord putRequirementI18nItem(String key, String requirementI18nItem) {
+    if (this.requirementI18n == null) {
+      this.requirementI18n = new HashMap<>();
+    }
+    this.requirementI18n.put(key, requirementI18nItem);
+    return this;
+  }
+
+  /**
+   * 技术要求快照五语孪生（refdata-i18n ①数据孪生：键=locale（en/zh-TW/ja/de/es），值=译文；可空=未灌译文回落基列）
+   *
+   * @return requirementI18n
+   */
+  @Schema(
+      name = "requirementI18n",
+      description = "技术要求快照五语孪生（refdata-i18n ①数据孪生：键=locale（en/zh-TW/ja/de/es），值=译文；可空=未灌译文回落基列）",
+      requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @JsonProperty("requirementI18n")
+  public Map<String, String> getRequirementI18n() {
+    return requirementI18n;
+  }
+
+  @JsonProperty("requirementI18n")
+  public void setRequirementI18n(Map<String, String> requirementI18n) {
+    this.requirementI18n = requirementI18n;
+  }
+
   public TestRecord result(String result) {
     this.result = result;
     return this;
@@ -350,6 +385,7 @@ public class TestRecord {
         && Objects.equals(this.standardCode, testRecord.standardCode)
         && Objects.equals(this.ext, testRecord.ext)
         && Objects.equals(this.requirement, testRecord.requirement)
+        && Objects.equals(this.requirementI18n, testRecord.requirementI18n)
         && Objects.equals(this.result, testRecord.result)
         && Objects.equals(this.verdict, testRecord.verdict)
         && Objects.equals(this.createdAt, testRecord.createdAt)
@@ -366,6 +402,7 @@ public class TestRecord {
         standardCode,
         ext,
         requirement,
+        requirementI18n,
         result,
         verdict,
         createdAt,
@@ -383,6 +420,7 @@ public class TestRecord {
     sb.append("    standardCode: ").append(toIndentedString(standardCode)).append("\n");
     sb.append("    ext: ").append(toIndentedString(ext)).append("\n");
     sb.append("    requirement: ").append(toIndentedString(requirement)).append("\n");
+    sb.append("    requirementI18n: ").append(toIndentedString(requirementI18n)).append("\n");
     sb.append("    result: ").append(toIndentedString(result)).append("\n");
     sb.append("    verdict: ").append(toIndentedString(verdict)).append("\n");
     sb.append("    createdAt: ").append(toIndentedString(createdAt)).append("\n");

@@ -30,10 +30,16 @@ public class Sample {
   private @Nullable String sampleName;
 
   @JsonInclude(JsonInclude.Include.NON_NULL)
+  private Map<String, String> sampleNameI18n = new HashMap<>();
+
+  @JsonInclude(JsonInclude.Include.NON_NULL)
   private @Nullable String model;
 
   @JsonInclude(JsonInclude.Include.NON_NULL)
   private @Nullable String specification;
+
+  @JsonInclude(JsonInclude.Include.NON_NULL)
+  private Map<String, String> specificationI18n = new HashMap<>();
 
   @JsonInclude(JsonInclude.Include.NON_NULL)
   private @Nullable String grade;
@@ -45,19 +51,34 @@ public class Sample {
   private @Nullable String manufacturer;
 
   @JsonInclude(JsonInclude.Include.NON_NULL)
+  private Map<String, String> manufacturerI18n = new HashMap<>();
+
+  @JsonInclude(JsonInclude.Include.NON_NULL)
   private @Nullable String structuralPart;
+
+  @JsonInclude(JsonInclude.Include.NON_NULL)
+  private Map<String, String> structuralPartI18n = new HashMap<>();
 
   @JsonInclude(JsonInclude.Include.NON_NULL)
   private @Nullable String representQuantity;
 
   @JsonInclude(JsonInclude.Include.NON_NULL)
+  private Map<String, String> representQuantityI18n = new HashMap<>();
+
+  @JsonInclude(JsonInclude.Include.NON_NULL)
   private @Nullable String sampleQuantity;
+
+  @JsonInclude(JsonInclude.Include.NON_NULL)
+  private Map<String, String> sampleQuantityI18n = new HashMap<>();
 
   @JsonInclude(JsonInclude.Include.NON_NULL)
   private @Nullable String batchNumber;
 
   @JsonInclude(JsonInclude.Include.NON_NULL)
   private @Nullable String supplyUnit;
+
+  @JsonInclude(JsonInclude.Include.NON_NULL)
+  private Map<String, String> supplyUnitI18n = new HashMap<>();
 
   @JsonInclude(JsonInclude.Include.NON_NULL)
   private @Nullable String arrivalDate;
@@ -214,6 +235,38 @@ public class Sample {
     this.sampleName = sampleName;
   }
 
+  public Sample sampleNameI18n(Map<String, String> sampleNameI18n) {
+    this.sampleNameI18n = sampleNameI18n;
+    return this;
+  }
+
+  public Sample putSampleNameI18nItem(String key, String sampleNameI18nItem) {
+    if (this.sampleNameI18n == null) {
+      this.sampleNameI18n = new HashMap<>();
+    }
+    this.sampleNameI18n.put(key, sampleNameI18nItem);
+    return this;
+  }
+
+  /**
+   * 样品名称五语孪生（refdata-i18n ①数据孪生：键=locale（en/zh-TW/ja/de/es），值=译文；可空=未灌译文回落基列）
+   *
+   * @return sampleNameI18n
+   */
+  @Schema(
+      name = "sampleNameI18n",
+      description = "样品名称五语孪生（refdata-i18n ①数据孪生：键=locale（en/zh-TW/ja/de/es），值=译文；可空=未灌译文回落基列）",
+      requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @JsonProperty("sampleNameI18n")
+  public Map<String, String> getSampleNameI18n() {
+    return sampleNameI18n;
+  }
+
+  @JsonProperty("sampleNameI18n")
+  public void setSampleNameI18n(Map<String, String> sampleNameI18n) {
+    this.sampleNameI18n = sampleNameI18n;
+  }
+
   public Sample model(@Nullable String model) {
     this.model = model;
     return this;
@@ -260,6 +313,38 @@ public class Sample {
   @JsonProperty("specification")
   public void setSpecification(@Nullable String specification) {
     this.specification = specification;
+  }
+
+  public Sample specificationI18n(Map<String, String> specificationI18n) {
+    this.specificationI18n = specificationI18n;
+    return this;
+  }
+
+  public Sample putSpecificationI18nItem(String key, String specificationI18nItem) {
+    if (this.specificationI18n == null) {
+      this.specificationI18n = new HashMap<>();
+    }
+    this.specificationI18n.put(key, specificationI18nItem);
+    return this;
+  }
+
+  /**
+   * 规格五语孪生（refdata-i18n ①）
+   *
+   * @return specificationI18n
+   */
+  @Schema(
+      name = "specificationI18n",
+      description = "规格五语孪生（refdata-i18n ①）",
+      requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @JsonProperty("specificationI18n")
+  public Map<String, String> getSpecificationI18n() {
+    return specificationI18n;
+  }
+
+  @JsonProperty("specificationI18n")
+  public void setSpecificationI18n(Map<String, String> specificationI18n) {
+    this.specificationI18n = specificationI18n;
   }
 
   public Sample grade(@Nullable String grade) {
@@ -334,6 +419,38 @@ public class Sample {
     this.manufacturer = manufacturer;
   }
 
+  public Sample manufacturerI18n(Map<String, String> manufacturerI18n) {
+    this.manufacturerI18n = manufacturerI18n;
+    return this;
+  }
+
+  public Sample putManufacturerI18nItem(String key, String manufacturerI18nItem) {
+    if (this.manufacturerI18n == null) {
+      this.manufacturerI18n = new HashMap<>();
+    }
+    this.manufacturerI18n.put(key, manufacturerI18nItem);
+    return this;
+  }
+
+  /**
+   * 生产单位五语孪生（refdata-i18n ①）
+   *
+   * @return manufacturerI18n
+   */
+  @Schema(
+      name = "manufacturerI18n",
+      description = "生产单位五语孪生（refdata-i18n ①）",
+      requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @JsonProperty("manufacturerI18n")
+  public Map<String, String> getManufacturerI18n() {
+    return manufacturerI18n;
+  }
+
+  @JsonProperty("manufacturerI18n")
+  public void setManufacturerI18n(Map<String, String> manufacturerI18n) {
+    this.manufacturerI18n = manufacturerI18n;
+  }
+
   public Sample structuralPart(@Nullable String structuralPart) {
     this.structuralPart = structuralPart;
     return this;
@@ -356,6 +473,38 @@ public class Sample {
   @JsonProperty("structuralPart")
   public void setStructuralPart(@Nullable String structuralPart) {
     this.structuralPart = structuralPart;
+  }
+
+  public Sample structuralPartI18n(Map<String, String> structuralPartI18n) {
+    this.structuralPartI18n = structuralPartI18n;
+    return this;
+  }
+
+  public Sample putStructuralPartI18nItem(String key, String structuralPartI18nItem) {
+    if (this.structuralPartI18n == null) {
+      this.structuralPartI18n = new HashMap<>();
+    }
+    this.structuralPartI18n.put(key, structuralPartI18nItem);
+    return this;
+  }
+
+  /**
+   * 结构部位五语孪生（refdata-i18n ①）
+   *
+   * @return structuralPartI18n
+   */
+  @Schema(
+      name = "structuralPartI18n",
+      description = "结构部位五语孪生（refdata-i18n ①）",
+      requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @JsonProperty("structuralPartI18n")
+  public Map<String, String> getStructuralPartI18n() {
+    return structuralPartI18n;
+  }
+
+  @JsonProperty("structuralPartI18n")
+  public void setStructuralPartI18n(Map<String, String> structuralPartI18n) {
+    this.structuralPartI18n = structuralPartI18n;
   }
 
   public Sample representQuantity(@Nullable String representQuantity) {
@@ -382,6 +531,38 @@ public class Sample {
     this.representQuantity = representQuantity;
   }
 
+  public Sample representQuantityI18n(Map<String, String> representQuantityI18n) {
+    this.representQuantityI18n = representQuantityI18n;
+    return this;
+  }
+
+  public Sample putRepresentQuantityI18nItem(String key, String representQuantityI18nItem) {
+    if (this.representQuantityI18n == null) {
+      this.representQuantityI18n = new HashMap<>();
+    }
+    this.representQuantityI18n.put(key, representQuantityI18nItem);
+    return this;
+  }
+
+  /**
+   * 代表数量五语孪生（refdata-i18n ①）
+   *
+   * @return representQuantityI18n
+   */
+  @Schema(
+      name = "representQuantityI18n",
+      description = "代表数量五语孪生（refdata-i18n ①）",
+      requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @JsonProperty("representQuantityI18n")
+  public Map<String, String> getRepresentQuantityI18n() {
+    return representQuantityI18n;
+  }
+
+  @JsonProperty("representQuantityI18n")
+  public void setRepresentQuantityI18n(Map<String, String> representQuantityI18n) {
+    this.representQuantityI18n = representQuantityI18n;
+  }
+
   public Sample sampleQuantity(@Nullable String sampleQuantity) {
     this.sampleQuantity = sampleQuantity;
     return this;
@@ -404,6 +585,38 @@ public class Sample {
   @JsonProperty("sampleQuantity")
   public void setSampleQuantity(@Nullable String sampleQuantity) {
     this.sampleQuantity = sampleQuantity;
+  }
+
+  public Sample sampleQuantityI18n(Map<String, String> sampleQuantityI18n) {
+    this.sampleQuantityI18n = sampleQuantityI18n;
+    return this;
+  }
+
+  public Sample putSampleQuantityI18nItem(String key, String sampleQuantityI18nItem) {
+    if (this.sampleQuantityI18n == null) {
+      this.sampleQuantityI18n = new HashMap<>();
+    }
+    this.sampleQuantityI18n.put(key, sampleQuantityI18nItem);
+    return this;
+  }
+
+  /**
+   * 样品数量五语孪生（refdata-i18n ①）
+   *
+   * @return sampleQuantityI18n
+   */
+  @Schema(
+      name = "sampleQuantityI18n",
+      description = "样品数量五语孪生（refdata-i18n ①）",
+      requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @JsonProperty("sampleQuantityI18n")
+  public Map<String, String> getSampleQuantityI18n() {
+    return sampleQuantityI18n;
+  }
+
+  @JsonProperty("sampleQuantityI18n")
+  public void setSampleQuantityI18n(Map<String, String> sampleQuantityI18n) {
+    this.sampleQuantityI18n = sampleQuantityI18n;
   }
 
   public Sample batchNumber(@Nullable String batchNumber) {
@@ -449,6 +662,38 @@ public class Sample {
   @JsonProperty("supplyUnit")
   public void setSupplyUnit(@Nullable String supplyUnit) {
     this.supplyUnit = supplyUnit;
+  }
+
+  public Sample supplyUnitI18n(Map<String, String> supplyUnitI18n) {
+    this.supplyUnitI18n = supplyUnitI18n;
+    return this;
+  }
+
+  public Sample putSupplyUnitI18nItem(String key, String supplyUnitI18nItem) {
+    if (this.supplyUnitI18n == null) {
+      this.supplyUnitI18n = new HashMap<>();
+    }
+    this.supplyUnitI18n.put(key, supplyUnitI18nItem);
+    return this;
+  }
+
+  /**
+   * 供应单位五语孪生（refdata-i18n ①）
+   *
+   * @return supplyUnitI18n
+   */
+  @Schema(
+      name = "supplyUnitI18n",
+      description = "供应单位五语孪生（refdata-i18n ①）",
+      requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @JsonProperty("supplyUnitI18n")
+  public Map<String, String> getSupplyUnitI18n() {
+    return supplyUnitI18n;
+  }
+
+  @JsonProperty("supplyUnitI18n")
+  public void setSupplyUnitI18n(Map<String, String> supplyUnitI18n) {
+    this.supplyUnitI18n = supplyUnitI18n;
   }
 
   public Sample arrivalDate(@Nullable String arrivalDate) {
@@ -611,16 +856,23 @@ public class Sample {
         && Objects.equals(this.receiptId, sample.receiptId)
         && Objects.equals(this.sampleCode, sample.sampleCode)
         && Objects.equals(this.sampleName, sample.sampleName)
+        && Objects.equals(this.sampleNameI18n, sample.sampleNameI18n)
         && Objects.equals(this.model, sample.model)
         && Objects.equals(this.specification, sample.specification)
+        && Objects.equals(this.specificationI18n, sample.specificationI18n)
         && Objects.equals(this.grade, sample.grade)
         && Objects.equals(this.brand, sample.brand)
         && Objects.equals(this.manufacturer, sample.manufacturer)
+        && Objects.equals(this.manufacturerI18n, sample.manufacturerI18n)
         && Objects.equals(this.structuralPart, sample.structuralPart)
+        && Objects.equals(this.structuralPartI18n, sample.structuralPartI18n)
         && Objects.equals(this.representQuantity, sample.representQuantity)
+        && Objects.equals(this.representQuantityI18n, sample.representQuantityI18n)
         && Objects.equals(this.sampleQuantity, sample.sampleQuantity)
+        && Objects.equals(this.sampleQuantityI18n, sample.sampleQuantityI18n)
         && Objects.equals(this.batchNumber, sample.batchNumber)
         && Objects.equals(this.supplyUnit, sample.supplyUnit)
+        && Objects.equals(this.supplyUnitI18n, sample.supplyUnitI18n)
         && Objects.equals(this.arrivalDate, sample.arrivalDate)
         && Objects.equals(this.samplingDate, sample.samplingDate)
         && Objects.equals(this.ext, sample.ext)
@@ -637,16 +889,23 @@ public class Sample {
         receiptId,
         sampleCode,
         sampleName,
+        sampleNameI18n,
         model,
         specification,
+        specificationI18n,
         grade,
         brand,
         manufacturer,
+        manufacturerI18n,
         structuralPart,
+        structuralPartI18n,
         representQuantity,
+        representQuantityI18n,
         sampleQuantity,
+        sampleQuantityI18n,
         batchNumber,
         supplyUnit,
+        supplyUnitI18n,
         arrivalDate,
         samplingDate,
         ext,
@@ -664,16 +923,25 @@ public class Sample {
     sb.append("    receiptId: ").append(toIndentedString(receiptId)).append("\n");
     sb.append("    sampleCode: ").append(toIndentedString(sampleCode)).append("\n");
     sb.append("    sampleName: ").append(toIndentedString(sampleName)).append("\n");
+    sb.append("    sampleNameI18n: ").append(toIndentedString(sampleNameI18n)).append("\n");
     sb.append("    model: ").append(toIndentedString(model)).append("\n");
     sb.append("    specification: ").append(toIndentedString(specification)).append("\n");
+    sb.append("    specificationI18n: ").append(toIndentedString(specificationI18n)).append("\n");
     sb.append("    grade: ").append(toIndentedString(grade)).append("\n");
     sb.append("    brand: ").append(toIndentedString(brand)).append("\n");
     sb.append("    manufacturer: ").append(toIndentedString(manufacturer)).append("\n");
+    sb.append("    manufacturerI18n: ").append(toIndentedString(manufacturerI18n)).append("\n");
     sb.append("    structuralPart: ").append(toIndentedString(structuralPart)).append("\n");
+    sb.append("    structuralPartI18n: ").append(toIndentedString(structuralPartI18n)).append("\n");
     sb.append("    representQuantity: ").append(toIndentedString(representQuantity)).append("\n");
+    sb.append("    representQuantityI18n: ")
+        .append(toIndentedString(representQuantityI18n))
+        .append("\n");
     sb.append("    sampleQuantity: ").append(toIndentedString(sampleQuantity)).append("\n");
+    sb.append("    sampleQuantityI18n: ").append(toIndentedString(sampleQuantityI18n)).append("\n");
     sb.append("    batchNumber: ").append(toIndentedString(batchNumber)).append("\n");
     sb.append("    supplyUnit: ").append(toIndentedString(supplyUnit)).append("\n");
+    sb.append("    supplyUnitI18n: ").append(toIndentedString(supplyUnitI18n)).append("\n");
     sb.append("    arrivalDate: ").append(toIndentedString(arrivalDate)).append("\n");
     sb.append("    samplingDate: ").append(toIndentedString(samplingDate)).append("\n");
     sb.append("    ext: ").append(toIndentedString(ext)).append("\n");
