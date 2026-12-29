@@ -19,15 +19,13 @@ import org.junit.jupiter.api.Test;
 /**
  * refdata-i18n ①数据孪生（2026-12-29 Task 7）：*I18n 出参 passthrough 语义。
  *
- * DB *_i18n jsonb 列 nullable 无默认（shared drizzle/0002）——列 null ⇒ DTO 字段 null ⇒
- * Jackson NON_NULL 缺省省键（nextjs oracle 同形，CT normalize 剔 null 后四方一致）。
- * 列有值 ⇒ 解析 Map 透传。
+ * <p>DB *_i18n jsonb 列 nullable 无默认（shared drizzle/0002）——列 null ⇒ DTO 字段 null ⇒ Jackson NON_NULL
+ * 缺省省键（nextjs oracle 同形，CT normalize 剔 null 后四方一致）。 列有值 ⇒ 解析 Map 透传。
  *
- * 红证缺陷（2026-12-29 满档收敛 CT live 实付）：DTO 字段初始化 new HashMap<>() 且
- * mapper 未接线 ⇒ 无值行透出 "buildingUnitI18n": {} ⇒ CT 四方比对 body 分叉
- * （nextjs: "status": "active" vs springboot: "buildingUnitI18n": {}）。
- * 禁空 map 兜底——缺失如实 null，不造 {}（ADR-0019 同族纪律）。
- * 脚手架级 mapper 测试，不挂 @Fn（ContractServiceTest 业务 ID 之外同约定）。
+ * <p>红证缺陷（2026-12-29 满档收敛 CT live 实付）：DTO 字段初始化 new HashMap<>() 且 mapper 未接线 ⇒ 无值行透出
+ * "buildingUnitI18n": {} ⇒ CT 四方比对 body 分叉 （nextjs: "status": "active" vs springboot:
+ * "buildingUnitI18n": {}）。 禁空 map 兜底——缺失如实 null，不造 {}（ADR-0019 同族纪律）。 脚手架级 mapper
+ * 测试，不挂 @Fn（ContractServiceTest 业务 ID 之外同约定）。
  */
 class RefdataI18nMapperTest {
 

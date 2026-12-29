@@ -130,6 +130,7 @@ public class TestRecordEntity {
   public void setUpdatedAt(String v) {
     this.updatedAt = v;
   }
+
   // === refdata-i18n ①数据孪生（shared drizzle/0002）——nullable 无默认，passthrough ===
 
   @JdbcTypeCode(SqlTypes.JSON)
