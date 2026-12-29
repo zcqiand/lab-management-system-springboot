@@ -4,6 +4,7 @@
 
 
 ## [Unreleased]
+- chore(gen-shared): **参考数据五语孪生契约扩面 regen（2026-12-29，refdata-i18n ①数据孪生 Task 7）**——shared 契约 66 处 `*I18n?: Record<string,string>` 孪生出参（十域：dictionary/catalog/report-name/param-interface/calculation-method/technical-requirement/contract/sample/sample-receipt/test-record），gen-shared regen DTO 生成区 5 文件 +1429（openapi-generator 含 I18n 孪生），drift self-check build 过，marker 刷至 shared 0776e35。兄弟仓同步清单：aspnetcore（同批同形状 NSwag）/kotlin/android/harmonyos/swift/flutter codegen 先行同批/react/vue/angular/react-native/nextjs 前端同批。
 - feat(menus): 菜单 i18n B 案镜像波——快照双树 + appCodeForLocale + Accept-Language 选键（2026-12-29，承
   2026-12-28 收尾批 Task 3 挂账，正典=lab-nextjs menu-snapshot.ts/menus route）。MenuSnapshotCache 存
   Record<appCode, 树>（put(Map)/get(userId, appCode)）+ 静态 appCodeForLocale（en/en- 前缀大小写不敏感
