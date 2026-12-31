@@ -130,8 +130,8 @@ public class AuthController implements AuthApi {
   }
 
   /**
-   * B 案 menus 选键：Accept-Language 首主子标签（逗号切首段 → 分号截 → trim → 按 - 截 主子标签）→ {@link
-   * MenuSnapshotCache#appCodeForLocale}；无头/乱值回退 base 键。
+   * B 案 menus 选键：Accept-Language 首段（逗号切首段 → 分号截 → trim）**全标签**透传 {@link
+   * MenuSnapshotCache#appCodeForLocale}——zh-TW 不能被截成 zh（tw 键永远选不中的实付指纹）；无头/乱值回退 base 键。
    */
   private static String menusAppCode() {
     String header = currentHeader("Accept-Language");
@@ -139,7 +139,6 @@ public class AuthController implements AuthApi {
       return MenuSnapshotCache.appCodeForLocale(null);
     }
     String head = header.split(",")[0].split(";")[0].trim();
-    String primary = head.split("-")[0];
-    return MenuSnapshotCache.appCodeForLocale(primary);
+    return MenuSnapshotCache.appCodeForLocale(head);
   }
 }

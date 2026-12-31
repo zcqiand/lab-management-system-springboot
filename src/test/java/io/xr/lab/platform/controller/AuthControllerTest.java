@@ -78,4 +78,36 @@ class AuthControllerTest {
     new AuthController(service).authGetMenus();
     verify(service).menus(java.util.Map.of(), "lab-management");
   }
+
+  /** 五语补全（2026-12-31）：AL 头首段全标签透传——zh-TW→tw、ja-JP→ja（截首主子标签实付指纹）。 */
+  @Test
+  void authGetMenus_zhTwAndJaHeaders_pickPerLocaleKeys() {
+    // MockHttpServletRequest.addHeader 是追加语义：每个头段用全新 request，避免多值头首段仍是旧值
+    AuthService service = mock(AuthService.class);
+    org.springframework.mock.web.MockHttpServletRequest twRequest =
+        new org.springframework.mock.web.MockHttpServletRequest();
+    twRequest.addHeader("Accept-Language", "zh-TW,zh;q=0.9");
+    org.springframework.web.context.request.RequestContextHolder.setRequestAttributes(
+        new org.springframework.web.context.request.ServletRequestAttributes(twRequest));
+    when(service.menus(java.util.Map.of(), "lab-management-tw")).thenReturn(java.util.List.of());
+    try {
+      new AuthController(service).authGetMenus();
+      verify(service).menus(java.util.Map.of(), "lab-management-tw");
+    } finally {
+      org.springframework.web.context.request.RequestContextHolder.resetRequestAttributes();
+    }
+
+    org.springframework.mock.web.MockHttpServletRequest jaRequest =
+        new org.springframework.mock.web.MockHttpServletRequest();
+    jaRequest.addHeader("Accept-Language", "ja-JP,ja;q=0.9");
+    org.springframework.web.context.request.RequestContextHolder.setRequestAttributes(
+        new org.springframework.web.context.request.ServletRequestAttributes(jaRequest));
+    when(service.menus(java.util.Map.of(), "lab-management-ja")).thenReturn(java.util.List.of());
+    try {
+      new AuthController(service).authGetMenus();
+      verify(service).menus(java.util.Map.of(), "lab-management-ja");
+    } finally {
+      org.springframework.web.context.request.RequestContextHolder.resetRequestAttributes();
+    }
+  }
 }

@@ -24,8 +24,27 @@ class MenuSnapshotCacheTest {
     assertEquals("lab-management", MenuSnapshotCache.appCodeForLocale(""));
     assertEquals("lab-management", MenuSnapshotCache.appCodeForLocale("   "));
     assertEquals("lab-management", MenuSnapshotCache.appCodeForLocale("zh-CN"));
-    assertEquals("lab-management", MenuSnapshotCache.appCodeForLocale("ja"));
     assertEquals("lab-management", MenuSnapshotCache.appCodeForLocale("garbage"));
+  }
+
+  /** 五语补全（2026-12-31，alice-ja 空菜单实付）：ja/de/es 族 → 对应 per-locale 孪生键。 */
+  @Test
+  void appCodeForLocale_jaDeEsFamilies_mapToTwinKeys() {
+    assertEquals("lab-management-ja", MenuSnapshotCache.appCodeForLocale("ja"));
+    assertEquals("lab-management-ja", MenuSnapshotCache.appCodeForLocale("ja-JP"));
+    assertEquals("lab-management-ja", MenuSnapshotCache.appCodeForLocale("JA"));
+    assertEquals("lab-management-de", MenuSnapshotCache.appCodeForLocale("de"));
+    assertEquals("lab-management-de", MenuSnapshotCache.appCodeForLocale("de-DE"));
+    assertEquals("lab-management-es", MenuSnapshotCache.appCodeForLocale("es"));
+    assertEquals("lab-management-es", MenuSnapshotCache.appCodeForLocale("es-ES"));
+  }
+
+  /** 五语补全：zh-TW 族 → tw 孪生键（AL 头全标签透传后 zh 不再吃掉 -TW 后缀）。 */
+  @Test
+  void appCodeForLocale_zhTwFamily_mapsToTwTwinKey() {
+    assertEquals("lab-management-tw", MenuSnapshotCache.appCodeForLocale("zh-TW"));
+    assertEquals("lab-management-tw", MenuSnapshotCache.appCodeForLocale("zh-tw"));
+    assertEquals("lab-management-tw", MenuSnapshotCache.appCodeForLocale("zh-tw-Hant"));
   }
 
   @Test

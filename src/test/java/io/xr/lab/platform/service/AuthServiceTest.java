@@ -423,6 +423,43 @@ class AuthServiceTest {
 
   @Test
   @Fn({"M01.F04.I01"})
+  void cacheMenus_fillsSixAppCodeKeys_jaTreeReadable_twinKeysStayEmpty() {
+    // 五语补全（2026-12-31，alice-ja 空菜单实付）：cacheMenus 六键落存（base + 五孪生）；
+    // saas 只回 -ja → -ja 可读，其余孪生键如实存空树（键缺失才是 miss，不跨键 fallback）
+    SaasMeClient mapFake =
+        new NoopSaasClients.NoopSaasMeClient() {
+          @Override
+          public java.util.Map<String, java.util.List<SaasMeClient.SaasMenuNode>> listMyMenusMap(
+              String saasAccessToken) {
+            SaasMeClient.SaasMenuNode ja = new SaasMeClient.SaasMenuNode();
+            ja.setId("m1");
+            ja.setName("ダッシュボード");
+            return java.util.Map.of("lab-management-ja", java.util.List.of(ja));
+          }
+        };
+    MenuSnapshotCache cache = new MenuSnapshotCache();
+    AuthService ssoService =
+        new AuthService(
+            new ConfigUserDirectory(),
+            jwt,
+            saasAuth,
+            mapFake,
+            labConfig,
+            cache,
+            new SaasMenuMapper());
+    ssoService.login(new LoginRequest().username("alice").password("dev123456"));
+    assertEquals(
+        "ダッシュボード", cache.get("USER-A", "lab-management-ja").orElseThrow().get(0).getLabel());
+    // 六键齐全：saas 缺的键如实存空树
+    assertTrue(cache.get("USER-A", "lab-management").orElseThrow().isEmpty());
+    assertTrue(cache.get("USER-A", "lab-management-tw").orElseThrow().isEmpty());
+    assertTrue(cache.get("USER-A", "lab-management-en").orElseThrow().isEmpty());
+    assertTrue(cache.get("USER-A", "lab-management-de").orElseThrow().isEmpty());
+    assertTrue(cache.get("USER-A", "lab-management-es").orElseThrow().isEmpty());
+  }
+
+  @Test
+  @Fn({"M01.F04.I01"})
   void menus_nullClaims_throwsMenusUnavailable() {
     // controller 层 currentClaims() 对非 JWT 上下文返回 Map.of() → 同样 503
     assertThrows(MenusUnavailableException.class, () -> service.menus(Map.of(), "lab-management"));

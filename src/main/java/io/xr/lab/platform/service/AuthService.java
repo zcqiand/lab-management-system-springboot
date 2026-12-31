@@ -422,12 +422,16 @@ public class AuthService {
     }
     try {
       // B 案镜像（2026-12-29，正典=lab-nextjs menu-snapshot.ts）：一次拉整 Map，
-      // base + en 孪生双键都落存；saas 缺的键如实存空树（不跨键 fallback——
+      // B 案镜像（2026-12-29，正典=lab-nextjs menu-snapshot.ts）：一次拉整 Map，
+      // 全部 appCode 键都落存；saas 缺的键如实存空树（不跨键 fallback——
       // 语言租户用户没有 base 菜单是合法形态，键缺失才是 miss）。
+      // 五语补全（2026-12-31）：双键扩六键（base + 五 per-locale 孪生）。
       Map<String, List<SaasMeClient.SaasMenuNode>> full = saasMe.listMyMenusMap(saasAccessToken);
       Map<String, List<MenuNode>> menusByAppCode = new java.util.LinkedHashMap<>();
-      for (String key :
-          java.util.Set.of(MenuSnapshotCache.LAB_APP_CODE, MenuSnapshotCache.LAB_APP_CODE_EN)) {
+      java.util.LinkedHashSet<String> keys = new java.util.LinkedHashSet<>();
+      keys.add(MenuSnapshotCache.LAB_APP_CODE);
+      keys.addAll(MenuSnapshotCache.PER_LOCALE_APP_CODES);
+      for (String key : keys) {
         menusByAppCode.put(key, menuMapper.map(full.getOrDefault(key, List.of())));
       }
       menuCache.put(userId, menusByAppCode);
