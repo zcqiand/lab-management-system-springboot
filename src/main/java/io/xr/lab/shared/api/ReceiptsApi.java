@@ -512,7 +512,7 @@ public interface ReceiptsApi {
   String PATH_RECEIPTS_LIST_RECEIPTS = "/api/receipts";
 
   /**
-   * GET /api/receipts 分页：当前实现仅回显不切片，参照实现返回全量，无分页语义（pageSize 同）。
+   * GET /api/receipts 分页 1 基切片：page 缺省 1，pageSize 缺省 20，返回对应页 items 与 total。
    *
    * @param page (optional)
    * @param pageSize (optional)
@@ -525,7 +525,7 @@ public interface ReceiptsApi {
    */
   @Operation(
       operationId = "receiptsListReceipts",
-      description = "分页：当前实现仅回显不切片，参照实现返回全量，无分页语义（pageSize 同）。",
+      description = "分页 1 基切片：page 缺省 1，pageSize 缺省 20，返回对应页 items 与 total。",
       tags = {"receipts"},
       responses = {
         @ApiResponse(

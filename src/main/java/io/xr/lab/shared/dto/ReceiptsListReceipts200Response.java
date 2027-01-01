@@ -77,7 +77,7 @@ public class ReceiptsListReceipts200Response {
   }
 
   /**
-   * 当前实现仅回显，不切片：参照实现返回全量，无分页语义。
+   * 通用分页参数；具体语义以各 op 级 @doc 为准。
    *
    * @return page
    */
@@ -85,7 +85,7 @@ public class ReceiptsListReceipts200Response {
   @Schema(
       name = "page",
       example = "1",
-      description = "当前实现仅回显，不切片：参照实现返回全量，无分页语义。",
+      description = "通用分页参数；具体语义以各 op 级 @doc 为准。",
       requiredMode = Schema.RequiredMode.REQUIRED)
   @JsonProperty("page")
   public Integer getPage() {
@@ -103,7 +103,7 @@ public class ReceiptsListReceipts200Response {
   }
 
   /**
-   * 当前实现仅回显，不切片。
+   * 通用分页参数；具体语义以各 op 级 @doc 为准。
    *
    * @return pageSize
    */
@@ -111,7 +111,7 @@ public class ReceiptsListReceipts200Response {
   @Schema(
       name = "pageSize",
       example = "20",
-      description = "当前实现仅回显，不切片。",
+      description = "通用分页参数；具体语义以各 op 级 @doc 为准。",
       requiredMode = Schema.RequiredMode.REQUIRED)
   @JsonProperty("pageSize")
   public Integer getPageSize() {
